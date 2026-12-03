@@ -25,7 +25,8 @@ dist-ssr
 
 
 .env
-.claude
+.claude/*
+!.claude/settings.json
 # Playwright MCP test artifacts
 .playwright-mcp/
 
