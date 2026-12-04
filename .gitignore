@@ -49,3 +49,9 @@ dist-ssr/
 
 # Local secrets for `wrangler dev` (GITHUB_TOKEN). Never commit.
 .dev.vars
+
+# Laufzeitdaten des Ruflo-Plugins (Gedächtnis-Datenbank, gelernte Muster,
+# Richtlinien-Status). Sie protokollieren die Befehle lokaler Sitzungen und
+# entstehen auf jedem Rechner neu; ins öffentliche Repository gehören sie nicht.
+.claude-flow/
+.swarm/
