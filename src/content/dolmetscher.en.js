@@ -52,7 +52,7 @@ export const INHALT = {
       "I interpret and translate between Arabic, German and English, at appointments and for written texts. On site in Frankfurt and the Rhine-Main area, appointments further away by arrangement, and by video and phone anywhere in Germany.",
     portraitAlt: `${PERSON.name}, interpreter and translator in Frankfurt`,
     belege:
-      "First assignments in 2017, regularly since 2022. More than 150 assignments at police stations, courts, hospitals and public offices. German and Arabic are my native languages, and my English is business fluent.",
+      "First assignments in 2017, regularly since 2022. More than 150 assignments at police stations, courts, hospitals and public offices. In 2024 I took part in the online video training “Basic training: interpreting in asylum procedures” of the Federal Office for Migration and Refugees (BAMF). German and Arabic are my native languages, and my English is business fluent.",
     belegeVerweis: "Career history in my CV (German)",
   },
 

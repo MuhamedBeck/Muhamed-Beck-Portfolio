@@ -90,7 +90,11 @@ export const INHALT = {
    *   portraitAlt  Muhamed Nur Beck, Dolmetscher und Übersetzer in Frankfurt
    *   belege       Erste Einsätze 2017, seit 2022 regelmäßig. Über 150
    *                Einsätze in Polizeidienststellen, Gerichten,
-   *                Krankenhäusern und Behörden. Arabisch und Deutsch sind
+   *                Krankenhäusern und Behörden. 2024 habe ich an der
+   *                Grundlagenschulung „Dolmetschen im Asylverfahren“ beim
+   *                Bundesamt für Migration und Flüchtlinge (BAMF)
+   *                teilgenommen, einem Videotraining über das Internet.
+   *                Arabisch und Deutsch sind
    *                meine Muttersprachen, Englisch spreche ich fließend, sicher
    *                genug für Verhandlungen.
    *   belegeVerweis  Stationen im Lebenslauf (auf Deutsch) */
@@ -100,7 +104,7 @@ export const INHALT = {
       "أنا محمد نور بيك (Muhamed Nur Beck)، أترجم شفويًا وتحريريًا بين العربية والألمانية والإنجليزية، في المواعيد وللنصوص المكتوبة. إذا كنت تبحث عن مترجم فوري لموعدك، فأنا أترجم الحديث بالتتابع، أي بعد كل جملة أو مقطع، لا في الوقت نفسه. حضوريًا في فرانكفورت ومنطقة الراين-ماين، والمواعيد الأبعد بالاتفاق، وعبر الفيديو والهاتف في جميع أنحاء ألمانيا.",
     portraitAlt: "محمد نور بيك، مترجم شفوي وتحريري في فرانكفورت",
     belege:
-      "أولى مهامي في الترجمة كانت عام 2017، وأعمل بانتظام منذ 2022. أكثر من 150 مهمة في مراكز الشرطة والمحاكم والمستشفيات والدوائر الحكومية. العربية والألمانية لغتاي الأم، وأتحدث الإنجليزية بطلاقة تكفي للمفاوضات.",
+      "أولى مهامي في الترجمة كانت عام 2017، وأعمل بانتظام منذ 2022. أكثر من 150 مهمة في مراكز الشرطة والمحاكم والمستشفيات والدوائر الحكومية. وفي عام 2024 شاركتُ في الدورة الأساسية «الترجمة الشفوية في إجراءات اللجوء» لدى المكتب الاتحادي للهجرة واللاجئين (BAMF)، وهي تدريب مرئي عبر الإنترنت. العربية والألمانية لغتاي الأم، وأتحدث الإنجليزية بطلاقة تكفي للمفاوضات.",
     belegeVerweis: "المحطات في سيرتي الذاتية (بالألمانية)",
   },
 
@@ -308,12 +312,15 @@ export const INHALT = {
    *   text     Bei Messen und Verhandlungen dolmetsche ich konsekutiv, also
    *            nach jedem Redebeitrag. Fachtexte aus IT und Wirtschaft
    *            übersetze ich mit dem Hintergrund eines Masterstudiums in
-   *            Wirtschaftsinformatik (M.Sc.).
+   *            Wirtschaftsinformatik (M.Sc.). Ich habe Grundkenntnisse zu
+   *            Börse, Kapitalmärkten und Wertpapieren und dafür den
+   *            „Börsenführerschein“ des deutschen Verbands der Börsenvereine
+   *            an Hochschulen (BVH) erhalten, 2021.
    *   verweis  Ihre Website auf Arabisch, mit Leserichtung von rechts nach
    *            links (Seite auf Deutsch) */
   unternehmen: {
     titel: "للشركات",
-    text: "في المعارض والمفاوضات أترجم ترجمةً تتابعية، أي بعد كل مداخلة. وأترجم النصوص المتخصصة في تقنية المعلومات والاقتصاد بخلفية دراسة الماجستير في نظم المعلومات الإدارية (M.Sc.).",
+    text: "في المعارض والمفاوضات أترجم ترجمةً تتابعية، أي بعد كل مداخلة. وأترجم النصوص المتخصصة في تقنية المعلومات والاقتصاد بخلفية دراسة الماجستير في نظم المعلومات الإدارية (M.Sc.). ولديّ معرفة أساسية بالبورصة وأسواق رأس المال والأوراق المالية، حصلتُ عنها على شهادة «Börsenführerschein» من الاتحاد الألماني لجمعيات البورصة في الجامعات (BVH) عام 2021.",
     verweis: {
       text: "موقعك الإلكتروني بالعربية، باتجاه القراءة من اليمين إلى اليسار (الصفحة بالألمانية)",
       href: "/leistungen/webentwicklung",

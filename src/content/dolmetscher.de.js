@@ -41,7 +41,7 @@ export const INHALT = {
       "Ich dolmetsche und übersetze zwischen Arabisch, Deutsch und Englisch, bei Terminen und für Schriftstücke. Vor Ort in Frankfurt und im Rhein-Main-Gebiet, weiter entfernte Termine nach Absprache, per Video und Telefon bundesweit.",
     portraitAlt: `${PERSON.name}, Dolmetscher und Übersetzer in Frankfurt`,
     belege:
-      "Erste Einsätze 2017, seit 2022 regelmäßig. Über 150 Einsätze bei Polizei, Gerichten, Kliniken und Behörden. Deutsch und Arabisch sind meine Muttersprachen, Englisch spreche ich verhandlungssicher.",
+      "Erste Einsätze 2017, seit 2022 regelmäßig. Über 150 Einsätze bei Polizei, Gerichten, Kliniken und Behörden. 2024 habe ich an der Grundlagenschulung „Dolmetschen im Asylverfahren“ des Bundesamts für Migration und Flüchtlinge teilgenommen (Online-Videotraining). Deutsch und Arabisch sind meine Muttersprachen, Englisch spreche ich verhandlungssicher.",
     belegeVerweis: "Stationen im Lebenslauf",
   },
 
@@ -176,7 +176,7 @@ export const INHALT = {
 
   unternehmen: {
     titel: "Für Unternehmen",
-    text: "Bei Messen und Verhandlungen dolmetsche ich Gespräch für Gespräch. Fachtexte aus IT und Wirtschaft übersetze ich mit dem Hintergrund eines Masterstudiums in Wirtschaftsinformatik (M.Sc.).",
+    text: "Bei Messen und Verhandlungen dolmetsche ich Gespräch für Gespräch. Fachtexte aus IT und Wirtschaft übersetze ich mit dem Hintergrund eines Masterstudiums in Wirtschaftsinformatik (M.Sc.). Grundkenntnisse zu Börse, Kapitalmärkten und Wertpapieren belegt mein Börsenführerschein des Bundesverbands der Börsenvereine an deutschen Hochschulen (2021).",
     verweis: {
       text: "Ihre Website auf Arabisch, mit Leserichtung von rechts nach links",
       href: "/leistungen/webentwicklung",

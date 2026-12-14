@@ -64,7 +64,7 @@ test("Anfahrt: fünf Stufen mit Betrag und Orten, Beispiel Hanau", () => {
 
 test("Belege, Vertraulichkeit und Absage im festgelegten Wortlaut", () => {
   assert.equal(DE.kopf.belege,
-    "Erste Einsätze 2017, seit 2022 regelmäßig. Über 150 Einsätze bei Polizei, Gerichten, Kliniken und Behörden. Deutsch und Arabisch sind meine Muttersprachen, Englisch spreche ich verhandlungssicher.");
+    "Erste Einsätze 2017, seit 2022 regelmäßig. Über 150 Einsätze bei Polizei, Gerichten, Kliniken und Behörden. 2024 habe ich an der Grundlagenschulung „Dolmetschen im Asylverfahren“ des Bundesamts für Migration und Flüchtlinge teilgenommen (Online-Videotraining). Deutsch und Arabisch sind meine Muttersprachen, Englisch spreche ich verhandlungssicher.");
   assert.equal(DE.vertraulichkeit.text,
     "Was ich bei einem Einsatz erfahre, behandle ich vertraulich. Auf Wunsch unterschreibe ich eine Verschwiegenheitsvereinbarung.");
   assert.deepEqual(DE.fragen.liste.map((frage) => frage.q), [
