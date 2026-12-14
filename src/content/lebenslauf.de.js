@@ -30,7 +30,7 @@ import { LEBENSLAUF_PUNKT, LEBENSLAUF_VERWEIS } from "./dolmetscher.verweise.js"
    dahinter und ist ersetzt. Der Voice-AI-Punkt ist auf die zwei Teile
    aufgeteilt, die nachweislich seine sind: die KI-Telefonvorqualifizierung
    in n8n und die Telefonie im Browser. */
-export const LEBENSLAUF_STAND = "November 2026";
+export const LEBENSLAUF_STAND = "Dezember 2026";
 
 export const KURZPROFIL = [
   "Ich baue Software, die Arbeit abschafft. Bei der TOPEOPLE Group GmbH leite ich seit März 2026 die Entwicklung einer internen Sales- und Recruiting-Plattform, die HubSpot und RecruitCRM bereits abgelöst hat und als Nächstes Personio ablösen soll: 19 Fachbereiche, 17 Rollen auf Row-Level-Security, über 90 geplante Jobs für Datenkonsistenz und automatisierte Tests mit Vitest und Playwright. Heute arbeiten 54 Kolleginnen und Kollegen damit.",
@@ -85,6 +85,7 @@ export const STATIONEN = [
           "Robuste Webhook-Verarbeitung: Signaturprüfung, Idempotenz, Retry mit Backoff, Rate-Limit-Strategien",
           "Automatisierte Fehler-Triage: Produktionsfehler werden klassifiziert und als Ticket mit Lösungsvorschlag ausgespielt",
           "Datenmigration und Dublettenbereinigung im Bestands-CRM über eigene Python-Pipelines",
+          "Administration von Google Workspace",
           "Onboarding neuer Teammitglieder, Architekturentscheidungen im Team",
         ],
       },
@@ -120,6 +121,7 @@ export const STATIONEN = [
       "KI-gestützte SEO-Automatisierung mit n8n: Content-Erstellung, Keyword-Recherche und Veröffentlichung automatisiert; organischer Traffic 35 Prozent höher innerhalb von drei Monaten, gemessen in der Google Search Console",
       "Google Ads, Analytics und Tag Manager eingerichtet und ausgewertet",
       "Auslieferung und Betrieb mit Docker und CI/CD-Pipelines",
+      "Administration von Google Workspace",
     ],
   },
   {
@@ -302,6 +304,7 @@ export const KENNTNISSE = [
       { marke: "gitlab", name: "GitLab CI/CD" },
       "vercel",
       "azure",
+      "googleworkspace",
     ],
     inhalt: "SQL und NoSQL, Monitoring",
   },

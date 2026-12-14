@@ -172,6 +172,7 @@ export const LEISTUNGEN = [
       "Web-Formulare mit Validierung, Routing und Datenmapping an n8n anbinden",
       "KI-Schritte im Workflow: GPT-Anreicherung, Klassifizierung, Textbausteine",
       "Monitoring, Fehlerbehandlung, Rate-Limit- und Retry-Strategien",
+      "Verwaltung von Google Workspace: Nutzer, Domain und Sicherheit",
     ],
     ablauf: [
       {
@@ -1262,6 +1263,7 @@ export const LEISTUNGEN = [
       "Protokollierung jedes Schritts, damit Entscheidungen nachvollziehbar bleiben",
       "Evaluation gegen einen festen Testsatz statt Bauchgefühl",
       "Kostenkontrolle und Abbruchbedingungen gegen endlose Schleifen",
+      "Betrieb der Umgebung: eigene MCP-Server, dazu Konten und Rechte in den angebundenen Systemen, etwa Google Workspace",
     ],
     ablauf: [
       {
@@ -1304,6 +1306,10 @@ export const LEISTUNGEN = [
       {
         q: "Welche Frameworks setzen Sie ein?",
         a: "Je nach Anforderung n8n für die Orchestrierung, LangChain für Retrieval und Werkzeuganbindung, sowie die Modell-APIs von OpenAI, Azure OpenAI und Anthropic Claude. Die Auswahl richtet sich nach Datenschutzanforderung, Kosten und Qualität, nicht nach Mode.",
+      },
+      {
+        q: "Übernehmen Sie auch Aufbau und Betrieb der KI-Infrastruktur?",
+        a: "Ja. Dazu gehören n8n in der Cloud oder selbst gehostet, Schnittstellen und eigene MCP-Server für kontrollierten KI-Zugriff auf Unternehmensdaten sowie die Konten und Rechte in den angebundenen Systemen, etwa Google Workspace. Was überwacht wird und wer im Störfall benachrichtigt wird, legen wir vor dem Start fest.",
       },
       {
         q: "Was kostet die Entwicklung eines KI-Agenten?",

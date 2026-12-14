@@ -61,6 +61,8 @@ export const MARKEN = {
   slack: { name: "Slack", Icon: zeichen("FaSlack") },
   calendly: { name: "Calendly", Icon: zeichen("SiCalendly"), farbe: "#006BFF" },
   docuseal: { name: "DocuSeal" },
+  // Simple Icons has no Workspace mark; the Google "G" stands in beside the name.
+  googleworkspace: { name: "Google Workspace", Icon: zeichen("SiGoogle"), farbe: "#4285F4" },
   googleads: { name: "Google Ads", Icon: zeichen("SiGoogleads"), farbe: "#4285F4" },
   googleanalytics: { name: "Google Analytics", Icon: zeichen("SiGoogleanalytics"), farbe: "#E37400" },
   googletagmanager: { name: "Google Tag Manager", Icon: zeichen("SiGoogletagmanager"), farbe: "#246FDB" },
