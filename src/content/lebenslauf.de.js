@@ -329,10 +329,16 @@ export const SPRACHEN = [
   { sprache: "Englisch", niveau: "verhandlungssicher" },
 ];
 
+/* Neueste zuerst. Die beiden KNIME-Zertifikate sind im April 2025 ausgelaufen
+   und stehen deshalb mit ihrer Gültigkeit da, statt wie laufende zu wirken. */
 export const ZERTIFIKATE = [
-  "React.js",
   "Machine Learning Operations (MLOps) für generative KI",
+  "Inspect Rich Documents with Gemini Multimodality and Multimodal RAG",
+  "React.js",
+  "Advanced Proficiency in KNIME Analytics Platform (gültig bis 04/2025)",
+  "Basic Proficiency in KNIME Analytics Platform (gültig bis 04/2025)",
   "SAP BusinessObjects Web Intelligence, Grundlagen",
+  "DAAD-Sprachzertifikat Englisch C1",
 ];
 
 /* Der Werdegang als Zeitachse (Werdegang.jsx), auf /lebenslauf und
