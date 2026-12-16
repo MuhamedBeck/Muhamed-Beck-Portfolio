@@ -21,6 +21,7 @@ test("jeder Ausgang wird ein Zustand, den das Fenster zeigen kann", async () => 
     [json(200, { uebergabe: true, sprache: "de" }), "uebergabe"],
     [json(429, {}), "zuSchnell"],
     [json(503, { pause: true }), "pause"],
+    [json(502, { gestoert: true }), "fehler"],
     [json(500, {}), "fehler"],
     [async () => new Response("<html>", { status: 200 }), "fehler"],
     [async () => { throw new TypeError("offline"); }, "fehler"],
@@ -28,6 +29,12 @@ test("jeder Ausgang wird ein Zustand, den das Fenster zeigen kann", async () => 
   for (const [ersatz, art] of faelle) {
     assert.equal((await mitFetch(ersatz, () => chatFragen("Was kostet eine Website?", []))).art, art);
   }
+});
+
+test("eine hängende Anfrage wird abgebrochen", async () => {
+  let signal;
+  await mitFetch(async (_, optionen) => { signal = optionen.signal; return json(200, { antwort: "", quellen: [] })(); }, () => chatFragen("Hallo?", []));
+  assert.ok(signal instanceof AbortSignal);
 });
 
 test("nur die letzten vier Nachrichten reisen mit, ohne Quellen", async () => {

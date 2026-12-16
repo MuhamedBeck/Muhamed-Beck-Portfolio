@@ -38,7 +38,18 @@ const verlaufPruefen = (roh) =>
     .slice(-MAX_VERLAUF)
     .map(({ rolle, text }) => ({ rolle, text: text.trim().slice(0, MAX_ZEILE) }));
 
+/* Ein Anschluss mit IPv6 hat ein ganzes Netz voller Adressen; gezählt wird
+   das Netz (die ersten vier Blöcke), nicht die einzelne Adresse. */
+const zaehlSchluessel = (request) => {
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unbekannt";
+  return ip.includes(":") ? ip.split(":").slice(0, 4).join(":") : ip;
+};
+
+/* 3036 meldet Workers AI, 4006 die Schnittstelle davor. */
+const KONTINGENT_LEER = /\b(?:3036|4006)\b|daily free allocation/i;
+
 const lesen = async (request) => {
+  if (Number(request.headers.get("Content-Length") ?? 0) > MAX_ZEICHEN_ANFRAGE) return null;
   const text = await request.text();
   if (text.length > MAX_ZEICHEN_ANFRAGE) return null;
   try {
@@ -69,13 +80,13 @@ export async function chatBeantworten(request, env) {
   if (gruss) return antwortJson(200, { antwort: gruss, quellen: [] });
 
   // Die IP-Adresse dient nur als Schlüssel der Zählung und wird nicht abgelegt.
-  const grenze = await env.CHAT_GRENZE?.limit({ key: request.headers.get("CF-Connecting-IP") ?? "unbekannt" });
+  const grenze = await env.CHAT_GRENZE?.limit({ key: zaehlSchluessel(request) });
   if (grenze && !grenze.success) return antwortJson(429, { zuSchnell: true });
 
   const verlauf = verlaufPruefen(daten.verlauf);
   const davor = verlauf.filter((zeile) => zeile.rolle === "gast").map((zeile) => zeile.text);
-  const auszuege = auszuegeFuer(frage, davor);
 
+  let auszuege;
   const runde = async (nachtrag) => {
     const { response } = await env.AI.run(MODELL, {
       messages: nachrichten({ frage, verlauf, auszuege, nachtrag }),
@@ -83,10 +94,11 @@ export async function chatBeantworten(request, env) {
       // Dieselbe Frage bekommt dieselbe Antwort, so wie sie getestet wurde.
       temperature: 0,
     });
-    return auswerten(response, auszuege, frage);
+    return auswerten(response, auszuege, frage, davor.at(-1));
   };
 
   try {
+    auszuege = auszuegeFuer(frage, davor);
     let ergebnis = await runde();
     // Eine zweite Runde, höchstens eine. Stört nur die Wortwahl, bleibt die
     // erste Antwort stehen, falls die zweite nicht besser ist.
@@ -98,8 +110,10 @@ export async function chatBeantworten(request, env) {
     const { antwort, quellen } = ergebnis;
     return antwortJson(200, antwort ? { antwort, quellen } : { uebergabe: true, sprache: KUERZEL[spracheVon(frage)] });
   } catch (fehler) {
-    // Nur die Nummer, die Workers AI vorn in die Meldung schreibt.
-    console.error(`chat: Modell nicht erreichbar (${/^\d{4}/.exec(fehler?.message ?? "")?.[0] ?? "ohne Nummer"})`);
-    return antwortJson(503, { pause: true });
+    const meldung = fehler?.message ?? "";
+    // Nur die Nummer, die Workers AI in die Meldung schreibt.
+    console.error(`chat: Modell nicht erreichbar (${/\b\d{4}\b/.exec(meldung)?.[0] ?? "ohne Nummer"})`);
+    // Pause heißt: bis morgen. Eine kurze Störung soll das nicht behaupten.
+    return KONTINGENT_LEER.test(meldung) ? antwortJson(503, { pause: true }) : antwortJson(502, { gestoert: true });
   }
 }

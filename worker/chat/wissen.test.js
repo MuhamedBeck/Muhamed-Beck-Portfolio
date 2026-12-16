@@ -66,6 +66,13 @@ test("die Seite, die am besten passt, stellt sich selbst vor", () => {
   assert.ok(texte.some((text) => text.includes("nimmt Anrufe für Ihr Unternehmen an")), texte.map((text) => text.slice(0, 50)).join(" | "));
 });
 
+// Solche Wörter gibt es an jedem JavaScript-Objekt.
+test("Wörter wie „constructor“ bringen die Suche nicht zum Absturz", () => {
+  for (const frage of ["Schreiben Sie auch JavaScript constructor?", "constructor", "toString valueOf hasOwnProperty"]) {
+    assert.deepEqual(auszuegeFuer(frage, ["constructor"]).slice(0, 2), [UEBERBLICK, KONTAKT]);
+  }
+});
+
 test("eine Nachfrage zum Ablauf findet den Ablauf des Themas davor", () => {
   const gefunden = auszuegeFuer("Und wie läuft das ab?", ["Was kostet ein Chatbot?"]);
   assert.ok(gefunden.some((auszug) => auszug.pfad === "/leistungen/chatbot-entwicklung" && auszug.text.startsWith("Ablauf")));

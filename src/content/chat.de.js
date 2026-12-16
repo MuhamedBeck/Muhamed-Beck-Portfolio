@@ -6,6 +6,9 @@
 
 export const CHAT_FENSTER = {
   titel: "Fragen Sie den Chatbot",
+  verlauf: "Gespräch",
+  /* Nur für Screenreader, vor jeder Zeile. */
+  sprecher: { gast: "Sie: ", bot: "Chatbot: " },
   hinweis: "Hier antwortet eine KI. Sie kennt nur die Inhalte dieser Website.",
   gruss: "Guten Tag! Was möchten Sie über Leistungen, Preise oder den Ablauf wissen?",
   /* Drei Bereiche, drei Fragen: Website, Chatbot, Dolmetschen. */
@@ -33,4 +36,5 @@ export const CHAT_FENSTER = {
   fehler: "Die Verbindung hat nicht geklappt. Bitte versuchen Sie es noch einmal.",
   datenschutz: "Bitte keine persönlichen Daten eingeben. Das Gespräch wird nicht gespeichert.",
   datenschutzVerweis: "Datenschutz",
+  ohneSkript: "Der Chatbot braucht JavaScript. Schreiben Sie direkt an",
 };

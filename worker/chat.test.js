@@ -89,6 +89,9 @@ test("falsche Methode, fremde Herkunft und kaputte Eingaben kosten keinen Modell
     [post({ frage: "   " }), 400],
     [post({ frage: 42 }), 400],
     [post({ frage: "x".repeat(MAX_FRAGE + 1) }), 400],
+    [post({ frage: "Hallo?", verlauf: [{ rolle: "gast", text: "x".repeat(9_000) }] }), 400],
+    [post("null"), 400],
+    [post("[]"), 400],
   ];
   for (const [anfrage, status] of faelle) {
     const env = umgebung("Ab 2.900 € [1].");
@@ -104,12 +107,31 @@ test("zu viele Fragen kurz hintereinander ergeben 429, ohne Modellaufruf", async
   assert.equal(env.aufrufe.length, 0);
 });
 
-test("ist das Tageskontingent leer oder das Modell gestört, kommt 503", async () => {
-  for (const env of [umgebung(new Error("4006: you have used up your daily free allocation")), { CHAT_GRENZE: umgebung("").CHAT_GRENZE }]) {
-    const antwort = await chatBeantworten(post({ frage: "Was kostet eine Website?" }), env);
-    assert.equal(antwort.status, 503);
-    assert.deepEqual(await antwort.json(), { pause: true });
+test("nur das leere Tageskontingent heißt Pause, jede andere Störung ist vorübergehend", async () => {
+  const faelle = [
+    [new Error("3036: You have used up your daily free allocation of 10,000 neurons."), 503, { pause: true }],
+    [new Error("3040: Capacity temporarily exceeded, please try again."), 502, { gestoert: true }],
+    [new TypeError("network"), 502, { gestoert: true }],
+  ];
+  for (const [fehler, status, body] of faelle) {
+    const antwort = await chatBeantworten(post({ frage: "Was kostet eine Website?" }), umgebung(fehler));
+    assert.equal(antwort.status, status, fehler.message);
+    assert.deepEqual(await antwort.json(), body);
   }
+  const ohneBindung = await chatBeantworten(post({ frage: "Was kostet eine Website?" }), {});
+  assert.equal(ohneBindung.status, 502);
+});
+
+test("die Zählung fasst ein IPv6-Netz zusammen", async () => {
+  const schluessel = [];
+  const env = { ...umgebung("Eine Firmen-Website kostet ab 2.900 € [1]."), CHAT_GRENZE: { limit: async ({ key }) => (schluessel.push(key), { success: true }) } };
+  for (const ip of ["2001:db8:1:2:aaaa::1", "2001:db8:1:2:bbbb::2", "192.0.2.7"]) {
+    const anfrage = post({ frage: "Was kostet eine Website?" });
+    anfrage.headers.set("CF-Connecting-IP", ip);
+    await chatBeantworten(anfrage, env);
+  }
+  assert.equal(schluessel[0], schluessel[1]);
+  assert.equal(schluessel[2], "192.0.2.7");
 });
 
 test("der Verlauf wird gekürzt und nur in bekannter Form übernommen", async () => {

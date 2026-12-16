@@ -158,7 +158,8 @@ const woerter = (text) =>
 const begriffe = (text) =>
   woerter(text)
     .flatMap((wort) => {
-      const andere = SYNONYME[wort] ?? "";
+      // hasOwn, weil jedes Objekt auch ein Feld „constructor“ hat.
+      const andere = Object.hasOwn(SYNONYME, wort) ? SYNONYME[wort] : "";
       return andere.startsWith("=") ? andere.slice(1).split(" ") : [wort, ...andere.split(" ").filter(Boolean)];
     })
     .map(stamm);

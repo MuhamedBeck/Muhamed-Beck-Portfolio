@@ -4,6 +4,10 @@
 
 export const MAX_FRAGE = 300;
 
+/* Zwei Runden des Modells dauern höchstens ein paar Sekunden. Hängt die
+   Anfrage länger, soll das Fenster wieder benutzbar sein. */
+const FRIST_MS = 30_000;
+
 /** Wie viele Nachrichten mitreisen, damit „Und ein Relaunch?“ verstanden wird. */
 const MAX_VERLAUF = 4;
 
@@ -21,6 +25,7 @@ export async function chatFragen(frage, verlauf) {
     const antwort = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(FRIST_MS),
       body: JSON.stringify({
         frage,
         verlauf: verlauf.slice(-MAX_VERLAUF).map(({ von, text }) => ({ rolle: von, text })),

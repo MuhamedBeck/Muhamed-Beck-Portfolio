@@ -20,7 +20,6 @@ const BLASE = {
   gast: "ms-auto rounded-2xl rounded-ee-sm bg-accent text-accent-ink",
   bot: "me-auto rounded-2xl rounded-es-sm border border-hairline bg-ink text-paper",
 };
-const SPRECHER = { gast: "Sie: ", bot: "Chatbot: " };
 
 const KONTAKTWEGE = {
   [CONTACT.email]: mailtoHref(),
@@ -44,7 +43,7 @@ const MitKontakt = ({ text }) =>
 
 const Zeile = ({ zeile, daten }) => (
   <li className={`chat-zeile max-w-[88%] px-4 py-2.5 text-[0.9375rem] leading-relaxed ${BLASE[zeile.von]}`} dir="auto">
-    <span className="sr-only">{SPRECHER[zeile.von]}</span>
+    <span className="sr-only">{daten.sprecher[zeile.von]}</span>
     <MitKontakt text={zeile.text} />
     {zeile.quellen?.length ? (
       <span dir="ltr" className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-paper-mute">
@@ -119,7 +118,7 @@ export const LiveChat = ({ daten }) => {
         ref={verlauf}
         role="log"
         tabIndex={0}
-        aria-label="Gespräch"
+        aria-label={daten.verlauf}
         aria-busy={laeuft}
         className="h-[21rem] overflow-y-auto overscroll-contain px-4 py-5 sm:px-5">
         <p className="text-center text-xs leading-relaxed text-paper-mute">{daten.hinweis}</p>
@@ -141,7 +140,10 @@ export const LiveChat = ({ daten }) => {
                   disabled={!bereit}
                   onClick={() => {
                     stellen(beispiel);
-                    feld.current?.focus({ preventScroll: true });
+                    // Der Knopf verschwindet gleich. Der Fokus geht ins Gespräch
+                    // und nicht ins Feld, sonst klappt auf dem Telefon die
+                    // Tastatur über die Antwort.
+                    verlauf.current?.focus({ preventScroll: true });
                   }}
                   className="cursor-pointer rounded-2xl border border-hairline-strong px-4 py-2 text-start text-sm text-paper-dim transition-colors hover:border-accent hover:text-paper">
                   {beispiel}
@@ -156,6 +158,8 @@ export const LiveChat = ({ daten }) => {
         onSubmit={(ereignis) => {
           ereignis.preventDefault();
           stellen(eingabe);
+          // Der Sendeknopf wird gleich gesperrt und verlöre den Fokus.
+          feld.current?.focus({ preventScroll: true });
         }}
         className="flex items-center gap-2 border-t border-hairline px-3 py-3 sm:px-4">
         <label htmlFor="chat-frage" className="sr-only">
@@ -192,7 +196,7 @@ export const LiveChat = ({ daten }) => {
       {/* Ohne Skript antwortet hier niemand. Den Satz zeigt index.css nur dann. */}
       {bereit ? null : (
         <p className="ohne-skript px-4 pb-4 text-sm leading-relaxed text-paper-soft sm:px-5">
-          Der Chatbot braucht JavaScript. Schreiben Sie direkt an{" "}
+          {daten.ohneSkript}{" "}
           <a href={mailtoHref()} className="text-accent underline-offset-4 hover:underline">
             {CONTACT.email}
           </a>

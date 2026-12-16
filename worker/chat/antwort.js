@@ -67,12 +67,14 @@ export const nachrichten = ({ frage, verlauf, auszuege, nachtrag }) => [
 
 const MARKE = /\s*\[\s*\d{1,2}(?:\s*[,;]\s*\d{1,2})*\s*\]/g;
 
-/* Zahlen nur als Ziffernfolge vergleichen: „2.900“, „2,900“ und „٢٩٠٠“ sind
-   derselbe Preis in drei Sprachen. */
-const ARABISCH = /[٠-٩]/g;
-const zahlen = (text) =>
-  (text.replace(ARABISCH, (ziffer) => String(ziffer.charCodeAt(0) - 0x0660)).match(/\d+(?:[.,٫٬]\d+)*/g) ?? [])
-    .map((zahl) => zahl.replace(/\D/g, ""));
+/* Zahlen nach ihrem Wert vergleichen: „2.900“, „2,900“ und „٢٩٠٠“ sind
+   derselbe Preis in drei Sprachen, „1,40“ und „140“ nicht. Ein Trenner vor
+   genau drei Ziffern trennt Tausender, jeder andere die Nachkommastellen. */
+const FREMDE_ZIFFER = /[\u0660-\u0669\u06F0-\u06F9]/g;
+const ZAHL = /\d+(?:[.,\u066B\u066C]\d+)*/g;
+const lateinisch = (text) => text.replace(FREMDE_ZIFFER, (ziffer) => String(ziffer.charCodeAt(0) & 0xf));
+const alsWert = (zahl) => Number(zahl.replace(/[.,\u066C](?=\d{3}(?:\D|$))/g, "").replace(/[,\u066B]/g, "."));
+const zahlen = (text) => (lateinisch(text).match(ZAHL) ?? []).map(alsWert);
 
 /* Die Antwort in Abschnitte zerlegt, jeder mit den Auszügen, die seine Marke
    nennt. Text nach der letzten Marke hat keine eigene; für ihn gelten alle
@@ -91,49 +93,62 @@ const abschnitte = (roh, auszuege) => {
   return { teile, rest: roh.slice(anfang) };
 };
 
+/* Beträge ohne Ziffern und Nachlässe. Sie kommen nur durch, wenn der genannte
+   Auszug dasselbe Wort enthält. */
+const OHNE_ZIFFERN = /\p{L}*(?:hundert|tausend|hundred|thousand|rabatt|nachlass|gutschein|discount)\p{L}*|\d\s?k\b|خصم|ألف|مئة|مائة/giu;
+
 const zahlenBelegt = (text, belege) => {
   const bekannt = new Set(belege.flatMap((beleg) => zahlen(beleg.text)));
-  return zahlen(text).every((zahl) => bekannt.has(zahl));
+  const quelle = belege.map((beleg) => beleg.text.toLowerCase()).join(" ");
+  return (
+    zahlen(text).every((zahl) => bekannt.has(zahl)) &&
+    (text.match(OHNE_ZIFFERN) ?? []).every((wort) => quelle.includes(wort.toLowerCase()))
+  );
 };
 
 /* Woran man erkennt, zu welcher Leistung ein Festpreis gehört, in den drei
    Sprachen, in denen der Chatbot antwortet. Ohne diese Prüfung stand im
-   Versuch neben „Chatbot“ der Preis der Überarbeitung. */
+   Versuch neben „Chatbot“ der Preis der Überarbeitung. „Bot“ nur als ganzes
+   Wort: Es steckt auch in „Angebot“. */
 export const PREIS_WOERTER = {
-  update: /überarbeit|modernis|moderner|auffrisch|aufgefrischt|anpass|barrierefrei|redesign|refresh|rework|updat|accessib|تحديث|تجديد|تعديل/i,
-  website: /website|webseite|homepage|internetseite|موقع/i,
+  update: /überarbeit|modernis|moderniz|moderner|auffrisch|aufgefrischt|anpass|aktualisier|erneuer|redesign|refresh|rework|updat|overhaul|revamp|revis|تحديث|تجديد|تعديل/i,
+  website: /website|webseite|webauftritt|homepage|internetseite|internetauftritt|موقع/i,
   relaunch: /relaunch|neustart|إعادة/i,
-  webApp: /web-?\s?app|buchung|anwendung|booking|تطبيق|حجز/i,
+  webApp: /web-?\s?app|buchungs|web-?anwendung|booking|تطبيق|حجز/i,
   portal: /portal|بوابة/i,
-  pilot: /pilot|workflow|automatis|automat|أتمتة|سير العمل/i,
-  chatbot: /bot|روبوت|بوت|دردشة/i,
+  pilot: /pilot|workflow|automatisier|automation|أتمتة|سير العمل/i,
+  chatbot: /chat-?bot|(?<!\p{L})bots?(?!\p{L})|روبوت|بوت|دردشة/iu,
 };
+/* Alles andere aus dem Angebot hat keinen Festpreis. Steht es neben einem
+   Betrag, hilft auch die Frage nicht weiter. */
+const OHNE_FESTPREIS = /seo|(?<!\p{L})geo(?!\p{L})|hubspot|crm|telefon|voice|beratung|schulung|recruiting|linkedin|dolmetsch|übersetz|agent|consult|interpret|translat|ترجم/iu;
 
 /* „Website“ steht auch in „Relaunch einer Website“ und „Chatbot für die
-   Website“. Nennt ein Satz daneben etwas Genaueres, zählt nur das. */
+   Website“. Nennt der Satz daneben etwas Genaueres, zählt nur das. */
+const GENAUER = ["update", "relaunch", "webApp", "portal", "chatbot"];
 const leistungenIn = (text) => {
   const namen = Object.keys(PREIS_WOERTER).filter((name) => PREIS_WOERTER[name].test(text));
-  return namen.length > 1 ? namen.filter((name) => name !== "website") : namen;
+  if (!namen.length) return OHNE_FESTPREIS.test(text) ? ["andere"] : [];
+  return namen.some((name) => GENAUER.includes(name)) ? namen.filter((name) => name !== "website") : namen;
 };
 
 /* Jeder Festpreis muss zu der Leistung gehören, die davor im selben Satz
    steht, sonst zu der dahinter. Nennt der Satz gar keine („Das kostet ab
-   990 €“), zählt die Frage. */
-const ZAHL = /\d+(?:[.,\u066B\u066C]\d+)*/g;
-const preisePassen = (antwort, frage) =>
-  antwort
-    .replace(ARABISCH, (ziffer) => String(ziffer.charCodeAt(0) - 0x0660))
+   990 €“), zählt die Frage, und nennt auch die keine, die Frage davor. */
+const preisePassen = (antwort, frage, davor) =>
+  lateinisch(antwort)
     .split(/(?<=[.!?؟])\s+/)
     .every((satz) => {
       let ende = 0;
       return [...satz.matchAll(ZAHL)].every((fund) => {
-        const betrag = Number(fund[0].replace(/\D/g, ""));
+        const betrag = alsWert(fund[0]);
         const passend = Object.keys(FESTPREIS).filter((name) => FESTPREIS[name] === betrag);
         if (!passend.length) return true;
-        const davor = satz.slice(ende, fund.index);
+        const vorher = satz.slice(ende, fund.index);
         const danach = satz.slice(fund.index + fund[0].length);
         ende = fund.index + fund[0].length;
-        const gemeint = [davor, satz.slice(0, fund.index), danach, frage].map(leistungenIn).find((namen) => namen.length) ?? [];
+        const gemeint =
+          [vorher, satz.slice(0, fund.index), danach, frage, davor].map(leistungenIn).find((namen) => namen.length) ?? [];
         return passend.some((name) => gemeint.includes(name));
       });
     });
@@ -147,13 +162,14 @@ const spannenGanz = (antwort, auszuege) => {
   const genannt = new Set(zahlen(antwort));
   return texte
     .flatMap((text) => [...text.matchAll(SPANNE)])
-    .map(([, unten, oben]) => [unten.replace(/\D/g, ""), oben.replace(/\D/g, "")])
+    .map(([, unten, oben]) => [alsWert(unten), alsWert(oben)])
     .filter(([unten]) => genannt.has(unten) && !einzeln.has(unten))
     .every(([unten], _, alle) => alle.some(([u, oben]) => u === unten && genannt.has(oben)));
 };
 
 const ALS_PERSON = /\b(ich|mir|mich|mein(?:e[mnrs]?)?)\b/i;
 const MIT_PRONOMEN = /(?:^|[.!?]\s+)Er\s/;
+const DOLMETSCHEN = /dolmetsch|übersetz|interpret|translat|ترجم/i;
 
 /**
  * Macht aus der Rohantwort des Modells, was der Besucher sieht.
@@ -165,9 +181,10 @@ const MIT_PRONOMEN = /(?:^|[.!?]\s+)Er\s/;
  * @param {unknown} roh
  * @param {import("./wissen.js").Auszug[]} auszuege
  * @param {string} [frage]
+ * @param {string} [davor]  die Frage davor, für „Und was kostet das?“
  * @returns {{ antwort: string, quellen: Array<{ titel: string, pfad: string }>, mangel?: string } | { uebergabe: true, grund?: string }}
  */
-export function auswerten(roh, auszuege, frage = "") {
+export function auswerten(roh, auszuege, frage = "", davor = "") {
   const ohneWort = typeof roh === "string" ? roh.replaceAll(KEINE_ANTWORT, " ") : "";
   const antwort = ohneWort
     .replace(MARKE, "")
@@ -182,12 +199,13 @@ export function auswerten(roh, auszuege, frage = "") {
   const { teile, rest } = abschnitte(ohneWort, auszuege);
   const belege = [...new Set(teile.flatMap((teil) => teil.belege))];
   if (!belege.length) return { uebergabe: true, ...(ohneWort === roh ? { grund: "quelle" } : {}) };
-  if (!teile.every((teil) => zahlenBelegt(teil.text, teil.belege)) || !zahlenBelegt(rest, belege)) {
-    return { uebergabe: true, grund: "zahl" };
-  }
-  if (!preisePassen(antwort, frage)) return { uebergabe: true, grund: "preis" };
+  // Nach der letzten Marke stünde ein Satz ohne Quelle.
+  if (/\p{L}{2}/u.test(rest)) return { uebergabe: true, grund: "quelle" };
+  if (!teile.every((teil) => zahlenBelegt(teil.text, teil.belege))) return { uebergabe: true, grund: "zahl" };
+  if (!preisePassen(antwort, frage, davor)) return { uebergabe: true, grund: "preis" };
   if (!spannenGanz(antwort, auszuege)) return { uebergabe: true, grund: "spanne" };
-  if (belege.some((beleg) => beleg.pfad.startsWith("/dolmetscher")) && findeBezeichnungen(antwort).length) {
+  const umsDolmetschen = belege.some((beleg) => beleg.pfad.startsWith("/dolmetscher")) || DOLMETSCHEN.test(`${frage} ${antwort}`);
+  if (umsDolmetschen && findeBezeichnungen(antwort).length) {
     return { uebergabe: true, grund: "bezeichnung" };
   }
 

@@ -131,3 +131,44 @@ test("ein Festpreis kommt nur bei seiner Leistung durch", () => {
 test("jeder Festpreis hat Wörter, an denen er erkannt wird", () => {
   assert.deepEqual(Object.keys(PREIS_WOERTER).sort(), Object.keys(FESTPREIS).sort());
 });
+
+test("„Angebot“ ist kein Bot, und eine barrierefreie Website ist keine Überarbeitung", () => {
+  const pruefen = (roh, frage, davor) => auswerten(roh, [UEBERBLICK], frage, davor);
+  for (const falsch of [
+    "Das Angebot für eine neue Website beginnt bei 1.490 € [1].",
+    "Eine barrierefreie Website kostet ab 990 € [1].",
+    "SEO kostet ab 2.900 € [1].",
+  ]) assert.equal(pruefen(falsch, "Was kostet SEO für meine Website?").grund, "preis", falsch);
+  for (const richtig of [
+    "Das Angebot für eine neue Website beginnt bei 2.900 € [1].",
+    "Eine bestehende Website erneuern kostet ab 990 € [1].",
+    "Ein Webauftritt kostet ab 2.900 € [1].",
+    "An overhaul of your website costs from €990 [1].",
+  ]) assert.ok(pruefen(richtig).antwort, richtig);
+});
+
+test("nennt weder Satz noch Frage die Leistung, zählt die Frage davor", () => {
+  assert.ok(auswerten("Das kostet ab 1.490 € [1].", [UEBERBLICK], "Und was kostet das?", "Baut ihr auch Chatbots?").antwort);
+  assert.equal(auswerten("Das kostet ab 1.490 € [1].", [UEBERBLICK], "Und was kostet das?", "Baut ihr auch Websites?").grund, "preis");
+});
+
+test("auch der letzte Satz braucht eine Quelle", () => {
+  assert.deepEqual(auswerten("Eine Website kostet ab 2.900 € [1]. Dazu gibt es zehn Prozent Rabatt.", AUSZUEGE), { uebergabe: true, grund: "quelle" });
+});
+
+test("Zahlwörter und Rabatte, die kein Auszug nennt, kommen nicht durch", () => {
+  assert.equal(auswerten("Eine Website kostet zweitausend Euro [1].", AUSZUEGE).grund, "zahl");
+  assert.equal(auswerten("Für Vereine gibt es einen Rabatt [1].", AUSZUEGE).grund, "zahl");
+  assert.equal(auswerten("Eine Website kostet 3k [1].", AUSZUEGE).grund, "zahl");
+});
+
+test("Komma und Tausenderpunkt sind nicht dasselbe", () => {
+  const zeile = [{ titel: "Übersetzung", pfad: "/dolmetscher-arabisch-frankfurt", text: "Übersetzung 1,40\u00A0€ je Normzeile." }];
+  assert.ok(auswerten("Das kostet 1,40 € je Normzeile [1].", zeile).antwort);
+  assert.ok(auswerten("It costs €1.40 per line [1].", zeile).antwort);
+  assert.equal(auswerten("Das kostet 140 € je Normzeile [1].", zeile).grund, "zahl");
+});
+
+test("beim Thema Dolmetschen gilt die Wortliste, egal welche Quelle genannt ist", () => {
+  assert.equal(auswerten("Nein, Muhamed Nur Beck ist kein beeidigter Dolmetscher [1].", AUSZUEGE, "Sind Sie beeidigter Dolmetscher?").grund, "bezeichnung");
+});
