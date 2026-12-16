@@ -1,13 +1,8 @@
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
 import { useDict } from "../i18n";
 import ui from "../i18n/dict/ui";
 import { CONTACT, mailtoHref } from "../content/site";
-
-/* Nichts zu abonnieren: Der Wert wechselt nur einmal, vom vorgerenderten HTML
-   (false) zum Browser, in dem React läuft (true). */
-const abonnieren = () => () => {};
-const imBrowser = () => true;
-const imVorrendern = () => false;
+import { useBereit } from "./useBereit";
 
 /**
  * Sendeknopf der Anfrageformulare der Seite.
@@ -29,7 +24,7 @@ const imVorrendern = () => false;
  * @param {string}  props.ladeText  Beschriftung während des Sendens
  */
 export const SendeKnopf = ({ laedt, ladeText, children }) => {
-  const bereit = useSyncExternalStore(abonnieren, imBrowser, imVorrendern);
+  const bereit = useBereit();
   const t = useDict(ui);
 
   return (

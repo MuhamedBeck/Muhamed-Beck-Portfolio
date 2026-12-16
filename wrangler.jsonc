@@ -16,6 +16,14 @@
   "vars": {
     "ANFRAGEN_REPO": "MuhamedBeck/anfragen"
   },
+  // The chatbot on /leistungen/chatbot-entwicklung (worker/chat.js). The model
+  // runs on Workers AI within the free daily allocation, which ends with an
+  // error instead of a bill as long as no paid Workers plan is booked. The rate
+  // limit allows eight questions a minute per visitor and Cloudflare location.
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    { "name": "CHAT_GRENZE", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } }
+  ],
   // Worker logs in the dashboard, so a failed save is visible after the fact.
   "observability": {
     "enabled": true

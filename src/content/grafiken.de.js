@@ -40,21 +40,3 @@ export const SPANNE_RELAUNCH = {
   baender: [{ von: 8000, bis: 20000, text: "Markt 8.000 bis 20.000\u00A0€", ton: "leise" }],
   marke: { wert: FESTPREIS.relaunch, text: `mein Festpreis ab ${euro(FESTPREIS.relaunch)}` },
 };
-
-/* Beispielgespräch für die Seite zum KI-Chatbot. Die Werkstatt ist gedacht, und
-   so steht es auch unter dem Bild. Gezeigt werden die drei Dinge, auf die es
-   ankommt: Hinweis auf die KI, Antwort mit Quelle, Übergabe statt Raten. */
-export const CHAT_BEISPIEL = {
-  titel: "Chat mit der Fahrradwerkstatt",
-  hinweis: "Hier antwortet eine KI. Auf Wunsch übernimmt ein Mensch.",
-  nachrichten: [
-    { von: "gast", text: "Habt ihr samstags offen?" },
-    { von: "bot", text: "Ja, samstags von 9 bis 13 Uhr.", quelle: "Kontakt und Öffnungszeiten" },
-    { von: "gast", text: "Repariert ihr auch E-Bikes, die ich woanders gekauft habe?" },
-    {
-      von: "bot",
-      text: "Dazu steht in unseren Unterlagen nichts. Ich gebe die Frage an die Werkstatt weiter. Wohin darf die Antwort gehen?",
-    },
-  ],
-  uebergabe: "An die Werkstatt übergeben, mit dem ganzen Verlauf",
-};

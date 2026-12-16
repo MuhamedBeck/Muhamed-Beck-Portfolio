@@ -196,6 +196,12 @@ const probe = async () => {
   // arrives and the archive quietly stays empty.
   for (const mangel of archivStatusMaengel(await get("/api/anfrage/status"))) fail("Anfrage-Archiv", mangel);
 
+  // 6. The chatbot (worker/chat.js). Same reasoning as the archive: a GET must
+  //    reach the Worker. It asks no question, so it costs none of the daily
+  //    allocation.
+  const chat = await get("/api/chat");
+  if (chat.status !== 405) fail("Chatbot", `/api/chat answered HTTP ${chat.status}, expected 405 from the Worker`);
+
   return failures;
 };
 
@@ -221,5 +227,5 @@ if (failures.length) {
 console.log(
   `check-live: ${BASE} OK - ${FORMS.length} contact forms render with a locked send button, ` +
     `WhatsApp and phone links in place, ${ROUTES.length} routes answer 200, ` +
-    "IndexNow key, sitemap and request archive in place, archive token valid"
+    "IndexNow key, sitemap, request archive and chatbot in place, archive token valid"
 );

@@ -967,7 +967,7 @@ export const ROUTES = [
     description:
       "Datenschutzerklärung für muhamedbeck.com: Informationen zur Verarbeitung personenbezogener Daten nach DSGVO.",
     h1: "Datenschutzerklärung",
-    lastmod: "2026-11-17",
+    lastmod: "2026-12-16",
     changefreq: "yearly",
     priority: "0.3",
   },

@@ -8,6 +8,7 @@
 import { anfrageAnnehmen } from "./anfrage.js";
 import { terminAnnehmen } from "./termin.js";
 import { archivStatus } from "./status.js";
+import { chatBeantworten } from "./chat.js";
 
 export default {
   async fetch(request, env) {
@@ -17,6 +18,8 @@ export default {
     if (pathname === "/api/anfrage/status") return archivStatus(request, env);
     // Webhook von Cal.com für Buchungen, Verschiebungen und Absagen.
     if (pathname === "/api/termin") return terminAnnehmen(request, env);
+    // Der Chatbot auf /leistungen/chatbot-entwicklung.
+    if (pathname === "/api/chat") return chatBeantworten(request, env);
     return env.ASSETS.fetch(request);
   },
 };

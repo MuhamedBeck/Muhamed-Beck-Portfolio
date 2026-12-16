@@ -246,7 +246,38 @@ const SECTIONS = [
     ),
   },
   {
-    title: "8. Schriftarten",
+    /* Seit Dezember 2026: worker/chat.js. Zwei Zusagen dieses Abschnitts stehen
+       dort im Code und in den Tests: Nichts wird gespeichert, und auch im
+       Protokoll des Workers steht keine Frage und keine Antwort. */
+    title: "8. Chatbot (Cloudflare Workers AI)",
+    body: (
+      <>
+        <p>
+          Auf der Seite zur Chatbot-Entwicklung können Sie einem Chatbot Fragen zu meinen
+          Leistungen und Preisen stellen. Die Antworten erzeugt eine künstliche
+          Intelligenz aus den Inhalten dieser Website. Dafür werden Ihre Frage und die
+          letzten Nachrichten des Gesprächs an Workers AI übermittelt, einen Dienst der
+          unter Ziffer 3 genannten Cloudflare, Inc. Cloudflare bewahrt Fragen und
+          Antworten nach eigener Angabe nicht länger auf, als es für die Antwort nötig
+          ist, und nutzt sie nicht, um KI-Modelle zu trainieren. Auch ich speichere das
+          Gespräch nicht. Es steht nur in Ihrem Browser und ist fort, sobald Sie die Seite
+          neu laden oder verlassen.
+        </p>
+        <p>
+          Damit niemand den Chatbot überlastet, zählt Cloudflare die Anfragen je
+          IP-Adresse für kurze Zeit. Eine Verarbeitung außerhalb der EU, auch in den USA,
+          ist möglich; Auftragsverarbeitung und Standardvertragsklauseln aus Ziffer 3
+          gelten auch hierfür. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO
+          (berechtigtes Interesse, Fragen sofort zu beantworten und den Chatbot als
+          Beispiel meiner Arbeit zu zeigen). Bitte geben Sie dort keine persönlichen Daten
+          ein. Sie müssen den Chatbot nicht nutzen: Über Formular, Telefon und E-Mail
+          erreichen Sie mich ebenso.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "9. Schriftarten",
     body: (
       <p>
         Diese Website verwendet die Schriftarten Space Grotesk, IBM Plex Sans und
@@ -257,7 +288,7 @@ const SECTIONS = [
     ),
   },
   {
-    title: "9. Externe Links",
+    title: "10. Externe Links",
     body: (
       <p>
         Diese Website enthält Links zu externen Plattformen wie LinkedIn und GitHub.
@@ -268,7 +299,7 @@ const SECTIONS = [
     ),
   },
   {
-    title: "10. SSL- bzw. TLS-Verschlüsselung",
+    title: "11. SSL- bzw. TLS-Verschlüsselung",
     body: (
       <p>
         Diese Website nutzt aus Sicherheitsgründen und zum Schutz der Übertragung
@@ -279,7 +310,7 @@ const SECTIONS = [
     ),
   },
   {
-    title: "11. Ihre Rechte",
+    title: "12. Ihre Rechte",
     body: (
       <>
         <p>Ihnen stehen folgende Rechte zu:</p>
@@ -304,7 +335,7 @@ const SECTIONS = [
     ),
   },
   {
-    title: "12. Aktualität dieser Datenschutzerklärung",
+    title: "13. Aktualität dieser Datenschutzerklärung",
     body: (
       <p>
         Ich behalte mir vor, diese Datenschutzerklärung anzupassen, damit sie stets den
@@ -319,7 +350,7 @@ export const Datenschutz = () => (
   <LegalPage
     label="Rechtliches"
     headline="Datenschutzerklärung"
-    intro="Stand: November 2026"
+    intro="Stand: Dezember 2026"
     sections={SECTIONS}
   />
 );

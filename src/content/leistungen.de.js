@@ -20,8 +20,9 @@ import {
   WORKFLOW_VORQUALIFIZIERUNG,
   WORKFLOW_VORSTELLUNG,
 } from "./workflows.de.js";
-import { CHAT_BEISPIEL, LIGHTHOUSE_MAFLATS, SPANNE_FIRMENWEBSITE, SPANNE_RELAUNCH } from "./grafiken.de.js";
+import { LIGHTHOUSE_MAFLATS, SPANNE_FIRMENWEBSITE, SPANNE_RELAUNCH } from "./grafiken.de.js";
 import { FOTO_ENTWURF, FOTO_KI_ASSISTENTEN, FOTO_WORKSHOP } from "./fotos.de.js";
+import { CHAT_FENSTER } from "./chat.de.js";
 
 /* Seit dem 07.11.2026 mit dem Rahmen für ein ganzes Projekt, nicht nur dem
    Stundensatz: Wer nur den Satz liest, muss die Summe raten. Der Rahmen steht
@@ -902,9 +903,9 @@ export const LEISTUNGEN = [
     },
     badge: "Chatbots",
     heroBild: {
-      art: "chat",
-      daten: CHAT_BEISPIEL,
-      text: "Beispielgespräch einer gedachten Werkstatt: Der Chatbot antwortet aus den hinterlegten Inhalten, nennt die Quelle und gibt ab, was er nicht weiß.",
+      art: "livechat",
+      daten: CHAT_FENSTER,
+      text: "Kein Beispielbild: Diesen Chatbot habe ich gebaut, und er läuft. Er kennt nur die Inhalte dieser Website, nennt die Quelle und gibt ab, was er nicht weiß.",
     },
     hero: {
       kurz: "KI-Chatbot entwickeln lassen",

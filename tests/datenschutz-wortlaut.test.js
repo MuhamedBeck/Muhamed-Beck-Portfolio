@@ -32,15 +32,25 @@ test("jede Passage steht an ihrer Stelle", () => {
   assert.ok(stelle("keine gesetzlichen Aufbewahrungspflichten entgegenstehen.") < stelle(AUFTRAEGE));
   assert.ok(stelle(AUFTRAEGE) < stelle("6. Terminbuchung (Cal.com)"));
   assert.ok(stelle("7. Kontakt über WhatsApp") < stelle(WHATSAPP));
-  assert.ok(stelle(WHATSAPP) < stelle("8. Schriftarten"));
+  assert.ok(stelle(WHATSAPP) < stelle("8. Chatbot (Cloudflare Workers AI)"));
 });
 
-test("Ziffern 1 bis 12, Verweise auf Ziffer 3 und 5 bleiben", () => {
+test("Ziffern 1 bis 13, Verweise auf Ziffer 3 und 5 bleiben", () => {
   for (const titel of [
     "5. Kontaktformular (EmailJS und GitHub)", "6. Terminbuchung (Cal.com)", "7. Kontakt über WhatsApp",
-    "8. Schriftarten", "9. Externe Links", "10. SSL- bzw. TLS-Verschlüsselung", "11. Ihre Rechte",
-    "12. Aktualität dieser Datenschutzerklärung",
+    "8. Chatbot (Cloudflare Workers AI)", "9. Schriftarten", "10. Externe Links", "11. SSL- bzw. TLS-Verschlüsselung",
+    "12. Ihre Rechte", "13. Aktualität dieser Datenschutzerklärung",
   ]) assert.ok(quelle.includes(`title: "${titel}"`), titel);
   assert.ok(!quelle.includes('title: "7. Schriftarten"'));
   assert.ok(text.includes("(Ziffer 5)") && text.includes("(Ziffer 3)"));
+});
+
+// Die Zusagen zum Chatbot stehen auch im Code: worker/chat.test.js prüft, dass
+// weder Frage noch Antwort im Protokoll landen.
+test("der Abschnitt zum Chatbot nennt Dienst, Speicherung, Grenze und Alternative", () => {
+  const abschnitt = text.slice(text.indexOf("8. Chatbot (Cloudflare Workers AI)"), text.indexOf("9. Schriftarten"));
+  for (const teil of [
+    "an Workers AI übermittelt", "Auch ich speichere das Gespräch nicht", "nutzt sie nicht, um KI-Modelle zu trainieren",
+    "je IP-Adresse für kurze Zeit", "auch in den USA", "Art. 6 Abs. 1 lit. f DSGVO", "Sie müssen den Chatbot nicht nutzen",
+  ]) assert.ok(abschnitt.includes(teil), teil);
 });

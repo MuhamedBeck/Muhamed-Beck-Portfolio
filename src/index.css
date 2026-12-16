@@ -1023,6 +1023,29 @@ dd {
   }
 }
 
+/* Chatfenster (LiveChat.jsx): Eine neue Zeile blendet kurz ein, und solange
+   der Chatbot sucht, atmet der Hinweis darauf. */
+.chat-zeile {
+  animation: wf-ein 0.25s var(--ease-entrance) both;
+}
+
+.chat-wartet {
+  animation: chat-wartet 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes chat-wartet {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-zeile,
+  .chat-wartet {
+    animation: none;
+  }
+}
+
 /* Lighthouse-Ringe (LighthouseRinge.jsx): der Ring füllt sich bis zum Wert,
    die Zahl zählt mit. Die Zahl ist ein registrierter Integer, damit der
    Browser zwischen 0 und dem Wert in ganzen Schritten zählt; wo @property

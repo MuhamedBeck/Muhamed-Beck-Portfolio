@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { LEISTUNGEN } from "../src/content/leistungen.de.js";
 import { FESTPREIS, euro } from "../src/content/site.js";
 import { ROUTES } from "../src/routes/registry.js";
+import { MAX_FRAGE } from "../src/services/chat.js";
 
 const PFAD = "/leistungen/chatbot-entwicklung";
 const seite = LEISTUNGEN.find((leistung) => leistung.path === PFAD);
@@ -25,19 +26,12 @@ test("der Festpreis kommt überall aus site.js", () => {
   }
 });
 
-// Das Gespräch im Kopf ist ausgedacht. Ohne den Hinweis läse es sich wie ein
-// Kundensystem.
-test("das Gespräch im Kopf ist als Beispiel beschriftet", () => {
-  assert.equal(seite.heroBild.art, "chat");
-  assert.match(seite.heroBild.text, /^Beispielgespräch/);
-});
-
-test("das Beispiel zeigt Hinweis, Antwort mit Quelle und Übergabe", () => {
-  const { hinweis, nachrichten, uebergabe } = seite.heroBild.daten;
-  assert.match(hinweis, /KI/);
-  assert.ok(nachrichten.some((zeile) => zeile.von === "bot" && zeile.quelle));
-  assert.ok(nachrichten.some((zeile) => zeile.von === "bot" && !zeile.quelle));
-  assert.ok(uebergabe);
+// Das Fenster im Kopf ist der echte Chatbot (worker/chat.js).
+test("im Kopf steht der Chatbot, mit Hinweis auf die KI und Beispielfragen", () => {
+  assert.equal(seite.heroBild.art, "livechat");
+  assert.match(seite.heroBild.daten.hinweis, /KI/);
+  assert.ok(seite.heroBild.daten.beispiele.length >= 3);
+  assert.ok(seite.heroBild.daten.beispiele.every((frage) => frage.length <= MAX_FRAGE));
 });
 
 test("jeder Verweis der Seite führt auf eine bestehende Route", () => {

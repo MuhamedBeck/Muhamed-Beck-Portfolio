@@ -1,0 +1,39 @@
+// Verbindung des Chatfensters zu POST /api/chat (worker/chat.js).
+//
+// Ohne Importe, damit der Worker und die Tests dieselbe Grenze lesen.
+
+export const MAX_FRAGE = 300;
+
+/** Wie viele Nachrichten mitreisen, damit „Und ein Relaunch?“ verstanden wird. */
+const MAX_VERLAUF = 4;
+
+/**
+ * Stellt eine Frage. Wirft nie: Jeder Ausgang ist ein Zustand, den das Fenster
+ * anzeigen kann.
+ *
+ * @param {string} frage
+ * @param {Array<{ von: "gast" | "bot", text: string }>} verlauf
+ * @returns {Promise<{ art: "antwort", antwort: string, quellen: Array<{ titel: string, pfad: string }> }
+ *   | { art: "uebergabe", sprache: string } | { art: "zuSchnell" | "pause" | "fehler" }>}
+ */
+export async function chatFragen(frage, verlauf) {
+  try {
+    const antwort = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        frage,
+        verlauf: verlauf.slice(-MAX_VERLAUF).map(({ von, text }) => ({ rolle: von, text })),
+      }),
+    });
+    if (antwort.status === 429) return { art: "zuSchnell" };
+    if (antwort.status === 503) return { art: "pause" };
+    if (!antwort.ok) return { art: "fehler" };
+    const daten = await antwort.json();
+    return daten.uebergabe
+      ? { art: "uebergabe", sprache: daten.sprache }
+      : { art: "antwort", antwort: daten.antwort, quellen: daten.quellen };
+  } catch {
+    return { art: "fehler" };
+  }
+}

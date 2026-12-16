@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import emailjs from "@emailjs/browser";
 import { FaEnvelope, FaPhone, FaLinkedin } from "react-icons/fa";
 import { PageShell } from "../PageShell";
@@ -105,6 +105,9 @@ const Kontakt = () => {
   // auf "Bitte auswaehlen".
   const [suchParameter] = useSearchParams();
   const vorbelegt = artZuSlug(suchParameter.get("leistung"));
+  // Eine Frage, die der Chatbot nicht beantworten konnte. Sie reist im Verlauf
+  // der Seite mit, nicht in der Adresse: Dort stünde sie im Protokoll.
+  const mitgebracht = useLocation().state?.nachricht;
 
   const [formData, setFormData] = useState(() => ({
     name: "",
@@ -113,6 +116,7 @@ const Kontakt = () => {
     herkunft: "",
     message: "",
     ...entwurf,
+    ...(entwurf?.message || !mitgebracht ? {} : { message: mitgebracht }),
     service_type: vorbelegt || entwurf?.service_type || "",
   }));
   useEffect(() => {
