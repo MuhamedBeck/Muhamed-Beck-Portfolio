@@ -20,7 +20,7 @@ import {
   WORKFLOW_VORQUALIFIZIERUNG,
   WORKFLOW_VORSTELLUNG,
 } from "./workflows.de.js";
-import { LIGHTHOUSE_MAFLATS, SPANNE_FIRMENWEBSITE, SPANNE_RELAUNCH } from "./grafiken.de.js";
+import { CHAT_BEISPIEL, LIGHTHOUSE_MAFLATS, SPANNE_FIRMENWEBSITE, SPANNE_RELAUNCH } from "./grafiken.de.js";
 import { FOTO_ENTWURF, FOTO_KI_ASSISTENTEN, FOTO_WORKSHOP } from "./fotos.de.js";
 
 /* Seit dem 07.11.2026 mit dem Rahmen für ein ganzes Projekt, nicht nur dem
@@ -742,133 +742,417 @@ export const LEISTUNGEN = [
     ],
   },
   {
-    path: "/leistungen/ki-automatisierung-frankfurt",
+    path: "/leistungen/ki-agenten-entwicklung",
     bereich: "ki",
-    pilot: true,
+    preisText:
+      `${RATE_MIN} bis ${RATE_MAX}\u00A0€ pro Stunde für die Entwicklung. Dazu kommen laufende Modellkosten je Anfrage, die vom eingesetzten Modell und vom Umfang der Eingaben abhängen. Beides wird vorher abgeschätzt, damit der Betrieb später keine Überraschung ist.`,
     /* Eigener Schluss statt der allgemeinen Frage nach dem Prozess.
        Wer diese Seite zu Ende liest, hat eine bestimmte Frage im Kopf,
        und die ist auf jeder der sieben Seiten eine andere. */
     cta: {
-      headline: "Wo soll KI bei Ihnen wirklich Arbeit abnehmen?",
+      headline: "Welche Aufgabe soll ein Agent für Sie übernehmen?",
       intro:
-        "Schreiben Sie mir den Anwendungsfall, nicht die Technik. Wenn KI sich dafür nicht rechnet, sage ich das, bevor wir anfangen.",
+        "Beschreiben Sie sie so genau wie möglich, samt der Stelle, an der ein Mensch übernehmen muss. Sie bekommen innerhalb von 24 Stunden eine Einschätzung, ob ein Agent dafür trägt.",
     },
     weiterlesen: [
-      { path: "/ratgeber/n8n-freelancer-kosten", label: "Was kostet ein n8n Freelancer?" },
+      { path: "/leistungen/chatbot-entwicklung", label: "KI-Chatbot entwickeln lassen" },
       { path: "/ratgeber/n8n-vs-make-vs-zapier", label: "n8n, Make und Zapier im Vergleich" },
-      { path: "/leistungen/ki-agenten-entwicklung", label: "KI-Agenten entwickeln lassen" },
+      { path: "/ratgeber/n8n-freelancer-kosten", label: "Was kostet ein n8n Freelancer?" },
     ],
     flow: {
-      caption: "So läuft eine KI-Automatisierung",
+      caption: "So arbeitet ein Agent",
       stages: [
-        { kind: "Auslöser", title: "Eine Anfrage kommt an",
-          text: "Aus einem Formular, einem Anruf oder einem System, das eine Entscheidung braucht." },
-        { kind: "Schritt", title: "Kontext aus Ihren Inhalten",
-          text: "RAG und LangChain holen die Passagen, auf die sich die Antwort stützen soll." },
-        { kind: "Schritt", title: "Modell und Prüfung",
-          text: "OpenAI, Azure OpenAI oder Claude erzeugen die Ausgabe, Guardrails prüfen sie." },
-        { kind: "Ziel", title: "Ergebnis im System",
-          text: "Antwort, CRM-Eintrag oder Ticket, n8n als Rückgrat dahinter." },
+        { kind: "Auslöser", title: "Ein Vorgang kommt herein",
+          text: "Eine mehrstufige Aufgabe, die sonst jemand von Hand durchklicken müsste." },
+        { kind: "Schritt", title: "Werkzeuge mit Grenzen",
+          text: "Zugriff über APIs auf klar abgegrenzte Werkzeuge, Vollzugriff ist nicht der Standardfall." },
+        { kind: "Schritt", title: "Freigabe durch einen Menschen",
+          text: "Freigabeschritt überall dort, wo eine Entscheidung finanzielle oder rechtliche Wirkung hat." },
+        { kind: "Ziel", title: "Vorgang abgeschlossen",
+          text: "Ergebnis im Zielsystem, jeder Schritt davor nachvollziehbar protokolliert." },
       ],
-      alongside: "PII- und DSGVO-Schutz, RBAC, Audit-Logging und Evaluation gegen einen festen Testsatz. Dazu KPI- und ROI-Tracking, damit der Nutzen messbar bleibt.",
+      alongside: "Evaluation gegen einen festen Testsatz statt Bauchgefühl, dazu Kostenkontrolle und Abbruchbedingungen gegen endlose Schleifen.",
     },
-    badge: "KI & LLM Spezialist · Frankfurt",
+    badge: "KI-Agenten für Unternehmen",
     heroBild: {
       art: "workflow",
-      workflow: WORKFLOW_LEBENSLAUF,
-      ausschnitt: { klein: { ab: 2 }, gross: { ab: 1 } },
-      text: "Ausschnitt aus einem echten Workflow bei meinem Arbeitgeber: Lebensläufe lesen, auch eingescannte, die Angaben mit GPT ordnen und im Firmenlayout zurück ins ATS legen.",
+      workflow: WORKFLOW_VORSTELLUNG,
+      ausschnitt: { klein: { ab: 3 }, gross: { ab: 2 } },
+      text: "Ausschnitt aus einem echten Workflow: GPT schreibt die Vorstellung beim Kunden, verschickt wird erst nach Freigabe durch einen Menschen, rund 300 Mal im Monat.",
       link: "/projekte/recruiting-automatisierung",
       linkText: "Mehr in der Fallstudie",
     },
     hero: {
-      kurz: "KI-Automatisierung",
-      ankerLabel: "KI-Anrufe im Monat",
+      kurz: "KI-Agenten entwickeln lassen",
+      ankerLabel: "KI-Entwürfe mit Freigabe",
     },
     teaser:
-      "GPT- und LLM-Lösungen, RAG-Systeme und Voice-AI, die Prozesse übernehmen statt nur zu demonstrieren. DSGVO-konform aufgesetzt.",
-    h1: "KI-Automatisierung für Unternehmen in Frankfurt",
+      "Agenten, die mehrstufige Aufgaben übernehmen, mit klaren Grenzen, Protokoll und einem Menschen an den richtigen Stellen.",
+    h1: "KI-Agenten entwickeln lassen",
     intro:
-      "Ich entwickle KI-Lösungen, die echte Geschäftsprozesse übernehmen: GPT- und LLM-Integrationen, RAG-Systeme, Voice-AI-Agenten und automatisierte Abläufe. Als AI Automation Manager bei meinem Arbeitgeber in Frankfurt arbeite ich an einer KI-Telefonvorqualifizierung, die rund 1.900 Anrufe im Monat automatisch auswertet. Dieselbe Praxis bringe ich in Ihr Projekt, DSGVO-konform und mit sauberen Guardrails.",
+      "Ein KI-Agent ist ein System, das eine Aufgabe in mehreren Schritten selbst plant und dabei Werkzeuge benutzt, statt nur einen Text zu erzeugen. Das ist mächtig und genau deshalb heikel: Ohne klare Grenzen macht ein Agent Dinge, die niemand beauftragt hat. Ich baue Agenten mit definierten Berechtigungen, protokollierten Schritten und einem Menschen an den Stellen, an denen eine falsche Entscheidung teuer wird.",
     szenarien: [
       {
-        title: "LLM-Lösungen mit Substanz",
-        text: "GPT-Integrationen mit OpenAI, Azure und Anthropic Claude, die Dokumente verstehen, Daten anreichern und Antworten liefern (RAG, LangChain).",
+        title: "Recherche und Aufbereitung",
+        text: "Der Agent sammelt Informationen aus Ihren Systemen und dem Web, prüft sie gegeneinander und liefert ein belegtes Ergebnis statt einer Behauptung.",
       },
       {
-        title: "Voice-AI am Telefon",
-        text: "Sprachagenten auf Basis von Twilio und WebRTC mit Speech-to-Text und Text-to-Speech, zum Beispiel für Support- und Bewerberkommunikation.",
+        title: "Vorgänge bearbeiten",
+        text: "Anfragen werden klassifiziert, angereichert, im richtigen System angelegt und der zuständigen Person zugewiesen.",
       },
       {
-        title: "DSGVO & Guardrails",
-        text: "PII-Schutz, Rollen- und Rechtekonzepte, Audit-Logging und Evaluation, damit KI-Lösungen auch in sensiblen Prozessen tragfähig sind.",
+        title: "Mensch an der richtigen Stelle",
+        text: "Alles, was Geld kostet oder nach außen geht, läuft über eine Freigabe. Der Agent bereitet vor, ein Mensch entscheidet.",
       },
     ],
     leistungen: [
-      "GPT- und LLM-Integrationen (OpenAI, Azure OpenAI, Anthropic Claude)",
-      "RAG-Systeme und LangChain-Pipelines für firmeneigenes Wissen",
-      "Voice-AI-Agenten mit Twilio/WebRTC, Speech-to-Text und Text-to-Speech",
-      "Prozessautomatisierung mit n8n und Zapier als Rückgrat der KI-Workflows",
-      "Prompt Engineering, Evaluation und Qualitätssicherung von LLM-Ausgaben",
-      "LLM-Guardrails: PII/DSGVO, RBAC, Audit-Logging",
-      "KPI- und ROI-Tracking, damit der Nutzen messbar bleibt",
+      "Agenten-Architektur mit klar abgegrenzten Werkzeugen und Berechtigungen",
+      "Anbindung an Ihre Systeme über APIs, ohne Vollzugriff als Standardfall",
+      "RAG-Wissensanbindung, damit Antworten aus Ihren Inhalten stammen",
+      "Freigabeschritte an den Stellen mit finanzieller oder rechtlicher Wirkung",
+      "Protokollierung jedes Schritts, damit Entscheidungen nachvollziehbar bleiben",
+      "Evaluation gegen einen festen Testsatz statt Bauchgefühl",
+      "Kostenkontrolle und Abbruchbedingungen gegen endlose Schleifen",
+      "Betrieb der Umgebung: eigene MCP-Server, dazu Konten und Rechte in den angebundenen Systemen, etwa Google Workspace",
     ],
     ablauf: [
       {
-        title: "Use-Case-Analyse",
-        text: "Wir identifizieren die Prozesse, in denen KI wirklich Zeit oder Kosten spart, und priorisieren nach Aufwand und Nutzen.",
+        title: "Aufgabe abgrenzen",
+        text: "Wir definieren genau, was der Agent darf und was nicht. Diese Grenze ist die wichtigste Entscheidung im ganzen Projekt.",
       },
       {
-        title: "Prototyp",
-        text: "Ein funktionierender Prototyp mit Ihren echten Daten zeigt schnell, was die Lösung leistet, bevor Sie groß investieren.",
+        title: "Testsatz aufbauen",
+        text: "Bevor gebaut wird, sammeln wir echte Fälle mit bekanntem richtigem Ergebnis. Ohne die lässt sich Qualität später nicht beurteilen.",
       },
       {
-        title: "Produktivbetrieb",
-        text: "Ausbau zum stabilen System mit Guardrails, Monitoring und Evaluation, integriert in Ihre bestehenden Tools.",
+        title: "Bauen und messen",
+        text: "Umsetzung gegen den Testsatz, mit Protokollierung jedes Schritts und harten Abbruchbedingungen.",
       },
       {
-        title: "Messen & Skalieren",
-        text: "KPI-Tracking zeigt den Effekt in Zahlen. Danach skalieren wir auf weitere Prozesse, nach Absprache und Bedarf.",
+        title: "Begleitet ausrollen",
+        text: "Start mit Freigabe bei jedem Schritt, dann schrittweise mehr Autonomie in den Bereichen, in denen die Ergebnisse stimmen.",
       },
     ],
     caseStudy: {
-      stat: "1.900",
-      statLabel: "KI-Anrufe im Monat, automatisch ausgewertet",
-      text: "Bei meinem Arbeitgeber, einer Frankfurter Personalberatung, ruft eine KI-Assistentin neue Bewerber wenige Minuten nach dem Eingang an. GPT wertet jedes Gespräch aus und schreibt das Ergebnis ins ATS, rund 1.900 Anrufe im Monat mit unter 1 Prozent fehlgeschlagenen Läufen.",
+      stat: "~300",
+      statLabel: "KI-Entwürfe im Monat, freigegeben von Menschen",
+      text: "Bei meinem Arbeitgeber schreibt GPT aus dem Qualifizierungsformular des Recruiters die Vorstellungsmail an den Kunden, rund 300 im Monat. Sie liegt mit Lebenslauf als Entwurf in Outlook und geht erst hinaus, wenn ein Mensch sie freigibt. Gehalt, Geburtsdatum und Kontaktdaten des Kandidaten bleiben dabei außen vor.",
       link: "/projekte/recruiting-automatisierung",
       linkText: "Zur Case Study Recruiting-Automatisierung",
     },
     faq: [
       {
-        q: "Was kostet KI-Automatisierung?",
-        a: `Mein Stundensatz liegt bei ${RATE_MIN} bis ${RATE_MAX}\u00A0€ nach Absprache und je nach Projektumfang. Ein Prototyp für einen klar umrissenen Use Case ist oft überschaubar; den konkreten Rahmen besprechen wir in einem kostenlosen Erstgespräch.`,
+        q: "Was unterscheidet einen KI-Agenten von einem n8n-Workflow?",
+        a: "Ein Workflow führt festgelegte Schritte in festgelegter Reihenfolge aus. Ein Agent entscheidet selbst, welche Schritte nötig sind, und benutzt dafür Werkzeuge. Für klar definierte Abläufe ist der Workflow die bessere Wahl: er ist billiger, schneller und vorhersagbar. Ein Agent lohnt sich erst, wenn der Weg zum Ziel nicht vorab feststeht.",
       },
       {
-        q: "Ist der Einsatz von GPT und Co. DSGVO-konform möglich?",
-        a: "Ja, mit der richtigen Architektur: Azure OpenAI mit EU-Verarbeitung, PII-Filterung vor dem Modellaufruf, Rollen- und Rechtekonzepte und Audit-Logging. Ich habe solche Guardrails in produktiven Systemen etabliert.",
+        q: "Wie verhindern Sie, dass ein Agent Unsinn anstellt?",
+        a: "Über drei Dinge: enge Werkzeugrechte, sodass der Agent technisch nicht kann, was er nicht soll; Freigabeschritte überall dort, wo eine Aktion Geld kostet oder nach außen geht; und Abbruchbedingungen gegen Schleifen. Dazu kommt Protokollierung, damit im Zweifel nachvollziehbar ist, was passiert ist.",
       },
       {
-        q: "Was ist ein RAG-System und wann brauche ich es?",
-        a: "RAG (Retrieval-Augmented Generation) verbindet ein Sprachmodell mit Ihrem eigenen Wissen, etwa Dokumenten oder Datenbanken. Das Modell antwortet dann auf Basis Ihrer Inhalte statt aus dem Allgemeinwissen. Sinnvoll ist das überall dort, wo Antworten firmenspezifisch und belegbar sein müssen.",
+        q: "Woher weiß ich, ob der Agent gut genug ist?",
+        a: "Aus einem Testsatz echter Fälle mit bekanntem richtigem Ergebnis, den wir vor dem Bauen anlegen. Jede Änderung wird dagegen gemessen. Ohne diesen Testsatz bleibt die Qualitätsfrage Meinungssache, und genau daran scheitern die meisten Agentenprojekte.",
       },
       {
-        q: "Arbeiten Sie nur mit Unternehmen in Frankfurt?",
-        a: "Nein. Frankfurt und das Rhein-Main-Gebiet sind mein Standort, vor Ort bin ich dort schnell verfügbar. Remote betreue ich Projekte in ganz Deutschland und international.",
+        q: "Welche Frameworks setzen Sie ein?",
+        a: "Je nach Anforderung n8n für die Orchestrierung, LangChain für Retrieval und Werkzeuganbindung, sowie die Modell-APIs von OpenAI, Azure OpenAI und Anthropic Claude. Die Auswahl richtet sich nach Datenschutzanforderung, Kosten und Qualität, nicht nach Mode.",
       },
       {
-        /* "ki agentur" hat 1.000 Suchen im Monat (Seobility, 26.10.2026); wer
-           eine Agentur sucht, soll den Freelancer als ehrliche Alternative
-           finden, ohne dass die Seite sich als Agentur ausgibt. */
-        q: "Sind Sie eine KI-Agentur?",
-        a: "Nein, ich arbeite als Freelancer. Für Sie heißt das: Wer berät, setzt auch selbst um, ohne Projektleitung dazwischen und ohne Agenturaufschlag. Braucht ein Vorhaben ein ganzes Team, sage ich das im Erstgespräch offen.",
+        q: "Übernehmen Sie auch Aufbau und Betrieb der KI-Infrastruktur?",
+        a: "Ja. Dazu gehören n8n in der Cloud oder selbst gehostet, Schnittstellen und eigene MCP-Server für kontrollierten KI-Zugriff auf Unternehmensdaten sowie die Konten und Rechte in den angebundenen Systemen, etwa Google Workspace. Was überwacht wird und wer im Störfall benachrichtigt wird, legen wir vor dem Start fest.",
       },
       {
-        q: "Wie schnell sehe ich erste Ergebnisse?",
-        a: "Mit einem fokussierten Prototyp meist innerhalb weniger Wochen. Ich arbeite iterativ: erst ein Use Case produktiv, dann skalieren.",
+        q: "Was kostet die Entwicklung eines KI-Agenten?",
+        a: `${RATE_MIN} bis ${RATE_MAX}\u00A0€ pro Stunde nach Absprache und je nach Projektumfang, dazu die laufenden Modellkosten. Der ehrliche Hinweis vorweg: Für viele Aufgaben ist ein normaler Workflow die günstigere und stabilere Lösung. Das prüfen wir im Erstgespräch, bevor Sie in einen Agenten investieren.`,
+      },
+    ],
+  },
+  {
+    path: "/leistungen/chatbot-entwicklung",
+    bereich: "ki",
+    /* Neu am 16.12.2026. Getrennt von den KI-Agenten, die Vorgänge erledigen,
+       und vom Telefonassistenten, der spricht: Hier geht es um Antworten im
+       Chat. Die Tabelle weiter unten sagt, wann welches davon passt. */
+    preisKurz: `Chatbot für Ihre Website ab ${euro(FESTPREIS.chatbot)}`,
+    preisText: `Festpreis für Unternehmen: ein Chatbot für die Website mit einer Wissensbasis aus bis zu 50 Seiten oder Dokumenten, Übergabe per Mail, Test mit 30 echten Fragen und 30 Tagen Fehlerbehebung. Weitere Kanäle wie WhatsApp, Slack oder Teams und die Anbindung an CRM oder Shop rechne ich nach Aufwand ab, ${RATE_MIN} bis ${RATE_MAX}\u00A0€ pro Stunde. Sprachmodell und Hosting zahlen Sie direkt an die Anbieter; was das bei Ihrer Zahl an Gesprächen ausmacht, rechne ich vorher aus. ${UST_HINWEIS}`,
+    reichweiteText: REICHWEITE_FESTPREIS_TEXT,
+    cta: {
+      headline: "Welche Frage beantworten Sie am häufigsten?",
+      intro:
+        "Schicken Sie mir drei Fragen, die bei Ihnen immer wieder kommen. Sie bekommen innerhalb von 24 Stunden eine Einschätzung, ob ein Chatbot sie auffängt und was er kosten würde.",
+    },
+    weiterlesen: [
+      { path: "/leistungen/ki-agenten-entwicklung", label: "KI-Agenten entwickeln lassen" },
+      { path: "/leistungen/voice-ai-agenten", label: "KI-Telefonassistent für Unternehmen" },
+      { path: "/leistungen/webentwicklung", label: "Website zum Festpreis" },
+    ],
+    flow: {
+      caption: "So entsteht eine Antwort",
+      stages: [
+        { kind: "Auslöser", title: "Jemand stellt eine Frage",
+          text: "Auf Ihrer Website, in WhatsApp oder im Team in Slack und Teams." },
+        { kind: "Schritt", title: "Suche in Ihren Inhalten",
+          text: "Website, PDF und FAQ. Gesucht wird nur in dem, was Sie freigegeben haben." },
+        { kind: "Schritt", title: "Antwort mit Quelle",
+          text: "Kurz, in Ihrem Ton und mit Verweis auf die Stelle, aus der sie stammt." },
+        { kind: "Ziel", title: "Geklärt oder übergeben",
+          text: "Ohne Fundstelle geht die Frage samt Verlauf an die richtige Person." },
+      ],
+      alongside: "Eine Liste der offenen Fragen. Sie zeigt, was Ihre Kunden auf der Website nicht finden.",
+    },
+    badge: "Chatbots",
+    heroBild: {
+      art: "chat",
+      daten: CHAT_BEISPIEL,
+      text: "Beispielgespräch einer gedachten Werkstatt: Der Chatbot antwortet aus den hinterlegten Inhalten, nennt die Quelle und gibt ab, was er nicht weiß.",
+    },
+    hero: {
+      kurz: "KI-Chatbot entwickeln lassen",
+      ankerLabel: "Antworten nur aus Ihren Inhalten",
+    },
+    teaser: `KI-Chatbot, der nur aus Ihren Inhalten antwortet, die Quelle nennt und an einen Menschen übergibt. Festpreis ab ${euro(FESTPREIS.chatbot)}.`,
+    h1: "KI-Chatbot entwickeln lassen, für Website und Team",
+    intro: `Ein guter Chatbot beantwortet die Fragen, die sonst immer wieder im Postfach landen, und zwar nur aus Ihren eigenen Inhalten. Findet er dort nichts, sagt er das und gibt die Frage an einen Menschen weiter. Ich baue ihn zum Festpreis ab ${euro(FESTPREIS.chatbot)} und teste ihn vor dem Start mit echten Fragen.`,
+    szenarien: [
+      {
+        title: "Dieselben Fragen, jeden Tag",
+        text: "Öffnungszeiten, Preise, Lieferung, Ablauf: Der Chatbot antwortet sofort, auch abends und am Wochenende, und nennt die Stelle, aus der die Antwort stammt.",
       },
       {
-        q: "Welche Modelle und Anbieter setzen Sie ein?",
-        a: "OpenAI, Azure OpenAI und Anthropic Claude, je nach Anforderung an Datenschutz, Kosten und Qualität. Die Auswahl treffen wir gemeinsam anhand Ihres Use Cases, nach Absprache auch mit anderen Anbietern.",
+        title: "Anfragen, die nicht verloren gehen",
+        text: "Wer etwas Konkretes will, wird nach Anliegen und Kontakt gefragt. Daraus wird eine fertige Anfrage in Ihrem Postfach oder CRM.",
+      },
+      {
+        title: "Wissen fürs Team",
+        text: "Intern findet der Chatbot Antworten in Handbüchern und Prozessbeschreibungen, mit Verweis auf das Dokument und nur für die, die es sehen dürfen.",
+      },
+    ],
+    abbildungen: [
+      {
+        titel: "Chatbot, Agent, Telefon oder gar keine KI?",
+        bild: {
+          art: "tabelle",
+          daten: {
+            caption: "Vier Wege, wiederkehrende Fragen abzufangen",
+            columns: ["Aufgabe", "Passt, wenn"],
+            rows: [
+              {
+                label: "KI-Chatbot",
+                cells: ["Beantwortet Fragen im Chat, aus Ihren Inhalten.", "dieselben Fragen immer wieder kommen"],
+              },
+              {
+                label: "KI-Agent",
+                cells: ["Erledigt Vorgänge in Ihren Programmen.", "am Ende kein Text stehen soll, sondern ein fertiger Vorgang"],
+              },
+              {
+                label: "KI-Telefonassistent",
+                cells: ["Führt Gespräche am Telefon.", "viele anrufen und nicht alle durchkommen"],
+              },
+              {
+                label: "Gute FAQ-Seite",
+                cells: ["Steht auf der Website, ohne KI.", "es ein Dutzend Fragen sind, die sich kaum ändern"],
+              },
+            ],
+          },
+        },
+      },
+    ],
+    leistungen: [
+      "Auswertung Ihrer häufigsten Fragen aus Postfach, Telefon und Website",
+      "Aufbereitung Ihrer Inhalte zur Wissensbasis (RAG): Website, PDF und FAQ",
+      "Chatfenster in Ihrer Gestaltung, auf dem Handy und per Tastatur bedienbar",
+      "Antworten nur aus Ihren Inhalten, mit Quelle",
+      "Übergabe an einen Menschen per Mail, CRM oder Ticket, samt Verlauf",
+      "Hinweis auf die KI zu Beginn und die technischen Angaben für Ihre Datenschutzerklärung",
+      "Obergrenze für Anfragen und Kosten, damit der Betrieb berechenbar bleibt",
+      "Test mit echten Fragen vor dem Start, danach 30 Tage Fehlerbehebung",
+    ],
+    ablauf: [
+      {
+        title: "Fragen sammeln",
+        text: "Wir nehmen die 30 häufigsten Fragen aus Postfach und Telefon und halten fest, was die richtige Antwort ist. Das ist später der Test.",
+      },
+      {
+        title: "Inhalte ordnen",
+        text: "Einen Chatbot erstellen zu lassen heißt vor allem, Inhalte zu ordnen: Was fehlt oder sich widerspricht, klären wir vorher.",
+      },
+      {
+        title: "Bauen und prüfen",
+        text: "Der Chatbot beantwortet die gesammelten Fragen. Online geht er erst, wenn das Ergebnis stimmt.",
+      },
+      {
+        title: "Starten und nachschärfen",
+        text: "In den ersten Wochen lesen wir die offenen Fragen mit und ergänzen, was fehlt.",
+      },
+    ],
+    caseStudy: {
+      statLabel: "KI-Assistent im Account-Management, eingebaut in die Plattform",
+      text: "In der internen Plattform der TOPEOPLE Group GmbH, meines Arbeitgebers, steckt im Account-Management ein KI-Assistent auf Basis von OpenAI, den ich entwickelt habe.",
+      link: "/projekte/crm-plattform-personalberatung",
+      linkText: "Zur Case Study CRM-Plattform",
+    },
+    faq: [
+      {
+        q: "Was kostet ein KI-Chatbot?",
+        a: `Ein Chatbot für die Website kostet bei mir ab ${euro(FESTPREIS.chatbot)} zum Festpreis: Wissensbasis aus bis zu 50 Seiten oder Dokumenten, Übergabe per Mail, Test mit 30 echten Fragen und 30 Tage Fehlerbehebung. Dazu kommen laufende Kosten für Sprachmodell und Hosting, die Sie direkt an die Anbieter zahlen. Zum Vergleich: Allein die Einrichtung kostet bei Anbietern meist 2.000 bis 5.000\u00A0€ (Qualimero, Stand 2026), die Monatsgebühr kommt dort hinzu.`,
+      },
+      {
+        q: "Reicht nicht ein Baukasten?",
+        a: "Für einfache Fragen oft ja, und dann sage ich Ihnen das auch. Tidio kostet ab 33 US-Dollar im Monat mit 50 Gesprächen, moinAI ab 750\u00A0€ im Monat, beides bei jährlicher Zahlung (Preislisten der Anbieter, Dezember 2026). Ein eigener Chatbot lohnt sich, wenn er an Ihre Programme soll, die Daten in der EU bleiben müssen oder die Monatsgebühr auf Dauer teurer wird.",
+      },
+      {
+        q: "Kann der Chatbot falsche Antworten geben?",
+        a: "Ja, ein Sprachmodell kann sich irren. Deshalb antwortet der Chatbot nur, wenn er in Ihren Inhalten eine Fundstelle hat, und nennt sie dazu. Findet er keine, gibt er die Frage weiter. Vor dem Start prüfen wir ihn mit echten Fragen, danach lesen wir die offenen Fragen mit und bessern nach.",
+      },
+      {
+        q: "Muss ich darauf hinweisen, dass eine KI antwortet?",
+        a: "Ja. Seit dem 2. August 2026 muss für Menschen erkennbar sein, dass sie mit einem KI-System schreiben (Artikel 50 der KI-Verordnung). Der Hinweis steht deshalb als erster Satz im Chat. Eine Rechtsberatung ersetzt das nicht.",
+      },
+      {
+        q: "Wo werden die Daten verarbeitet?",
+        a: "Auf Wunsch in der EU: das Sprachmodell bei einem Anbieter mit europäischen Rechenzentren, die Wissensbasis auf Ihrem Konto oder Server. Nach Namen und Kontakt fragt der Chatbot nur, wenn jemand eine Rückmeldung möchte. Wie lange Gespräche gespeichert bleiben, legen Sie vorher fest.",
+      },
+      {
+        q: "Geht das auch in WhatsApp, Slack oder Teams?",
+        a: "Ja. Ich empfehle, mit der Website anzufangen und weitere Kanäle zu ergänzen, sobald die Antworten stimmen. In WhatsApp läuft der Chatbot über die WhatsApp Business Platform, für die Meta eigene Gebühren berechnet.",
+      },
+      {
+        q: "In welchen Sprachen antwortet der Chatbot?",
+        a: "In den Sprachen, die Ihre Kunden sprechen. Deutsch und Arabisch sind meine Muttersprachen, Englisch spreche ich verhandlungssicher; in diesen drei Sprachen prüfe ich die Antworten selbst.",
+      },
+    ],
+  },
+  {
+    path: "/leistungen/voice-ai-agenten",
+    bereich: "ki",
+    preisText:
+      `${RATE_MIN} bis ${RATE_MAX}\u00A0€ pro Stunde für die Umsetzung. Anders als bei den übrigen Leistungen kommen laufende Kosten dazu: Sprachagenten werden je Gesprächsminute abgerechnet, dazu Telefonie und Rufnummer. Was das konkret bedeutet, steht im Ratgeber zu KI-Telefonagenten.`,
+    /* Eigener Schluss statt der allgemeinen Frage nach dem Prozess.
+       Wer diese Seite zu Ende liest, hat eine bestimmte Frage im Kopf,
+       und die ist auf jeder der sieben Seiten eine andere. */
+    cta: {
+      headline: "Wie viele Anrufe gehen bei Ihnen verloren?",
+      intro:
+        "Sagen Sie mir, wann das Telefon klingelt und niemand rangeht. Sie bekommen innerhalb von 24 Stunden eine Einschätzung, ob ein Sprachassistent das auffängt und was er im Monat wirklich kostet.",
+    },
+    /* Der Ratgeber zu KI-Telefonagenten zuerst: Der preisText oben verweist
+       auf ihn, und bis Oktober 2026 verlinkte ihn keine einzige Seite aus dem
+       Inhalt heraus. */
+    weiterlesen: [
+      { path: "/leistungen/chatbot-entwicklung", label: "KI-Chatbot entwickeln lassen" },
+      {
+        path: "/ratgeber/ki-telefonagent-kosten-recht",
+        label: "KI-Telefonagent: Kosten und Rechtslage",
+      },
+      { path: "/ratgeber/ki-recruiting-ai-act", label: "Was der AI Act für KI-Telefonie verlangt" },
+      {
+        path: "/ratgeber/recruiting-mit-n8n-automatisieren",
+        label: "Recruiting mit n8n automatisieren",
+      },
+    ],
+    flow: {
+      caption: "So läuft ein Anruf",
+      stages: [
+        { kind: "Auslöser", title: "Das Telefon klingelt",
+          text: "Twilio oder WebRTC nimmt an, auch außerhalb der Bürozeiten." },
+        { kind: "Schritt", title: "Zuhören und verstehen",
+          text: "Speech-to-Text, dann die Antwort aus Ihren eigenen Inhalten per RAG." },
+        { kind: "Schritt", title: "Antworten oder übergeben",
+          text: "Text-to-Speech mit natürlicher deutscher Aussprache, mit klaren Übergabepunkten an Menschen." },
+        { kind: "Ziel", title: "Gespräch dokumentiert",
+          text: "CRM, ATS oder Ticketsystem, damit kein Anruf unprotokolliert bleibt." },
+      ],
+      alongside: "Ein Transparenzhinweis zu Gesprächsbeginn nach EU AI Act Artikel 50, dazu Auswertung der Gesprächsverläufe zur laufenden Verbesserung.",
+    },
+    badge: "Voice-AI & Telefonassistenten",
+    heroBild: {
+      art: "workflow",
+      workflow: WORKFLOW_VORQUALIFIZIERUNG,
+      ausschnitt: { klein: { ab: 1, bis: 3 }, gross: { ab: 1, bis: 4 } },
+      text: "Ausschnitt aus einem echten Workflow: Die KI-Assistentin ruft neue Bewerber an, GPT wertet das Gespräch aus, rund 1.900 Mal im Monat.",
+      link: "/projekte/recruiting-automatisierung",
+      linkText: "Ganzer Workflow in der Fallstudie",
+    },
+    hero: {
+      kurz: "Voice-AI-Telefonassistenten",
+      ankerLabel: "KI-Anrufe im Monat",
+    },
+    teaser:
+      "Sprachagenten, die Anrufe annehmen, qualifizieren und ins CRM schreiben. Mit Twilio, Speech-to-Text und Text-to-Speech.",
+    h1: "KI-Telefonassistent und Voice-AI-Agenten für Unternehmen",
+    intro:
+      "Ein KI-Telefonassistent, auch Voice Agent oder Call Agent genannt, nimmt Anrufe für Ihr Unternehmen an, beantwortet wiederkehrende Fragen und übergibt an einen Menschen, sobald es nötig wird. Bei meinem Arbeitgeber arbeite ich an einer KI-Telefonvorqualifizierung für Bewerber mit Twilio, ElevenLabs und OpenAI: rund 1.900 automatisch ausgewertete Anrufe im Monat.",
+    szenarien: [
+      {
+        title: "Anrufe außerhalb der Bürozeiten",
+        text: "Der Agent nimmt an, erfasst Anliegen und Kontaktdaten strukturiert und legt daraus direkt einen Vorgang im CRM an.",
+      },
+      {
+        title: "Wiederkehrende Fragen",
+        text: "Öffnungszeiten, Status einer Bewerbung, Terminverschiebung: Fragen mit klarer Antwort beantwortet der Agent selbst, auf Basis Ihrer eigenen Inhalte.",
+      },
+      {
+        title: "Saubere Übergabe",
+        text: "Sobald das Anliegen unklar oder heikel wird, übergibt der Agent an einen Mitarbeiter, mit Gesprächsnotiz statt bei null.",
+      },
+    ],
+    leistungen: [
+      "Telefonie-Anbindung über Twilio und WebRTC",
+      "Speech-to-Text und Text-to-Speech mit natürlicher deutscher Aussprache",
+      "Gesprächslogik mit klaren Übergabepunkten an Menschen",
+      "Anbindung an CRM, ATS und Ticketsystem, damit jedes Gespräch dokumentiert ist",
+      "Wissensanbindung per RAG, damit Antworten aus Ihren Inhalten stammen",
+      "Transparenzhinweis zu Beginn des Gesprächs (EU AI Act, Artikel 50)",
+      "Auswertung der Gesprächsverläufe zur laufenden Verbesserung",
+    ],
+    ablauf: [
+      {
+        title: "Anrufgründe sortieren",
+        text: "Wir schauen an, weswegen tatsächlich angerufen wird, und trennen die Fälle mit klarer Antwort von denen mit Gesprächsbedarf.",
+      },
+      {
+        title: "Erster Anwendungsfall",
+        text: "Ein einzelner, eng umrissener Anrufgrund geht zuerst live. Das zeigt schnell und günstig, ob die Qualität trägt.",
+      },
+      {
+        title: "Integration",
+        text: "Anbindung an Ihre Systeme, damit aus jedem Gespräch ein sauberer Datensatz wird statt einer Notiz im Nirgendwo.",
+      },
+      {
+        title: "Nachschärfen",
+        text: "Anhand echter Gespräche werden Formulierungen, Übergabepunkte und Erkennungsraten verbessert.",
+      },
+    ],
+    caseStudy: {
+      /* Bis 29.10.2026 stand hier eine bessere Kundenzufriedenheit durch
+         angenommene Anrufe außerhalb der Bürozeiten, ohne Messung und ohne
+         Beleg in den Systemen. Belegt ist die KI-Vorqualifizierung. */
+      stat: "1.900",
+      statLabel: "KI-Anrufe im Monat, automatisch ausgewertet",
+      text: "Bei der TOPEOPLE Group GmbH, meinem Arbeitgeber, ruft eine KI-Assistentin neue Bewerber wenige Minuten nach dem Eingang an, über Twilio mit einer Stimme von ElevenLabs. GPT wertet jedes Gespräch aus und schreibt das Ergebnis ins ATS, rund 1.900 Anrufe im Monat mit unter 1 Prozent fehlgeschlagenen Läufen.",
+      link: "/projekte/recruiting-automatisierung",
+      linkText: "Zur Case Study Recruiting-Automatisierung",
+    },
+    faq: [
+      {
+        q: "Merken Anrufer, dass sie mit einer KI sprechen?",
+        a: "Ja, und das ist Absicht. Der Agent weist zu Gesprächsbeginn darauf hin. Seit August 2026 verlangt Artikel 50 des EU AI Act ohnehin, dass Menschen erkennen können, wenn sie mit einem KI-System interagieren. Verschleierung wäre nicht nur rechtlich heikel, sie beschädigt auch das Vertrauen, sobald sie auffliegt.",
+      },
+      {
+        q: "Was passiert, wenn die KI nicht weiterweiß?",
+        a: "Dann übergibt sie. Der Übergabepunkt wird vorher festgelegt, nicht dem Modell überlassen. Der Mitarbeiter bekommt eine Zusammenfassung des bisherigen Gesprächs, sodass der Anrufer nicht alles wiederholen muss.",
+      },
+      {
+        q: "Funktioniert das auf Deutsch zuverlässig?",
+        a: "Ja. Die Erkennungsqualität für Deutsch ist inzwischen gut genug für den Produktivbetrieb. Dialekt, starke Nebengeräusche und Fachbegriffe bleiben die Schwachstellen, weshalb wir vor dem Rollout mit echten Aufnahmen aus Ihrem Umfeld testen.",
+      },
+      {
+        q: "Was kostet ein KI-Telefonagent?",
+        a: `Die Umsetzung rechne ich mit ${RATE_MIN} bis ${RATE_MAX}\u00A0€ pro Stunde nach Absprache und je nach Projektumfang ab. Dazu kommen laufende Kosten für Telefonie und Sprachmodelle, die sich pro Gesprächsminute bemessen. Beides schätzen wir vor dem Start anhand Ihres tatsächlichen Anrufaufkommens.`,
+      },
+      {
+        q: "Bleiben die Gesprächsdaten in der EU?",
+        a: "Das lässt sich so aufsetzen. Telefonie und Sprachverarbeitung können über EU-Regionen laufen, die Gesprächsdaten landen in Ihren eigenen Systemen. Wie weit das geht, hängt vom gewählten Anbieter ab; wir klären das vor der Architekturentscheidung, nicht danach.",
       },
     ],
   },
@@ -891,6 +1175,7 @@ export const LEISTUNGEN = [
         "Beschreiben Sie den Ablauf in zwei Sätzen. Sie bekommen innerhalb von 24 Stunden eine Einschätzung, ob KI dafür passt oder ein normaler Workflow reicht.",
     },
     weiterlesen: [
+      { path: "/leistungen/chatbot-entwicklung", label: "KI-Chatbot entwickeln lassen" },
       { path: "/leistungen/ki-automatisierung-frankfurt", label: "KI-Automatisierung in Frankfurt umsetzen lassen" },
       { path: "/leistungen/ki-agenten-entwicklung", label: "KI-Agenten entwickeln lassen" },
       { path: "/ratgeber/ki-recruiting-ai-act", label: "KI im Recruiting und der AI Act" },
@@ -1059,260 +1344,133 @@ export const LEISTUNGEN = [
     ],
   },
   {
-    path: "/leistungen/voice-ai-agenten",
+    path: "/leistungen/ki-automatisierung-frankfurt",
     bereich: "ki",
-    preisText:
-      `${RATE_MIN} bis ${RATE_MAX}\u00A0€ pro Stunde für die Umsetzung. Anders als bei den übrigen Leistungen kommen laufende Kosten dazu: Sprachagenten werden je Gesprächsminute abgerechnet, dazu Telefonie und Rufnummer. Was das konkret bedeutet, steht im Ratgeber zu KI-Telefonagenten.`,
+    pilot: true,
     /* Eigener Schluss statt der allgemeinen Frage nach dem Prozess.
        Wer diese Seite zu Ende liest, hat eine bestimmte Frage im Kopf,
        und die ist auf jeder der sieben Seiten eine andere. */
     cta: {
-      headline: "Wie viele Anrufe gehen bei Ihnen verloren?",
+      headline: "Wo soll KI bei Ihnen wirklich Arbeit abnehmen?",
       intro:
-        "Sagen Sie mir, wann das Telefon klingelt und niemand rangeht. Sie bekommen innerhalb von 24 Stunden eine Einschätzung, ob ein Sprachassistent das auffängt und was er im Monat wirklich kostet.",
-    },
-    /* Der Ratgeber zu KI-Telefonagenten zuerst: Der preisText oben verweist
-       auf ihn, und bis Oktober 2026 verlinkte ihn keine einzige Seite aus dem
-       Inhalt heraus. */
-    weiterlesen: [
-      {
-        path: "/ratgeber/ki-telefonagent-kosten-recht",
-        label: "KI-Telefonagent: Kosten und Rechtslage",
-      },
-      { path: "/ratgeber/ki-recruiting-ai-act", label: "Was der AI Act für KI-Telefonie verlangt" },
-      {
-        path: "/ratgeber/recruiting-mit-n8n-automatisieren",
-        label: "Recruiting mit n8n automatisieren",
-      },
-    ],
-    flow: {
-      caption: "So läuft ein Anruf",
-      stages: [
-        { kind: "Auslöser", title: "Das Telefon klingelt",
-          text: "Twilio oder WebRTC nimmt an, auch außerhalb der Bürozeiten." },
-        { kind: "Schritt", title: "Zuhören und verstehen",
-          text: "Speech-to-Text, dann die Antwort aus Ihren eigenen Inhalten per RAG." },
-        { kind: "Schritt", title: "Antworten oder übergeben",
-          text: "Text-to-Speech mit natürlicher deutscher Aussprache, mit klaren Übergabepunkten an Menschen." },
-        { kind: "Ziel", title: "Gespräch dokumentiert",
-          text: "CRM, ATS oder Ticketsystem, damit kein Anruf unprotokolliert bleibt." },
-      ],
-      alongside: "Ein Transparenzhinweis zu Gesprächsbeginn nach EU AI Act Artikel 50, dazu Auswertung der Gesprächsverläufe zur laufenden Verbesserung.",
-    },
-    badge: "Voice-AI & Telefonassistenten",
-    heroBild: {
-      art: "workflow",
-      workflow: WORKFLOW_VORQUALIFIZIERUNG,
-      ausschnitt: { klein: { ab: 1, bis: 3 }, gross: { ab: 1, bis: 4 } },
-      text: "Ausschnitt aus einem echten Workflow: Die KI-Assistentin ruft neue Bewerber an, GPT wertet das Gespräch aus, rund 1.900 Mal im Monat.",
-      link: "/projekte/recruiting-automatisierung",
-      linkText: "Ganzer Workflow in der Fallstudie",
-    },
-    hero: {
-      kurz: "Voice-AI-Telefonassistenten",
-      ankerLabel: "KI-Anrufe im Monat",
-    },
-    teaser:
-      "Sprachagenten, die Anrufe annehmen, qualifizieren und ins CRM schreiben. Mit Twilio, Speech-to-Text und Text-to-Speech.",
-    h1: "KI-Telefonassistent und Voice-AI-Agenten für Unternehmen",
-    intro:
-      "Ein KI-Telefonassistent, auch Voice Agent oder Call Agent genannt, nimmt Anrufe für Ihr Unternehmen an, beantwortet wiederkehrende Fragen und übergibt an einen Menschen, sobald es nötig wird. Bei meinem Arbeitgeber arbeite ich an einer KI-Telefonvorqualifizierung für Bewerber mit Twilio, ElevenLabs und OpenAI: rund 1.900 automatisch ausgewertete Anrufe im Monat.",
-    szenarien: [
-      {
-        title: "Anrufe außerhalb der Bürozeiten",
-        text: "Der Agent nimmt an, erfasst Anliegen und Kontaktdaten strukturiert und legt daraus direkt einen Vorgang im CRM an.",
-      },
-      {
-        title: "Wiederkehrende Fragen",
-        text: "Öffnungszeiten, Status einer Bewerbung, Terminverschiebung: Fragen mit klarer Antwort beantwortet der Agent selbst, auf Basis Ihrer eigenen Inhalte.",
-      },
-      {
-        title: "Saubere Übergabe",
-        text: "Sobald das Anliegen unklar oder heikel wird, übergibt der Agent an einen Mitarbeiter, mit Gesprächsnotiz statt bei null.",
-      },
-    ],
-    leistungen: [
-      "Telefonie-Anbindung über Twilio und WebRTC",
-      "Speech-to-Text und Text-to-Speech mit natürlicher deutscher Aussprache",
-      "Gesprächslogik mit klaren Übergabepunkten an Menschen",
-      "Anbindung an CRM, ATS und Ticketsystem, damit jedes Gespräch dokumentiert ist",
-      "Wissensanbindung per RAG, damit Antworten aus Ihren Inhalten stammen",
-      "Transparenzhinweis zu Beginn des Gesprächs (EU AI Act, Artikel 50)",
-      "Auswertung der Gesprächsverläufe zur laufenden Verbesserung",
-    ],
-    ablauf: [
-      {
-        title: "Anrufgründe sortieren",
-        text: "Wir schauen an, weswegen tatsächlich angerufen wird, und trennen die Fälle mit klarer Antwort von denen mit Gesprächsbedarf.",
-      },
-      {
-        title: "Erster Anwendungsfall",
-        text: "Ein einzelner, eng umrissener Anrufgrund geht zuerst live. Das zeigt schnell und günstig, ob die Qualität trägt.",
-      },
-      {
-        title: "Integration",
-        text: "Anbindung an Ihre Systeme, damit aus jedem Gespräch ein sauberer Datensatz wird statt einer Notiz im Nirgendwo.",
-      },
-      {
-        title: "Nachschärfen",
-        text: "Anhand echter Gespräche werden Formulierungen, Übergabepunkte und Erkennungsraten verbessert.",
-      },
-    ],
-    caseStudy: {
-      /* Bis 29.10.2026 stand hier eine bessere Kundenzufriedenheit durch
-         angenommene Anrufe außerhalb der Bürozeiten, ohne Messung und ohne
-         Beleg in den Systemen. Belegt ist die KI-Vorqualifizierung. */
-      stat: "1.900",
-      statLabel: "KI-Anrufe im Monat, automatisch ausgewertet",
-      text: "Bei der TOPEOPLE Group GmbH, meinem Arbeitgeber, ruft eine KI-Assistentin neue Bewerber wenige Minuten nach dem Eingang an, über Twilio mit einer Stimme von ElevenLabs. GPT wertet jedes Gespräch aus und schreibt das Ergebnis ins ATS, rund 1.900 Anrufe im Monat mit unter 1 Prozent fehlgeschlagenen Läufen.",
-      link: "/projekte/recruiting-automatisierung",
-      linkText: "Zur Case Study Recruiting-Automatisierung",
-    },
-    faq: [
-      {
-        q: "Merken Anrufer, dass sie mit einer KI sprechen?",
-        a: "Ja, und das ist Absicht. Der Agent weist zu Gesprächsbeginn darauf hin. Seit August 2026 verlangt Artikel 50 des EU AI Act ohnehin, dass Menschen erkennen können, wenn sie mit einem KI-System interagieren. Verschleierung wäre nicht nur rechtlich heikel, sie beschädigt auch das Vertrauen, sobald sie auffliegt.",
-      },
-      {
-        q: "Was passiert, wenn die KI nicht weiterweiß?",
-        a: "Dann übergibt sie. Der Übergabepunkt wird vorher festgelegt, nicht dem Modell überlassen. Der Mitarbeiter bekommt eine Zusammenfassung des bisherigen Gesprächs, sodass der Anrufer nicht alles wiederholen muss.",
-      },
-      {
-        q: "Funktioniert das auf Deutsch zuverlässig?",
-        a: "Ja. Die Erkennungsqualität für Deutsch ist inzwischen gut genug für den Produktivbetrieb. Dialekt, starke Nebengeräusche und Fachbegriffe bleiben die Schwachstellen, weshalb wir vor dem Rollout mit echten Aufnahmen aus Ihrem Umfeld testen.",
-      },
-      {
-        q: "Was kostet ein KI-Telefonagent?",
-        a: `Die Umsetzung rechne ich mit ${RATE_MIN} bis ${RATE_MAX}\u00A0€ pro Stunde nach Absprache und je nach Projektumfang ab. Dazu kommen laufende Kosten für Telefonie und Sprachmodelle, die sich pro Gesprächsminute bemessen. Beides schätzen wir vor dem Start anhand Ihres tatsächlichen Anrufaufkommens.`,
-      },
-      {
-        q: "Bleiben die Gesprächsdaten in der EU?",
-        a: "Das lässt sich so aufsetzen. Telefonie und Sprachverarbeitung können über EU-Regionen laufen, die Gesprächsdaten landen in Ihren eigenen Systemen. Wie weit das geht, hängt vom gewählten Anbieter ab; wir klären das vor der Architekturentscheidung, nicht danach.",
-      },
-    ],
-  },
-  {
-    path: "/leistungen/ki-agenten-entwicklung",
-    bereich: "ki",
-    preisText:
-      `${RATE_MIN} bis ${RATE_MAX}\u00A0€ pro Stunde für die Entwicklung. Dazu kommen laufende Modellkosten je Anfrage, die vom eingesetzten Modell und vom Umfang der Eingaben abhängen. Beides wird vorher abgeschätzt, damit der Betrieb später keine Überraschung ist.`,
-    /* Eigener Schluss statt der allgemeinen Frage nach dem Prozess.
-       Wer diese Seite zu Ende liest, hat eine bestimmte Frage im Kopf,
-       und die ist auf jeder der sieben Seiten eine andere. */
-    cta: {
-      headline: "Welche Aufgabe soll ein Agent für Sie übernehmen?",
-      intro:
-        "Beschreiben Sie sie so genau wie möglich, samt der Stelle, an der ein Mensch übernehmen muss. Sie bekommen innerhalb von 24 Stunden eine Einschätzung, ob ein Agent dafür trägt.",
+        "Schreiben Sie mir den Anwendungsfall, nicht die Technik. Wenn KI sich dafür nicht rechnet, sage ich das, bevor wir anfangen.",
     },
     weiterlesen: [
-      { path: "/ratgeber/n8n-vs-make-vs-zapier", label: "n8n, Make und Zapier im Vergleich" },
       { path: "/ratgeber/n8n-freelancer-kosten", label: "Was kostet ein n8n Freelancer?" },
+      { path: "/ratgeber/n8n-vs-make-vs-zapier", label: "n8n, Make und Zapier im Vergleich" },
+      { path: "/leistungen/ki-agenten-entwicklung", label: "KI-Agenten entwickeln lassen" },
     ],
     flow: {
-      caption: "So arbeitet ein Agent",
+      caption: "So läuft eine KI-Automatisierung",
       stages: [
-        { kind: "Auslöser", title: "Ein Vorgang kommt herein",
-          text: "Eine mehrstufige Aufgabe, die sonst jemand von Hand durchklicken müsste." },
-        { kind: "Schritt", title: "Werkzeuge mit Grenzen",
-          text: "Zugriff über APIs auf klar abgegrenzte Werkzeuge, Vollzugriff ist nicht der Standardfall." },
-        { kind: "Schritt", title: "Freigabe durch einen Menschen",
-          text: "Freigabeschritt überall dort, wo eine Entscheidung finanzielle oder rechtliche Wirkung hat." },
-        { kind: "Ziel", title: "Vorgang abgeschlossen",
-          text: "Ergebnis im Zielsystem, jeder Schritt davor nachvollziehbar protokolliert." },
+        { kind: "Auslöser", title: "Eine Anfrage kommt an",
+          text: "Aus einem Formular, einem Anruf oder einem System, das eine Entscheidung braucht." },
+        { kind: "Schritt", title: "Kontext aus Ihren Inhalten",
+          text: "RAG und LangChain holen die Passagen, auf die sich die Antwort stützen soll." },
+        { kind: "Schritt", title: "Modell und Prüfung",
+          text: "OpenAI, Azure OpenAI oder Claude erzeugen die Ausgabe, Guardrails prüfen sie." },
+        { kind: "Ziel", title: "Ergebnis im System",
+          text: "Antwort, CRM-Eintrag oder Ticket, n8n als Rückgrat dahinter." },
       ],
-      alongside: "Evaluation gegen einen festen Testsatz statt Bauchgefühl, dazu Kostenkontrolle und Abbruchbedingungen gegen endlose Schleifen.",
+      alongside: "PII- und DSGVO-Schutz, RBAC, Audit-Logging und Evaluation gegen einen festen Testsatz. Dazu KPI- und ROI-Tracking, damit der Nutzen messbar bleibt.",
     },
-    badge: "KI-Agenten für Unternehmen",
+    badge: "KI & LLM Spezialist · Frankfurt",
     heroBild: {
       art: "workflow",
-      workflow: WORKFLOW_VORSTELLUNG,
-      ausschnitt: { klein: { ab: 3 }, gross: { ab: 2 } },
-      text: "Ausschnitt aus einem echten Workflow: GPT schreibt die Vorstellung beim Kunden, verschickt wird erst nach Freigabe durch einen Menschen, rund 300 Mal im Monat.",
+      workflow: WORKFLOW_LEBENSLAUF,
+      ausschnitt: { klein: { ab: 2 }, gross: { ab: 1 } },
+      text: "Ausschnitt aus einem echten Workflow bei meinem Arbeitgeber: Lebensläufe lesen, auch eingescannte, die Angaben mit GPT ordnen und im Firmenlayout zurück ins ATS legen.",
       link: "/projekte/recruiting-automatisierung",
       linkText: "Mehr in der Fallstudie",
     },
     hero: {
-      kurz: "KI-Agenten entwickeln lassen",
-      ankerLabel: "KI-Entwürfe mit Freigabe",
+      kurz: "KI-Automatisierung",
+      ankerLabel: "KI-Anrufe im Monat",
     },
     teaser:
-      "Agenten, die mehrstufige Aufgaben übernehmen, mit klaren Grenzen, Protokoll und einem Menschen an den richtigen Stellen.",
-    h1: "KI-Agenten entwickeln lassen",
+      "GPT- und LLM-Lösungen, RAG-Systeme und Voice-AI, die Prozesse übernehmen statt nur zu demonstrieren. DSGVO-konform aufgesetzt.",
+    h1: "KI-Automatisierung für Unternehmen in Frankfurt",
     intro:
-      "Ein KI-Agent ist ein System, das eine Aufgabe in mehreren Schritten selbst plant und dabei Werkzeuge benutzt, statt nur einen Text zu erzeugen. Das ist mächtig und genau deshalb heikel: Ohne klare Grenzen macht ein Agent Dinge, die niemand beauftragt hat. Ich baue Agenten mit definierten Berechtigungen, protokollierten Schritten und einem Menschen an den Stellen, an denen eine falsche Entscheidung teuer wird.",
+      "Ich entwickle KI-Lösungen, die echte Geschäftsprozesse übernehmen: GPT- und LLM-Integrationen, RAG-Systeme, Voice-AI-Agenten und automatisierte Abläufe. Als AI Automation Manager bei meinem Arbeitgeber in Frankfurt arbeite ich an einer KI-Telefonvorqualifizierung, die rund 1.900 Anrufe im Monat automatisch auswertet. Dieselbe Praxis bringe ich in Ihr Projekt, DSGVO-konform und mit sauberen Guardrails.",
     szenarien: [
       {
-        title: "Recherche und Aufbereitung",
-        text: "Der Agent sammelt Informationen aus Ihren Systemen und dem Web, prüft sie gegeneinander und liefert ein belegtes Ergebnis statt einer Behauptung.",
+        title: "LLM-Lösungen mit Substanz",
+        text: "GPT-Integrationen mit OpenAI, Azure und Anthropic Claude, die Dokumente verstehen, Daten anreichern und Antworten liefern (RAG, LangChain).",
       },
       {
-        title: "Vorgänge bearbeiten",
-        text: "Anfragen werden klassifiziert, angereichert, im richtigen System angelegt und der zuständigen Person zugewiesen.",
+        title: "Voice-AI am Telefon",
+        text: "Sprachagenten auf Basis von Twilio und WebRTC mit Speech-to-Text und Text-to-Speech, zum Beispiel für Support- und Bewerberkommunikation.",
       },
       {
-        title: "Mensch an der richtigen Stelle",
-        text: "Alles, was Geld kostet oder nach außen geht, läuft über eine Freigabe. Der Agent bereitet vor, ein Mensch entscheidet.",
+        title: "DSGVO & Guardrails",
+        text: "PII-Schutz, Rollen- und Rechtekonzepte, Audit-Logging und Evaluation, damit KI-Lösungen auch in sensiblen Prozessen tragfähig sind.",
       },
     ],
     leistungen: [
-      "Agenten-Architektur mit klar abgegrenzten Werkzeugen und Berechtigungen",
-      "Anbindung an Ihre Systeme über APIs, ohne Vollzugriff als Standardfall",
-      "RAG-Wissensanbindung, damit Antworten aus Ihren Inhalten stammen",
-      "Freigabeschritte an den Stellen mit finanzieller oder rechtlicher Wirkung",
-      "Protokollierung jedes Schritts, damit Entscheidungen nachvollziehbar bleiben",
-      "Evaluation gegen einen festen Testsatz statt Bauchgefühl",
-      "Kostenkontrolle und Abbruchbedingungen gegen endlose Schleifen",
-      "Betrieb der Umgebung: eigene MCP-Server, dazu Konten und Rechte in den angebundenen Systemen, etwa Google Workspace",
+      "GPT- und LLM-Integrationen (OpenAI, Azure OpenAI, Anthropic Claude)",
+      "RAG-Systeme und LangChain-Pipelines für firmeneigenes Wissen",
+      "Voice-AI-Agenten mit Twilio/WebRTC, Speech-to-Text und Text-to-Speech",
+      "Prozessautomatisierung mit n8n und Zapier als Rückgrat der KI-Workflows",
+      "Prompt Engineering, Evaluation und Qualitätssicherung von LLM-Ausgaben",
+      "LLM-Guardrails: PII/DSGVO, RBAC, Audit-Logging",
+      "KPI- und ROI-Tracking, damit der Nutzen messbar bleibt",
     ],
     ablauf: [
       {
-        title: "Aufgabe abgrenzen",
-        text: "Wir definieren genau, was der Agent darf und was nicht. Diese Grenze ist die wichtigste Entscheidung im ganzen Projekt.",
+        title: "Use-Case-Analyse",
+        text: "Wir identifizieren die Prozesse, in denen KI wirklich Zeit oder Kosten spart, und priorisieren nach Aufwand und Nutzen.",
       },
       {
-        title: "Testsatz aufbauen",
-        text: "Bevor gebaut wird, sammeln wir echte Fälle mit bekanntem richtigem Ergebnis. Ohne die lässt sich Qualität später nicht beurteilen.",
+        title: "Prototyp",
+        text: "Ein funktionierender Prototyp mit Ihren echten Daten zeigt schnell, was die Lösung leistet, bevor Sie groß investieren.",
       },
       {
-        title: "Bauen und messen",
-        text: "Umsetzung gegen den Testsatz, mit Protokollierung jedes Schritts und harten Abbruchbedingungen.",
+        title: "Produktivbetrieb",
+        text: "Ausbau zum stabilen System mit Guardrails, Monitoring und Evaluation, integriert in Ihre bestehenden Tools.",
       },
       {
-        title: "Begleitet ausrollen",
-        text: "Start mit Freigabe bei jedem Schritt, dann schrittweise mehr Autonomie in den Bereichen, in denen die Ergebnisse stimmen.",
+        title: "Messen & Skalieren",
+        text: "KPI-Tracking zeigt den Effekt in Zahlen. Danach skalieren wir auf weitere Prozesse, nach Absprache und Bedarf.",
       },
     ],
     caseStudy: {
-      stat: "~300",
-      statLabel: "KI-Entwürfe im Monat, freigegeben von Menschen",
-      text: "Bei meinem Arbeitgeber schreibt GPT aus dem Qualifizierungsformular des Recruiters die Vorstellungsmail an den Kunden, rund 300 im Monat. Sie liegt mit Lebenslauf als Entwurf in Outlook und geht erst hinaus, wenn ein Mensch sie freigibt. Gehalt, Geburtsdatum und Kontaktdaten des Kandidaten bleiben dabei außen vor.",
+      stat: "1.900",
+      statLabel: "KI-Anrufe im Monat, automatisch ausgewertet",
+      text: "Bei meinem Arbeitgeber, einer Frankfurter Personalberatung, ruft eine KI-Assistentin neue Bewerber wenige Minuten nach dem Eingang an. GPT wertet jedes Gespräch aus und schreibt das Ergebnis ins ATS, rund 1.900 Anrufe im Monat mit unter 1 Prozent fehlgeschlagenen Läufen.",
       link: "/projekte/recruiting-automatisierung",
       linkText: "Zur Case Study Recruiting-Automatisierung",
     },
     faq: [
       {
-        q: "Was unterscheidet einen KI-Agenten von einem n8n-Workflow?",
-        a: "Ein Workflow führt festgelegte Schritte in festgelegter Reihenfolge aus. Ein Agent entscheidet selbst, welche Schritte nötig sind, und benutzt dafür Werkzeuge. Für klar definierte Abläufe ist der Workflow die bessere Wahl: er ist billiger, schneller und vorhersagbar. Ein Agent lohnt sich erst, wenn der Weg zum Ziel nicht vorab feststeht.",
+        q: "Was kostet KI-Automatisierung?",
+        a: `Mein Stundensatz liegt bei ${RATE_MIN} bis ${RATE_MAX}\u00A0€ nach Absprache und je nach Projektumfang. Ein Prototyp für einen klar umrissenen Use Case ist oft überschaubar; den konkreten Rahmen besprechen wir in einem kostenlosen Erstgespräch.`,
       },
       {
-        q: "Wie verhindern Sie, dass ein Agent Unsinn anstellt?",
-        a: "Über drei Dinge: enge Werkzeugrechte, sodass der Agent technisch nicht kann, was er nicht soll; Freigabeschritte überall dort, wo eine Aktion Geld kostet oder nach außen geht; und Abbruchbedingungen gegen Schleifen. Dazu kommt Protokollierung, damit im Zweifel nachvollziehbar ist, was passiert ist.",
+        q: "Ist der Einsatz von GPT und Co. DSGVO-konform möglich?",
+        a: "Ja, mit der richtigen Architektur: Azure OpenAI mit EU-Verarbeitung, PII-Filterung vor dem Modellaufruf, Rollen- und Rechtekonzepte und Audit-Logging. Ich habe solche Guardrails in produktiven Systemen etabliert.",
       },
       {
-        q: "Woher weiß ich, ob der Agent gut genug ist?",
-        a: "Aus einem Testsatz echter Fälle mit bekanntem richtigem Ergebnis, den wir vor dem Bauen anlegen. Jede Änderung wird dagegen gemessen. Ohne diesen Testsatz bleibt die Qualitätsfrage Meinungssache, und genau daran scheitern die meisten Agentenprojekte.",
+        q: "Was ist ein RAG-System und wann brauche ich es?",
+        a: "RAG (Retrieval-Augmented Generation) verbindet ein Sprachmodell mit Ihrem eigenen Wissen, etwa Dokumenten oder Datenbanken. Das Modell antwortet dann auf Basis Ihrer Inhalte statt aus dem Allgemeinwissen. Sinnvoll ist das überall dort, wo Antworten firmenspezifisch und belegbar sein müssen.",
       },
       {
-        q: "Welche Frameworks setzen Sie ein?",
-        a: "Je nach Anforderung n8n für die Orchestrierung, LangChain für Retrieval und Werkzeuganbindung, sowie die Modell-APIs von OpenAI, Azure OpenAI und Anthropic Claude. Die Auswahl richtet sich nach Datenschutzanforderung, Kosten und Qualität, nicht nach Mode.",
+        q: "Arbeiten Sie nur mit Unternehmen in Frankfurt?",
+        a: "Nein. Frankfurt und das Rhein-Main-Gebiet sind mein Standort, vor Ort bin ich dort schnell verfügbar. Remote betreue ich Projekte in ganz Deutschland und international.",
       },
       {
-        q: "Übernehmen Sie auch Aufbau und Betrieb der KI-Infrastruktur?",
-        a: "Ja. Dazu gehören n8n in der Cloud oder selbst gehostet, Schnittstellen und eigene MCP-Server für kontrollierten KI-Zugriff auf Unternehmensdaten sowie die Konten und Rechte in den angebundenen Systemen, etwa Google Workspace. Was überwacht wird und wer im Störfall benachrichtigt wird, legen wir vor dem Start fest.",
+        /* "ki agentur" hat 1.000 Suchen im Monat (Seobility, 26.10.2026); wer
+           eine Agentur sucht, soll den Freelancer als ehrliche Alternative
+           finden, ohne dass die Seite sich als Agentur ausgibt. */
+        q: "Sind Sie eine KI-Agentur?",
+        a: "Nein, ich arbeite als Freelancer. Für Sie heißt das: Wer berät, setzt auch selbst um, ohne Projektleitung dazwischen und ohne Agenturaufschlag. Braucht ein Vorhaben ein ganzes Team, sage ich das im Erstgespräch offen.",
       },
       {
-        q: "Was kostet die Entwicklung eines KI-Agenten?",
-        a: `${RATE_MIN} bis ${RATE_MAX}\u00A0€ pro Stunde nach Absprache und je nach Projektumfang, dazu die laufenden Modellkosten. Der ehrliche Hinweis vorweg: Für viele Aufgaben ist ein normaler Workflow die günstigere und stabilere Lösung. Das prüfen wir im Erstgespräch, bevor Sie in einen Agenten investieren.`,
+        q: "Wie schnell sehe ich erste Ergebnisse?",
+        a: "Mit einem fokussierten Prototyp meist innerhalb weniger Wochen. Ich arbeite iterativ: erst ein Use Case produktiv, dann skalieren.",
+      },
+      {
+        q: "Welche Modelle und Anbieter setzen Sie ein?",
+        a: "OpenAI, Azure OpenAI und Anthropic Claude, je nach Anforderung an Datenschutz, Kosten und Qualität. Die Auswahl treffen wir gemeinsam anhand Ihres Use Cases, nach Absprache auch mit anderen Anbietern.",
       },
     ],
   },

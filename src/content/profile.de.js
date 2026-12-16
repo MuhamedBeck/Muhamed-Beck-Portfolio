@@ -60,7 +60,7 @@ export const PROFIL_GRUPPEN = [
       },
       {
         name: "freelance.de",
-        url: "https://www.freelance.de/freelancer/433254-n8n-Experte-KI-Automatisierung-Webentwicklung",
+        url: "https://www.freelance.de/freelancer/433254-KI-Agenten-Chatbots-Websites-Web-Apps",
         text: "Profil mit Berufserfahrung, Ausbildung und Stundensatz.",
       },
       {

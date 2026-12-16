@@ -7,6 +7,7 @@ import { Tabelle } from "./Tabelle";
 import { Meilensteine } from "./Meilensteine";
 import { Schritte } from "./Schritte";
 import { Mustersatz } from "./Mustersatz";
+import { ChatBeispiel } from "./ChatBeispiel";
 
 /**
  * One entry point for the figures a page can carry, chosen by `bild.art`, so
@@ -46,6 +47,8 @@ export const Grafik = ({ bild, imKopf = false, verzoegerung, verhaeltnis }) => {
       return <Schritte daten={bild.daten} />;
     case "mustersatz":
       return <Mustersatz daten={bild.daten} />;
+    case "chat":
+      return <ChatBeispiel daten={bild.daten} verzoegerung={verzoegerung ?? (imKopf ? 0.8 : 0.15)} />;
     /* A real screenshot or photo. Lazy, because no figure on the site sits
        above the fold that the LCP depends on. Photos bring a smaller second
        width in srcSet, so a phone does not download the 1600 px file. */

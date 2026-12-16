@@ -40,10 +40,11 @@ test("Zuordnung der Leistungen zu den Bereichen", () => {
     "/leistungen/n8n-automatisierung-oesterreich",
   ]);
   assert.deepEqual(pfade("ki"), [
-    "/leistungen/ki-automatisierung-frankfurt",
-    "/leistungen/ki-beratung",
-    "/leistungen/voice-ai-agenten",
     "/leistungen/ki-agenten-entwicklung",
+    "/leistungen/chatbot-entwicklung",
+    "/leistungen/voice-ai-agenten",
+    "/leistungen/ki-beratung",
+    "/leistungen/ki-automatisierung-frankfurt",
   ]);
   assert.deepEqual(pfade("web"), [
     "/leistungen/webentwicklung",

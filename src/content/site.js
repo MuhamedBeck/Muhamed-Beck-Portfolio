@@ -163,6 +163,13 @@ export const FESTPREIS = {
      der eigene Ratgeber nennt für eine Stufe mit einem Lieferanten schon
      "unter 1.500 €". Umfang in pilot.de.js. */
   pilot: 1490,
+  /* KI-Chatbot für eine Website: Wissensbasis aus bis zu 50 Seiten oder
+     Dokumenten, Übergabe per Mail, Test mit 30 echten Fragen, 30 Tage
+     Fehlerbehebung. Marktrahmen laut Anbieterseiten, am 16.12.2026 gelesen:
+     Einrichtung durch Anbieter meist 2.000 bis 5.000 € (Qualimero, Stand
+     Q3 2026), Plattformen von 33 $ (Tidio) bis 750 € im Monat (moinAI, beide
+     bei jährlicher Zahlung). */
+  chatbot: 1490,
 };
 
 /** "4.900 €", mit deutschem Tausenderpunkt wie überall auf der Seite. */

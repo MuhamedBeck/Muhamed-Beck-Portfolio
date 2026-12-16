@@ -112,7 +112,7 @@ const llms = `# Muhamed Nur Beck: KI-Entwicklung, Websites und Automatisierung, 
 ## Konditionen
 
 - Stundensatz: ${RATE_TEXT}. Marktkontext: Der Median für IT-Freelancer im DACH-Raum lag laut Freelancer-Kompass 2026 bei 95 € pro Stunde.
-- Festpreise für Unternehmen: Website überarbeiten ab ${euro(FESTPREIS.update)}, Firmen-Website ab ${euro(FESTPREIS.website)}, Relaunch ab ${euro(FESTPREIS.relaunch)}, Web-App oder Buchungssystem ab ${euro(FESTPREIS.webApp)}, Kundenportal ab ${euro(FESTPREIS.portal)}. ${UST_HINWEIS}
+- Festpreise für Unternehmen: Website überarbeiten ab ${euro(FESTPREIS.update)}, Firmen-Website ab ${euro(FESTPREIS.website)}, Relaunch ab ${euro(FESTPREIS.relaunch)}, Web-App oder Buchungssystem ab ${euro(FESTPREIS.webApp)}, Kundenportal ab ${euro(FESTPREIS.portal)}, KI-Chatbot für die Website ab ${euro(FESTPREIS.chatbot)}. ${UST_HINWEIS}
 - Festpreise auch möglich für klar umrissene Workflows und Integrationen.
 - Antwort auf Projektanfragen innerhalb von 24 Stunden: ${SITE_URL}/kontakt
 

@@ -20,7 +20,7 @@
 ## Konditionen
 
 - Stundensatz: 80 bis 120 € nach Absprache und je nach Projektumfang. Marktkontext: Der Median für IT-Freelancer im DACH-Raum lag laut Freelancer-Kompass 2026 bei 95 € pro Stunde.
-- Festpreise für Unternehmen: Website überarbeiten ab 990 €, Firmen-Website ab 2.900 €, Relaunch ab 3.900 €, Web-App oder Buchungssystem ab 7.900 €, Kundenportal ab 14.900 €. Als Kleinunternehmer nach § 19 UStG berechne ich keine Umsatzsteuer, alle Preise sind Endpreise.
+- Festpreise für Unternehmen: Website überarbeiten ab 990 €, Firmen-Website ab 2.900 €, Relaunch ab 3.900 €, Web-App oder Buchungssystem ab 7.900 €, Kundenportal ab 14.900 €, KI-Chatbot für die Website ab 1.490 €. Als Kleinunternehmer nach § 19 UStG berechne ich keine Umsatzsteuer, alle Preise sind Endpreise.
 - Festpreise auch möglich für klar umrissene Workflows und Integrationen.
 - Antwort auf Projektanfragen innerhalb von 24 Stunden: https://muhamedbeck.com/kontakt
 
@@ -57,6 +57,7 @@
 - [Recruiting-Automatisierung mit n8n und ATS-Anbindung](https://muhamedbeck.com/leistungen/recruiting-automatisierung): Bewerbungseingang, Vorqualifizierung per KI-Anruf, Vorstellung und Absagen automatisieren: n8n mit RecruitCRM, Personio und HubSpot.
 - [KI-Telefonassistent und Voice-AI-Agenten für Unternehmen](https://muhamedbeck.com/leistungen/voice-ai-agenten): KI-Telefonassistent für Unternehmen: Voice-AI mit Twilio, Speech-to-Text und Text-to-Speech, CRM-Anbindung und Transparenzhinweis nach EU AI Act.
 - [KI-Agenten entwickeln lassen](https://muhamedbeck.com/leistungen/ki-agenten-entwicklung): KI-Agenten mit klaren Werkzeugrechten, Freigabeschritten und Protokollierung. Mit ehrlicher Einordnung, wann ein normaler Workflow die bessere Lösung ist.
+- [KI-Chatbot entwickeln lassen, für Website und Team](https://muhamedbeck.com/leistungen/chatbot-entwicklung): KI-Chatbot für Website und Team ab 1.490 €: antwortet nur aus Ihren Inhalten, nennt die Quelle und übergibt an einen Menschen. Mit Test vor dem Start.
 - [Generative Engine Optimization (GEO): in Google und KI-Antworten gefunden werden](https://muhamedbeck.com/leistungen/geo-seo-optimierung): GEO für Unternehmen: damit ChatGPT, Perplexity und Google Ihre Firma in KI-Antworten nennen. Technik, zitierfähige Inhalte, Messung vorher und nachher.
 - [LinkedIn-Automatisierung für Unternehmen und Teams](https://muhamedbeck.com/leistungen/linkedin-automatisierung): Mehrere LinkedIn-Profile mit eigener Persona, geplanten Themen und gekennzeichneten KI-Beiträgen. Aufbau, Probelauf mit Freigabe, Bericht je Lauf.
 - [Website-Relaunch für MA-Flats](https://muhamedbeck.com/projekte/maflats): Neubau von maflats.de als statische Seite: fünf Sprachen, neun Standorte, null ausgelieferte JavaScript-Dateien und 1,35 Sekunden LCP unter Slow-4G.
