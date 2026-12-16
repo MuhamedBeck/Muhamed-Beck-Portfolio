@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import mnbLogo from "../assets/MNB_Logo.webp";
+import mnbLogo from "../assets/MNB_Logo.svg";
 
 /**
  * First-visit splash screen.

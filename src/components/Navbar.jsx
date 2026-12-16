@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import mnbLogo from "../assets/MNB_Logo.webp";
+import mnbLogo from "../assets/MNB_Logo.svg";
 import { useDict, useLocale } from "../i18n";
 import { sectionsFor } from "../routes/registry.js";
 import { LanguageSwitcher } from "./LanguageSwitcher";
