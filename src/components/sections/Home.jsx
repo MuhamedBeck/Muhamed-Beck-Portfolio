@@ -28,7 +28,7 @@ const DELAY = {
  * @param {boolean} [props.isLoaded] Gates the entrance animation until the splash
  *   screen has finished. True during the build-time render, so the prerendered
  *   HTML always carries `is-ready` and the page is fully visible without JS.
- * @param {Array<{kurz: string, to: string, anker?: string, auszeichnung?: string}>} [props.services]
+ * @param {Array<{kurz: string, to: string, anker?: string}>} [props.services]
  *   The service register in the right column.
  *
  *   Passed in rather than imported, and that is the whole point. This component
@@ -62,7 +62,7 @@ export const Home = ({ isLoaded = true, services = [], kompakt = false }) => {
       {/* max-w-6xl, matching Section: the hero used max-w-3xl, so its left edge
           did not line up with any section below it and the page read as two
           different layouts stacked. */}
-      <div className="mx-auto w-full max-w-6xl py-16">
+      <div className="mx-auto w-full max-w-6xl pb-16 pt-20 md:pt-24">
         {/* Three children, one per job, because the mobile order and the desktop
             order disagree.
 
@@ -73,11 +73,12 @@ export const Home = ({ isLoaded = true, services = [], kompakt = false }) => {
             left, which is placed explicitly by column and row rather than with
             `order`, because `order` cannot span two rows.
 
-            The register sits beside the promise rather than beneath it for one
-            measured reason: seven rows below a full-height promise block land at
-            roughly y=950 on a 900px viewport, i.e. below the fold, which is the
-            problem this layout exists to solve. */}
-        <div className="grid items-start gap-x-16 gap-y-8 md:grid-cols-[1.15fr_1fr]">
+            The register follows the portrait directly, so the whole range on
+            offer stands in the first screen whatever the length of the intro.
+            That is why the first row has the fixed height of the portrait
+            (h-80): with an auto row the grid would share the height of the
+            promise, which spans two rows, and push the register down again. */}
+        <div className="grid items-start gap-x-16 gap-y-8 md:grid-cols-[1.15fr_1fr] md:grid-rows-[20rem_auto_auto]">
           {/* Largest Contentful Paint element. Deliberately not staggered and
               not given a reveal class: Chrome will not accept a fully
               transparent element as an LCP candidate, which previously left the
@@ -103,7 +104,7 @@ export const Home = ({ isLoaded = true, services = [], kompakt = false }) => {
           </div>
 
           {/* What is promised, and the one action that follows from it. */}
-          <div className="md:col-start-1 md:row-start-1">
+          <div className="md:col-start-1 md:row-span-2 md:row-start-1">
             <p className="label stagger" style={{ "--fade-delay": `${DELAY.label}ms` }}>
               {t.label}
             </p>
@@ -114,15 +115,13 @@ export const Home = ({ isLoaded = true, services = [], kompakt = false }) => {
               <span>{t.h1}</span>
             </h1>
 
-            {/* One sentence, not three. The old intro listed in prose what now
-                stands beside it as links, so the visitor read the same offer
-                twice before reaching anything clickable. What stays is the
-                entity sentence — name, role, city — which is what an assistant
-                asked "who is this" matches against LinkedIn and the Impressum. */}
+            {/* Two sentences: who this is (name, role, city, which an assistant
+                asked "who is this" matches against LinkedIn and the Impressum),
+                and the three fields on offer. */}
             <p
               className="intro stagger mt-7 max-w-[42ch]"
               style={{ "--fade-delay": `${DELAY.intro}ms` }}>
-              {t.introKurz}
+              {t.intro}
             </p>
 
             {/* One button, not two. The navigation already carries "Projekt
@@ -161,7 +160,7 @@ export const Home = ({ isLoaded = true, services = [], kompakt = false }) => {
           {services.length ? (
             <nav
               aria-labelledby="hero-leistungen"
-              className="stagger md:col-start-2 md:row-start-2"
+              className="stagger md:col-start-2 md:row-span-2 md:row-start-2"
               style={{ "--fade-delay": `${DELAY.services}ms` }}>
               <h2 id="hero-leistungen" className="label !mb-4">
                 {t.servicesHeading}
@@ -170,24 +169,18 @@ export const Home = ({ isLoaded = true, services = [], kompakt = false }) => {
               <ul className="border-b border-hairline">
                 {services.map((leistung) => (
                   <li key={leistung.to} className="border-t border-hairline">
-                    {/* justify-between with a result on the right is the reason
-                        this is a register and not a table of contents: seven
-                        names are a menu, seven names each carrying an outcome
-                        are an offer. items-baseline keeps the small figure
-                        sitting on the same line as the larger name. */}
+                    {/* A result on the right makes this an offer and not a menu.
+                        Only from xl: in a narrower column it forced the names
+                        into two lines. items-baseline keeps the small figure on
+                        the same line as the larger name. */}
                     <Link
                       to={leistung.to}
                       className="group flex items-baseline justify-between gap-x-5 py-2.5">
                       <span className="text-paper underline-offset-4 group-hover:underline">
                         {leistung.kurz}
-                        {leistung.auszeichnung ? (
-                          <span className="ms-2 align-[0.1em] text-xs uppercase tracking-[0.2em] text-accent">
-                            {leistung.auszeichnung}
-                          </span>
-                        ) : null}
                       </span>
                       {leistung.anker ? (
-                        <span className="shrink-0 text-xs text-paper-mute">
+                        <span className="hidden shrink-0 text-xs text-paper-mute xl:inline">
                           {leistung.anker}
                         </span>
                       ) : null}
@@ -216,7 +209,7 @@ export const Home = ({ isLoaded = true, services = [], kompakt = false }) => {
               composition visibly tipped; these two figures fill that gap and
               belong next to the claim they support. */}
           <div
-            className="stagger md:col-start-1 md:row-start-2"
+            className="stagger md:col-start-1 md:row-start-3"
             style={{ "--fade-delay": `${DELAY.stats}ms` }}>
             <dl className="grid grid-cols-2 gap-x-10 gap-y-8 border-t border-hairline pt-8">
               {t.stats.map((stat) => (

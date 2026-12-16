@@ -4,6 +4,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import home from "../src/i18n/dict/home.js";
 import { FESTPREIS, RATE_MAX, RATE_MIN, euro } from "../src/content/site.js";
+import nav from "../src/i18n/dict/nav.js";
+import { ROUTES } from "../src/routes/registry.js";
 
 test("Startseite: Quellenhinweis und Preiszeile wie freigegeben", () => {
   assert.equal(
@@ -27,3 +29,28 @@ test("Startseite EN und AR: Quellenhinweis ohne Phoenix Parkservice", () => {
     "جميع الأرقام مأخوذة من أنظمة تعمل في بيئة الإنتاج، لا من عروض توضيحية، بحسب بيانات أكتوبر 2026. شركة TOPEOPLE Group GmbH هي جهة عملي.",
   );
 });
+
+// Drei Felder stehen gleichwertig nebeneinander. Der Google-Titel nannte lange
+// nur Automatisierung, und wer eine Website suchte, fand sich nicht wieder.
+const FELDER = {
+  de: [/KI/, /Websites/, /[Aa]utomatisier/],
+  en: [/\bAI\b/, /websites?/i, /automat/i],
+  ar: [/الذكاء الاصطناعي/, /المواقع|مواقع/, /أتمتة|الأتمتة/],
+};
+
+for (const [sprache, muster] of Object.entries(FELDER)) {
+  test(`Startseite ${sprache}: KI, Websites und Automatisierung stehen überall`, () => {
+    const route = ROUTES.find((r) => r.group === "home" && r.locale === sprache);
+    const texte = {
+      label: home[sprache].label,
+      intro: home[sprache].intro,
+      title: route.title,
+      description: route.description,
+      fusszeile: nav[sprache].footer?.tagline ?? nav[sprache].tagline,
+    };
+    for (const [ort, text] of Object.entries(texte)) {
+      for (const feld of muster) assert.match(text, feld, `${ort}: ${text}`);
+    }
+    assert.equal(route.h1, home[sprache].h1);
+  });
+}

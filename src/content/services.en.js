@@ -12,6 +12,35 @@
  */
 export const SERVICES = [
   {
+    title: "AI and LLM integration",
+    slug: "ai-llm-integration",
+    label: "Agents and voice",
+    text: "GPT and LLM features that take over a step rather than demonstrate one, with clear boundaries, a log and a human at the points that need one.",
+    features: [
+      "OpenAI, Anthropic Claude and Azure OpenAI integration",
+      "RAG systems over your own documents",
+      "Voice AI agents (Twilio and WebRTC, speech-to-text, text-to-speech)",
+      "Classification, enrichment and text generation inside workflows",
+      "GDPR-compliant setups, self-hosted or EU region",
+      "Custom API development and webhooks",
+    ],
+  },
+  {
+    title: "Web development",
+    slug: "web-development",
+    label: "Full-stack",
+    text: "Landing page, dashboard or full web application, built with modern frameworks and deployed so it stays maintainable after handover.",
+    features: [
+      "React and Angular applications",
+      "Spring Boot and Node.js backends",
+      "TypeScript and JavaScript",
+      "REST API design and implementation",
+      "Responsive, mobile-first layouts",
+      "E-commerce and booking systems",
+      "Docker and cloud deployment",
+    ],
+  },
+  {
     title: "Workflow automation",
     slug: "workflow-automation",
     label: "n8n and Zapier",
@@ -31,21 +60,6 @@ export const SERVICES = [
     },
   },
   {
-    title: "Web development",
-    slug: "web-development",
-    label: "Full-stack",
-    text: "Landing page, dashboard or full web application, built with modern frameworks and deployed so it stays maintainable after handover.",
-    features: [
-      "React and Angular applications",
-      "Spring Boot and Node.js backends",
-      "TypeScript and JavaScript",
-      "REST API design and implementation",
-      "Responsive, mobile-first layouts",
-      "E-commerce and booking systems",
-      "Docker and cloud deployment",
-    ],
-  },
-  {
     title: "Technical SEO",
     slug: "technical-seo",
     label: "Visibility",
@@ -63,20 +77,6 @@ export const SERVICES = [
       value: "35\u00A0%",
       text: "more organic traffic for Phoenix Parkservice, a freelance engagement, through AI-supported SEO workflows.",
     },
-  },
-  {
-    title: "AI and LLM integration",
-    slug: "ai-llm-integration",
-    label: "Agents and voice",
-    text: "GPT and LLM features that take over a step rather than demonstrate one, with clear boundaries, a log and a human at the points that need one.",
-    features: [
-      "OpenAI, Anthropic Claude and Azure OpenAI integration",
-      "RAG systems over your own documents",
-      "Voice AI agents (Twilio and WebRTC, speech-to-text, text-to-speech)",
-      "Classification, enrichment and text generation inside workflows",
-      "GDPR-compliant setups, self-hosted or EU region",
-      "Custom API development and webhooks",
-    ],
   },
   {
     title: "DevOps and infrastructure",

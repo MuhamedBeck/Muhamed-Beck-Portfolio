@@ -111,7 +111,6 @@ export const LEISTUNGEN = [
     hero: {
       kurz: "n8n- und Workflow-Automatisierung",
       ankerLabel: "aktive Workflows",
-      auszeichnung: "Schwerpunkt",
     },
     teaser:
       "Workflows, die CRM, ATS, E-Mail und interne Tools verbinden, mit Monitoring und Fehlerbehandlung statt Bastellösung.",
@@ -1928,6 +1927,16 @@ export const LEISTUNGEN = [
       },
     ],
   },
+];
+
+/* Die fünf Leistungen im ersten Bild der Startseite, aus jedem Bereich
+   mindestens eine. tests/startseite-bereiche.test.js prüft das. */
+export const HERO_PFADE = [
+  "/leistungen/ki-agenten-entwicklung",
+  "/leistungen/webentwicklung",
+  "/leistungen/web-app-entwicklung",
+  "/leistungen/n8n-automatisierung",
+  "/leistungen/geo-seo-optimierung",
 ];
 
 export function getLeistung(path) {

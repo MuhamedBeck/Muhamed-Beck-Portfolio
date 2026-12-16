@@ -1,9 +1,11 @@
-# Muhamed Nur Beck: KI-Automatisierung und Webentwicklung, Frankfurt am Main
+# Muhamed Nur Beck: KI-Entwicklung, Websites und Automatisierung, Frankfurt am Main
 
 > AI Automation Manager und Full-Stack-Entwickler in Frankfurt am Main.
-> Automatisiert Geschäftsprozesse mit n8n, baut KI-Agenten, Voice-AI und
-> RAG-Systeme und bindet CRM- und ATS-Systeme an (HubSpot, RecruitCRM,
-> Personio). Baut außerdem Firmen-Websites, Relaunches und Web-Apps.
+> Entwickelt KI-Agenten, Chatbots, KI-Telefonassistenten und RAG-Systeme, baut
+> Firmen-Websites, Web-Apps und Buchungssysteme samt SEO und GEO und
+> automatisiert Abläufe mit n8n, angebunden an CRM- und ATS-Systeme (HubSpot,
+> RecruitCRM, Personio). Dolmetscht und übersetzt außerdem zwischen Arabisch,
+> Deutsch und Englisch.
 > Verfügbar für Projekte remote in Deutschland, Österreich und der Schweiz,
 > vor Ort im Rhein-Main-Gebiet.
 
@@ -24,8 +26,8 @@
 
 ## Deutsch
 
-- [Prozesse, die ohne Sie laufen](https://muhamedbeck.com/): n8n Freelancer aus Frankfurt: Workflow-Automatisierung, KI-Agenten, Websites und Web-Apps für Firmen. 80 bis 120 € pro Stunde. Antwort in 24 Stunden.
-- [KI-Automatisierung und Webentwicklung](https://muhamedbeck.com/leistungen): n8n-Workflows, KI-Agenten, Voice-AI und CRM-Anbindung, dazu Websites, Relaunches und Web-Apps. Jede Leistung mit Ablauf, Beispielen und Preisrahmen.
+- [Software, die für Sie arbeitet](https://muhamedbeck.com/): Freelancer in Frankfurt für KI-Agenten, Chatbots, Websites, Web-Apps, SEO/GEO und Automatisierung mit n8n. 80 bis 120 € pro Stunde. Antwort in 24 Stunden.
+- [KI, Websites und Automatisierung](https://muhamedbeck.com/leistungen): KI-Agenten, Chatbots und Telefonassistenten, Websites, Relaunches und Web-Apps, SEO und GEO, n8n-Workflows. Mit Ablauf, Beispielen und Preisrahmen.
 - [Projekte und Case Studies](https://muhamedbeck.com/projekte): Case Studies: Website-Relaunch für MA-Flats, Buchungsplattform für Phoenix Parkservice, CRM-Plattform und Recruiting mit n8n, dazu zwei Abschlussarbeiten.
 - [Muhamed Nur Beck](https://muhamedbeck.com/ueber-mich): AI Automation Manager und Full-Stack-Entwickler aus Frankfurt: Werdegang und Stationen bei TOPEOPLE, Phoenix Parkservice und INFOMOTION.
 - [Muhamed Nur Beck](https://muhamedbeck.com/lebenslauf): Lebenslauf von Muhamed Nur Beck: AI Automation Manager in Frankfurt. Stationen, Ausbildung, Kenntnisse und Sprachen auf einer Seite, als PDF druckbar.
@@ -69,7 +71,7 @@
 
 ## English
 
-- [Processes that run without you](https://muhamedbeck.com/en): AI Automation Manager & Full-Stack Developer in Frankfurt. n8n and Zapier automation, LLM & RAG, React, Angular, Spring Boot. Available for freelance work.
+- [Software that works for you](https://muhamedbeck.com/en): Freelance developer in Frankfurt, Germany: AI agents and chatbots, websites and web apps, SEO and GEO, automation with n8n. Reply within 24 hours.
 - [AI automation and web development](https://muhamedbeck.com/en/services): AI workflow automation with n8n & Zapier, web development with React, Angular & Spring Boot, CRM integrations and technical SEO, from Frankfurt.
 - [Start a project](https://muhamedbeck.com/en/hire): Request AI automation, web development or CRM integration and get a personal reply within 24 hours from Muhamed Beck, freelance developer in Frankfurt.
 - [AR data visualisation](https://muhamedbeck.com/en/projects/ar-data-visualization): Case study on visualizing SAP BusinessObjects data in Augmented Reality: concept, architecture and implementation by Muhamed Beck.
@@ -78,7 +80,7 @@
 
 ## العربية
 
-- [عمليات تعمل من دونك](https://muhamedbeck.com/ar): مدير أتمتة الذكاء الاصطناعي ومطوّر برمجيات متكامل في فرانكفورت. أتمتة العمليات باستخدام n8n، وربط أنظمة CRM وATS، ووكلاء ذكاء اصطناعي. الرد خلال 24 ساعة.
+- [برمجيات تعمل من أجلك](https://muhamedbeck.com/ar): مطوّر مستقل في فرانكفورت: وكلاء الذكاء الاصطناعي وروبوتات الدردشة، مواقع وتطبيقات ويب، تحسين الظهور في البحث، وأتمتة العمليات باستخدام n8n. الرد خلال 24 ساعة.
 - [الأتمتة والذكاء الاصطناعي والتطوير](https://muhamedbeck.com/ar/services): أتمتة سير العمل باستخدام n8n، ووكلاء الذكاء الاصطناعي، وربط أنظمة CRM وATS، ومساعدون صوتيون، وتطوير برمجي متكامل. من 80 إلى 120 يورو في الساعة.
 - [ابدأ مشروعًا](https://muhamedbeck.com/ar/hire): صف العملية التي تستهلك أكبر وقت لديك، وستحصل على تقييم صريح خلال 24 ساعة. الاستشارة الأولى مجانية، والعمل عن بُعد مع عملاء في أوروبا والمنطقة العربية.
 - [أتمتة اختبارات الوحدة بنموذج لغوي](https://muhamedbeck.com/ar/projects/llm-maven-plugin): مكوّن Maven إضافي يولّد اختبارات وحدة لمشاريع Spring Boot بنموذج لغوي: زيادة 33 بالمئة في التغطية مقيسة بـ JaCoCo، وكلفة 2,13 يورو بدل 566 يورو.

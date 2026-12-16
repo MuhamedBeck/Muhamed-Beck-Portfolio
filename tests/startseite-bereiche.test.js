@@ -2,7 +2,7 @@
 // (src/components/pages/Startseite.jsx). Ausführen mit `npm test`.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LEISTUNGEN } from "../src/content/leistungen.de.js";
+import { HERO_PFADE, LEISTUNGEN } from "../src/content/leistungen.de.js";
 import startseite from "../src/i18n/dict/startseite.js";
 
 const BEREICHE = startseite.de.services.bereiche ?? [];
@@ -28,9 +28,9 @@ test("Zuordnung der Leistungen zu den Bereichen", () => {
   const pfade = (id) =>
     LEISTUNGEN.filter((leistung) => leistung.bereich === id).map((leistung) => leistung.path);
   assert.deepEqual(BEREICHE, [
-    { id: "automatisierung", titel: "Automatisierung" },
     { id: "ki", titel: "KI" },
     { id: "web", titel: "Websites und Apps" },
+    { id: "automatisierung", titel: "Automatisierung" },
   ]);
   assert.deepEqual(pfade("automatisierung"), [
     "/leistungen/n8n-automatisierung",
@@ -51,4 +51,13 @@ test("Zuordnung der Leistungen zu den Bereichen", () => {
     "/leistungen/web-app-entwicklung",
     "/leistungen/geo-seo-optimierung",
   ]);
+});
+
+// Der Hero zeigt nur fünf Leistungen. Jeder Bereich muss dort vorkommen, sonst
+// hält sich jemand, der etwas anderes sucht, schon im ersten Bild für falsch.
+test("der Hero zeigt fünf bestehende Leistungen aus allen Bereichen", () => {
+  assert.equal(HERO_PFADE.length, 5);
+  const gezeigt = HERO_PFADE.map((pfad) => LEISTUNGEN.find((leistung) => leistung.path === pfad));
+  assert.ok(gezeigt.every(Boolean), "unbekannter Pfad");
+  assert.deepEqual([...new Set(gezeigt.map((leistung) => leistung.bereich))].sort(), [...IDS].sort());
 });

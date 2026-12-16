@@ -20,16 +20,16 @@ const de = {
        hier falsch. */
     headline: "Was ich für Sie baue und automatisiere",
     intro:
-      "Von einzelnen Workflows über die Firmen-Website bis zur eigenen Web-App.",
+      "Vom Chatbot über die Firmen-Website bis zum automatisierten Ablauf.",
     /* Gruppen statt 13 gleichrangiger Karten: Auf dem Handy waren das 3,6
        Bildschirmhöhen Text, und wer nur eine Website sucht, musste sich durch
        alle Automatisierungen lesen. Welche Leistung wohin gehört, steht als
        `bereich` in leistungen.de.js; tests/startseite-bereiche.test.js prüft,
        dass keine dabei herausfällt. */
     bereiche: [
-      { id: "automatisierung", titel: "Automatisierung" },
       { id: "ki", titel: "KI" },
       { id: "web", titel: "Websites und Apps" },
+      { id: "automatisierung", titel: "Automatisierung" },
     ],
     all: "Alle Leistungen ansehen",
   },
@@ -120,7 +120,7 @@ const de = {
 const en = {
   services: {
     label: "Services",
-    headline: "What I automate for you",
+    headline: "What I build and automate for you",
     intro:
       "From a single workflow to an end-to-end process chain. Each service has its own page with the process, examples and a price range.",
     all: "See all services",

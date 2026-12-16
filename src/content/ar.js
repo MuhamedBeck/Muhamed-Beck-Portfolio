@@ -21,50 +21,55 @@
 
 /* Rückübersetzung:
  *   kicker    Was ich mache
- *   headline  Automatisierung, die Arbeit wirklich abnimmt
- *   intro     Ich baue Prozessketten, die ohne tägliches Zutun laufen. Der
- *             Schwerpunkt liegt auf n8n, auf der Anbindung bestehender Systeme
- *             und auf KI an den Stellen, an denen sie ein messbares Ergebnis
- *             liefert. Ich arbeite von Frankfurt aus, remote mit Kunden in
+ *   headline  Software, die Arbeit wirklich abnimmt
+ *   intro     Ich entwickle KI-Agenten und Chatbots, baue Websites und Web-Apps
+ *             und automatisiere Abläufe mit n8n, angebunden an Ihre bestehenden
+ *             Systeme. Ich arbeite von Frankfurt aus, remote mit Kunden in
  *             Europa und im arabischen Raum. */
 // With the .js extension, like every content module node scripts may load.
 import { RATE_MAX, RATE_MIN } from "./site.js";
 
 export const AR_UEBER = {
   kicker: "ما الذي أقوم به",
-  headline: "أتمتة تختصر العمل فعلًا",
+  headline: "برمجيات تختصر العمل فعلًا",
   intro:
-    "أبني سلاسل عمل تعمل من دون متابعة يومية. التركيز على n8n، وعلى ربط الأنظمة القائمة، وعلى استخدام الذكاء الاصطناعي في المواضع التي يعطي فيها نتيجة قابلة للقياس. أعمل من فرانكفورت، وعن بُعد مع عملاء في أوروبا والمنطقة العربية.",
+    "أطوّر وكلاء الذكاء الاصطناعي وروبوتات الدردشة، وأبني مواقع وتطبيقات ويب، وأُتمِت سير العمل باستخدام n8n مع ربطه بأنظمتك القائمة. أعمل من فرانكفورت، وعن بُعد مع عملاء في أوروبا والمنطقة العربية.",
 };
 
 /* Rückübersetzung der sechs Leistungen, in dieser Reihenfolge:
- *   1 Workflow-Automatisierung mit n8n — Wiederkehrende Abläufe zwischen Ihren
- *     Systemen. Auslöser, Bedingungen, Fehlerbehandlung und Protokollierung,
- *     damit ein Fehlschlag sichtbar wird statt still zu bleiben.
- *   2 KI-Agenten — Agenten, die einen abgegrenzten Auftrag erledigen: Anliegen
+ *   1 KI-Agenten — Agenten, die einen abgegrenzten Auftrag erledigen: Anliegen
  *     sortieren, Dokumente zusammenfassen, aus Ihren eigenen Inhalten
  *     antworten. Der Übergabepunkt an einen Menschen wird vorher festgelegt.
- *   3 CRM- und ATS-Anbindung — HubSpot, Salesforce, Personio und ähnliche
+ *   2 Websites und Web-Apps — Firmen-Websites und Webanwendungen mit React,
+ *     Angular und Spring Boot, von der einzelnen Seite bis zur
+ *     Microservice-Architektur.
+ *   3 Workflow-Automatisierung mit n8n — Wiederkehrende Abläufe zwischen Ihren
+ *     Systemen. Auslöser, Bedingungen, Fehlerbehandlung und Protokollierung,
+ *     damit ein Fehlschlag sichtbar wird statt still zu bleiben.
+ *   4 CRM- und ATS-Anbindung — HubSpot, Salesforce, Personio und ähnliche
  *     Systeme über ihre Schnittstellen verbinden, damit Daten nicht von Hand
  *     übertragen werden.
- *   4 Recruiting-Automatisierung — Von der Bewerbung bis zur Terminvereinbarung.
- *     Die Bewertung von Menschen bleibt beim Menschen, aus fachlichen und aus
- *     rechtlichen Gründen.
  *   5 Sprachassistenten am Telefon — Anrufe außerhalb der Bürozeiten annehmen,
  *     Anliegen sortieren, weiterleiten. Der Anrufer erfährt zu Beginn, dass er
  *     mit einem KI-System spricht.
- *   6 Full-Stack-Entwicklung — Webanwendungen mit React, Angular und Spring
- *     Boot, von der einzelnen Seite bis zur Microservice-Architektur. */
+ *   6 Recruiting-Automatisierung — Von der Bewerbung bis zur Terminvereinbarung.
+ *     Die Bewertung von Menschen bleibt beim Menschen, aus fachlichen und aus
+ *     rechtlichen Gründen. */
 export const AR_LEISTUNGEN = [
-  {
-    title: "أتمتة سير العمل باستخدام n8n",
-    slug: "n8n",
-    text: "المهام المتكررة بين أنظمتك. المشغّلات والشروط ومعالجة الأخطاء والتسجيل، بحيث يظهر الفشل بدل أن يمر بصمت.",
-  },
   {
     title: "وكلاء الذكاء الاصطناعي",
     slug: "ki-agenten",
     text: "وكلاء ينفذون مهمة محددة: فرز الطلبات، تلخيص المستندات، الإجابة من محتواك أنت. نقطة التسليم إلى موظف بشري تُحدَّد مسبقًا.",
+  },
+  {
+    title: "مواقع وتطبيقات ويب",
+    slug: "full-stack",
+    text: "مواقع للشركات وتطبيقات ويب باستخدام React وAngular وSpring Boot، من صفحة واحدة إلى بنية خدمات مصغّرة.",
+  },
+  {
+    title: "أتمتة سير العمل باستخدام n8n",
+    slug: "n8n",
+    text: "المهام المتكررة بين أنظمتك. المشغّلات والشروط ومعالجة الأخطاء والتسجيل، بحيث يظهر الفشل بدل أن يمر بصمت.",
   },
   {
     title: "ربط أنظمة CRM وATS",
@@ -72,19 +77,14 @@ export const AR_LEISTUNGEN = [
     text: "ربط HubSpot وSalesforce وPersonio وما شابهها عبر واجهاتها البرمجية، حتى لا تُنقل البيانات يدويًا.",
   },
   {
-    title: "أتمتة التوظيف",
-    slug: "recruiting",
-    text: "من وصول الطلب حتى تحديد الموعد. تقييم الأشخاص يبقى بيد الإنسان، لأسباب مهنية وقانونية.",
-  },
-  {
     title: "مساعدون صوتيون على الهاتف",
     slug: "voice-ai",
     text: "الرد على المكالمات خارج ساعات العمل، وفرز الطلب، والتحويل. يعرف المتصل منذ البداية أنه يتحدث إلى نظام ذكاء اصطناعي.",
   },
   {
-    title: "تطوير برمجي متكامل",
-    slug: "full-stack",
-    text: "تطبيقات ويب باستخدام React وAngular وSpring Boot، من صفحة واحدة إلى بنية خدمات مصغّرة.",
+    title: "أتمتة التوظيف",
+    slug: "recruiting",
+    text: "من وصول الطلب حتى تحديد الموعد. تقييم الأشخاص يبقى بيد الإنسان، لأسباب مهنية وقانونية.",
   },
 ];
 

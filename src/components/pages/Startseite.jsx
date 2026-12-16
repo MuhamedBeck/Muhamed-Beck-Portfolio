@@ -11,7 +11,7 @@ import { Section, SectionHeader } from "../Section";
 import { Stimmen } from "../Stimmen";
 import { useDict } from "../../i18n";
 import { useRouteMeta } from "../../seo/useRouteMeta";
-import { LEISTUNGEN } from "../../content/leistungen.de";
+import { getLeistung, HERO_PFADE, LEISTUNGEN } from "../../content/leistungen.de";
 import { PROJEKTE } from "../../content/projekte.de";
 import { Grafik } from "../Grafik";
 import { FaqListe } from "../FaqListe";
@@ -21,9 +21,9 @@ import { LinkArrow } from "../LinkArrow";
 /**
  * German homepage.
  *
- * Deliberately not a translation of the English page. Someone arriving from
- * "n8n Experte" is evaluating a supplier, so the page answers what can be
- * automated, what it costs and what it has produced before. The English page
+ * Deliberately not a translation of the English page. A German visitor is
+ * evaluating a supplier, so the page answers what can be built and automated,
+ * what it costs and what it has produced before. The English page
  * keeps its portfolio shape because its audience is recruiters and remote
  * clients, who are looking for a CV.
  */
@@ -40,31 +40,18 @@ import { LinkArrow } from "../LinkArrow";
    hero.ankerLabel derselben Leistung mit anpassen. Genau das ist am 27.10.2026
    passiert, als "Website überarbeiten" von Phoenix (+35 %) auf MA-Flats (100)
    umzog; zwei Tage stand hier "100 organischer Traffic". */
-/* Wie viele Zeilen der Hero zeigt.
-
-   Nicht willkuerlich, sondern gemessen bei 900 px Fensterhoehe: mit sechs
-   Zeilen landet die Preiszeile bei 903 px, also drei Pixel unter der Falz. Eine
-   Punktlandung, die bei jeder anderen Schriftgroesse kippt. Mit fuenf bleibt
-   Spielraum. Enger stellen scheidet aus, die Trefferflaechen faellen dann unter
-   die 44 px, die das Projekt sonst einhaelt.
-
-   Fuenf ist zugleich die Obergrenze, die eine Erhebung ueber zwoelf
-   Anbieterseiten ergeben hat: keine davon zeigt mehr gleichrangige Leistungen
-   im Sichtbereich. Neun waeren eine Liste, keine Empfehlung.
-
-   Der Rest ist nicht verloren, die Zeile darunter fuehrt auf /leistungen. */
-const HERO_MAX = 5;
-
 /* Seitenverhältnis der Projektbilder (Breite / Höhe), siehe unten. */
 const KARTEN_VERHAELTNIS = { klein: 4 / 3, gross: 16 / 10 };
 
-const HERO_LEISTUNGEN = LEISTUNGEN.map((leistung) => ({
+/* Fünf Zeilen, gemessen bei 900 px Fensterhöhe: Mit sechs landet die Preiszeile
+   drei Pixel unter der Falz. Welche fünf, steht in HERO_PFADE; der Rest ist
+   über die Zeile darunter auf /leistungen zu finden. */
+const HERO_LEISTUNGEN = HERO_PFADE.map(getLeistung).map((leistung) => ({
   kurz: leistung.hero.kurz,
   to: leistung.path,
   anker: leistung.caseStudy?.stat
     ? `${leistung.caseStudy.stat} ${leistung.hero.ankerLabel}`
     : leistung.hero.ankerLabel,
-  auszeichnung: leistung.hero.auszeichnung,
 }));
 
 export const Startseite = () => {
@@ -82,7 +69,7 @@ export const Startseite = () => {
       <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
 
       <main id="inhalt" tabIndex={-1}>
-        <Home isLoaded={isLoaded} services={HERO_LEISTUNGEN.slice(0, HERO_MAX)} kompakt />
+        <Home isLoaded={isLoaded} services={HERO_LEISTUNGEN} kompakt />
         <TechMarquee />
 
         <Section id="leistungen">

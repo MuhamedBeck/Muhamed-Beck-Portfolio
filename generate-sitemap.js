@@ -90,12 +90,14 @@ const pageList = (locale) =>
     .map((route) => `- [${route.h1}](${SITE_URL}${route.path}): ${route.description}`)
     .join("\n");
 
-const llms = `# Muhamed Nur Beck: KI-Automatisierung und Webentwicklung, Frankfurt am Main
+const llms = `# Muhamed Nur Beck: KI-Entwicklung, Websites und Automatisierung, Frankfurt am Main
 
 > AI Automation Manager und Full-Stack-Entwickler in Frankfurt am Main.
-> Automatisiert Geschäftsprozesse mit n8n, baut KI-Agenten, Voice-AI und
-> RAG-Systeme und bindet CRM- und ATS-Systeme an (HubSpot, RecruitCRM,
-> Personio). Baut außerdem Firmen-Websites, Relaunches und Web-Apps.
+> Entwickelt KI-Agenten, Chatbots, KI-Telefonassistenten und RAG-Systeme, baut
+> Firmen-Websites, Web-Apps und Buchungssysteme samt SEO und GEO und
+> automatisiert Abläufe mit n8n, angebunden an CRM- und ATS-Systeme (HubSpot,
+> RecruitCRM, Personio). Dolmetscht und übersetzt außerdem zwischen Arabisch,
+> Deutsch und Englisch.
 > Verfügbar für Projekte remote in Deutschland, Österreich und der Schweiz,
 > vor Ort im Rhein-Main-Gebiet.
 

@@ -23,7 +23,7 @@ const de = {
     imprint: "Impressum",
     privacy: "Datenschutz",
     rights: "Alle Rechte vorbehalten.",
-    tagline: "KI-Automatisierung und Webentwicklung aus Frankfurt am Main.",
+    tagline: "KI-Entwicklung, Websites und Automatisierung aus Frankfurt am Main.",
     dolmetscher: "Dolmetscher Arabisch",
   },
 };
@@ -44,7 +44,7 @@ const en = {
     imprint: "Imprint",
     privacy: "Privacy",
     rights: "All rights reserved.",
-    tagline: "AI and process automation from Frankfurt, Germany.",
+    tagline: "AI, websites and automation from Frankfurt, Germany.",
     dolmetscher: "Arabic interpreter",
   },
 };
@@ -76,7 +76,7 @@ const ar = {
     imprint: "بيانات الناشر",
     privacy: "الخصوصية",
     rights: "جميع الحقوق محفوظة.",
-    tagline: "أتمتة العمليات والذكاء الاصطناعي من فرانكفورت، ألمانيا.",
+    tagline: "الذكاء الاصطناعي والمواقع والأتمتة من فرانكفورت، ألمانيا.",
     dolmetscher: "مترجم فوري عربي",
   },
 };

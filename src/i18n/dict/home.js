@@ -1,35 +1,27 @@
 // Homepage hero.
 //
-// German is the primary market: the search demand this site is chasing
-// ("n8n Experte", "n8n Spezialist", "KI-Automatisierung Frankfurt") is entirely
-// German. The German copy leads with the outcome and the tools, not with a
-// greeting, because the headline is the strongest on-page ranking signal there
-// is and "Hi, I'm ..." spends it on nothing.
+// Three fields stand side by side since 16.12.2026: AI development, websites
+// and automation. tests/startseite-texte.test.js keeps the label, the intro,
+// the search title and the footer line in step, in all three languages.
 //
 // Numbers come from the systems themselves (n8n, the ATS and the app
 // repository, read 28.10.2026), cleared by the owner, and must not be
 // embellished. They replaced "80 %" and "90 %", which had no measurement
 // behind them. TOPEOPLE Group GmbH is the employer, never a client.
-//
-// Websites stand in the label, the intro and the price line since 13.10.2026.
-// Until then nothing above the fold said that this person builds them, and in
-// seven weeks the web development page earned one impression and no inquiry.
 
 // With the .js extension: check-i18n imports this file under bare node.
 import { ANFRAGE_KNOPF, FESTPREIS, RATE_MAX, RATE_MIN, euro } from "../../content/site.js";
 
 const de = {
-  label: "n8n, KI-Automatisierung und Webentwicklung",
-  h1: "Prozesse, die ohne Sie laufen",
-  intro:
-    "Ich bin Muhamed Nur Beck, AI Automation Manager und Full-Stack-Entwickler in Frankfurt am Main. Ich automatisiere Geschäftsprozesse mit n8n, binde CRM- und ATS-Systeme an, bringe KI dorthin, wo sie messbar Arbeit abnimmt, und baue Websites, die schnell laden und gefunden werden.",
+  label: "KI-Entwicklung, Websites und Automatisierung",
+  h1: "Software, die für Sie arbeitet",
   portraitAlt: "Muhamed Nur Beck, AI Automation Manager aus Frankfurt am Main",
   ctaPrimary: ANFRAGE_KNOPF,
   // No count: it said "neun" and would have been wrong with the next page.
   ctaSecondary: "Alle Leistungen ansehen",
   ctaSchreiben: "Oder direkt schreiben",
-  introKurz:
-    "Ich bin Muhamed Nur Beck, AI Automation Manager und Full-Stack-Entwickler in Frankfurt am Main.",
+  intro:
+    "Ich bin Muhamed Nur Beck, AI Automation Manager und Full-Stack-Entwickler in Frankfurt am Main. Ich entwickle KI-Agenten und Chatbots, baue Websites und Web-Apps, die schnell laden und gefunden werden, und automatisiere Abläufe mit n8n, angebunden an CRM und bestehende Software.",
   servicesHeading: "Was Sie beauftragen können",
   preisZeile: `${RATE_MIN} bis ${RATE_MAX}\u00A0€ pro Stunde, Websites zum Festpreis ab ${euro(FESTPREIS.website)}, Überarbeitungen ab ${euro(FESTPREIS.update)}.`,
   stats: [
@@ -49,16 +41,14 @@ const de = {
 };
 
 const en = {
-  label: "n8n, AI agents and process automation",
-  h1: "Processes that run without you",
-  intro:
-    "I'm Muhamed Nur Beck, AI Automation Manager and full-stack developer in Frankfurt, Germany. I automate business processes with n8n, connect CRM and ATS systems, and put AI where it measurably takes work off people's hands.",
+  label: "AI development, websites and automation",
+  h1: "Software that works for you",
   portraitAlt: "Muhamed Nur Beck, AI Automation Manager based in Frankfurt, Germany",
   ctaPrimary: "Start a project",
   ctaSecondary: "All services in detail",
   ctaSchreiben: "Or just write",
-  introKurz:
-    "I'm Muhamed Nur Beck, AI Automation Manager and full-stack developer in Frankfurt, Germany.",
+  intro:
+    "I'm Muhamed Nur Beck, AI Automation Manager and full-stack developer in Frankfurt, Germany. I develop AI agents and chatbots, build websites and web apps that load fast and get found, and automate workflows with n8n, connected to your CRM and existing software.",
   servicesHeading: "What you can commission",
   preisZeile: `${RATE_MIN} to ${RATE_MAX}\u00A0€ per hour by agreement. Every service with process, examples and price range.`,
   stats: [
@@ -86,12 +76,13 @@ const en = {
  * externen Profil steht.
  *
  * Rückübersetzung:
- *   label       n8n, KI-Agenten und Prozessautomatisierung
- *   h1          Prozesse, die ohne Sie laufen
+ *   label       KI-Entwicklung, Websites und Automatisierung
+ *   h1          Software, die für Sie arbeitet
  *   intro       Ich bin Muhamed Nur Beck, AI Automation Manager und Full-Stack-
- *               Entwickler in Frankfurt, Deutschland. Ich automatisiere
- *               Geschäftsprozesse mit n8n, binde CRM- und ATS-Systeme an und
- *               setze KI dort ein, wo sie messbar Arbeit abnimmt.
+ *               Entwickler in Frankfurt, Deutschland. Ich entwickle KI-Agenten
+ *               und Chatbots, baue Websites und Web-Apps, die schnell laden und
+ *               leicht zu finden sind, und automatisiere Abläufe mit n8n,
+ *               angebunden an Ihr CRM und Ihre bestehende Software.
  *   portraitAlt Muhamed Nur Beck, AI Automation Manager in Frankfurt
  *   ctaPrimary  Ein Projekt starten
  *   ctaSecondary Leistungen ansehen
@@ -103,16 +94,14 @@ const en = {
  *               mein Arbeitgeber.
  *   socials     Muhamed Nur Beck auf LinkedIn / auf GitHub / E-Mail an ihn */
 const ar = {
-  label: "n8n ووكلاء الذكاء الاصطناعي وأتمتة العمليات",
-  h1: "عمليات تعمل من دونك",
-  intro:
-    "أنا محمد نور بيك (Muhamed Nur Beck)، مدير أتمتة الذكاء الاصطناعي ومطوّر برمجيات متكامل في فرانكفورت بألمانيا. أُتمِت عمليات الأعمال باستخدام n8n، وأربط أنظمة إدارة العملاء (CRM) وأنظمة التوظيف (ATS)، وأضع الذكاء الاصطناعي حيث يختصر العمل بصورة قابلة للقياس.",
+  label: "تطوير الذكاء الاصطناعي والمواقع والأتمتة",
+  h1: "برمجيات تعمل من أجلك",
   portraitAlt: "محمد نور بيك، مدير أتمتة الذكاء الاصطناعي في فرانكفورت بألمانيا",
   ctaPrimary: "ابدأ مشروعًا",
   ctaSecondary: "كل الخدمات بالتفصيل",
   ctaSchreiben: "أو راسلني مباشرة",
-  introKurz:
-    "أنا محمد نور بيك (Muhamed Nur Beck)، مدير أتمتة الذكاء الاصطناعي ومطوّر برمجيات متكامل في فرانكفورت بألمانيا.",
+  intro:
+    "أنا محمد نور بيك (Muhamed Nur Beck)، مدير أتمتة الذكاء الاصطناعي ومطوّر برمجيات متكامل في فرانكفورت بألمانيا. أطوّر وكلاء الذكاء الاصطناعي وروبوتات الدردشة، وأبني مواقع وتطبيقات ويب سريعة التحميل ويسهل العثور عليها، وأُتمِت سير العمل باستخدام n8n مع ربطه بنظام إدارة العملاء (CRM) وبرامجك الحالية.",
   servicesHeading: "ما يمكنك طلبه",
   /* Der Preis ohne Leerzeichen vor dem Prozent- beziehungsweise Eurozeichen,
      aus demselben Grund wie bei stats: neutrale Zeichen kippen im arabischen
