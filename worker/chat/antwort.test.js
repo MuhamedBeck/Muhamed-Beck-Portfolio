@@ -172,3 +172,14 @@ test("Komma und Tausenderpunkt sind nicht dasselbe", () => {
 test("beim Thema Dolmetschen gilt die Wortliste, egal welche Quelle genannt ist", () => {
   assert.equal(auswerten("Nein, Muhamed Nur Beck ist kein beeidigter Dolmetscher [1].", AUSZUEGE, "Sind Sie beeidigter Dolmetscher?").grund, "bezeichnung");
 });
+
+// Die Auszüge aus den FAQ beginnen mit ihrer Frage, und das Modell schreibt sie
+// manchmal mit ab.
+test("eine Frage aus den Auszügen landet nicht in der Antwort", () => {
+  const faq = [{ titel: "KI-Chatbot", pfad: "/leistungen/chatbot-entwicklung", text: "Geht das auch in WhatsApp, Slack oder Teams? Ja. In WhatsApp läuft der Chatbot über die WhatsApp Business Platform." }];
+  assert.equal(
+    auswerten("Ja, das ist möglich [1]. Geht das auch in WhatsApp, Slack oder Teams? Der Chatbot läuft über die WhatsApp Business Platform [1].", faq).antwort,
+    "Ja, das ist möglich. Der Chatbot läuft über die WhatsApp Business Platform.",
+  );
+  assert.equal(auswerten("Geht das auch in WhatsApp, Slack oder Teams? [1]", faq).uebergabe, true);
+});

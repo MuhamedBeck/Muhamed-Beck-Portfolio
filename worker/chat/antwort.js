@@ -171,6 +171,13 @@ const ALS_PERSON = /\b(ich|mir|mich|mein(?:e[mnrs]?)?)\b/i;
 const MIT_PRONOMEN = /(?:^|[.!?]\s+)Er\s/;
 const DOLMETSCHEN = /dolmetsch|übersetz|interpret|translat|ترجم/i;
 
+/* Auszüge aus den FAQ beginnen mit ihrer Frage. Schreibt das Modell sie mit ab,
+   stellt der Chatbot dem Besucher dessen eigene Frage; also fliegt sie raus. */
+const ohneAbgeschriebeneFragen = (roh, auszuege) =>
+  auszuege
+    .flatMap(({ text }) => text.match(/[^.!?\n]+\?/g) ?? [])
+    .reduce((rest, satz) => rest.replaceAll(satz.trim(), " "), roh);
+
 /**
  * Macht aus der Rohantwort des Modells, was der Besucher sieht.
  *
@@ -185,7 +192,7 @@ const DOLMETSCHEN = /dolmetsch|übersetz|interpret|translat|ترجم/i;
  * @returns {{ antwort: string, quellen: Array<{ titel: string, pfad: string }>, mangel?: string } | { uebergabe: true, grund?: string }}
  */
 export function auswerten(roh, auszuege, frage = "", davor = "") {
-  const ohneWort = typeof roh === "string" ? roh.replaceAll(KEINE_ANTWORT, " ") : "";
+  const ohneWort = typeof roh === "string" ? ohneAbgeschriebeneFragen(roh.replaceAll(KEINE_ANTWORT, " "), auszuege) : "";
   const antwort = ohneWort
     .replace(MARKE, "")
     .replace(/\*\*|__|`/g, "")
@@ -198,7 +205,7 @@ export function auswerten(roh, auszuege, frage = "", davor = "") {
 
   const { teile, rest } = abschnitte(ohneWort, auszuege);
   const belege = [...new Set(teile.flatMap((teil) => teil.belege))];
-  if (!belege.length) return { uebergabe: true, ...(ohneWort === roh ? { grund: "quelle" } : {}) };
+  if (!belege.length) return { uebergabe: true, ...(roh.includes(KEINE_ANTWORT) ? {} : { grund: "quelle" }) };
   // Nach der letzten Marke stünde ein Satz ohne Quelle.
   if (/\p{L}{2}/u.test(rest)) return { uebergabe: true, grund: "quelle" };
   if (!teile.every((teil) => zahlenBelegt(teil.text, teil.belege))) return { uebergabe: true, grund: "zahl" };
