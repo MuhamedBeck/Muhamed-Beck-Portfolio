@@ -2,9 +2,12 @@
 //
 // Läuft über Workers AI im Gratis-Umfang (10.000 Neuronen am Tag, Wechsel um
 // 00:00 UTC, rund hundert Antworten). Ist er verbraucht, antwortet Workers AI
-// mit einem Fehler und der Chatbot macht bis zum nächsten Tag Pause. Diese
-// Grenze gilt nur ohne bezahlten Workers-Tarif: Wer ihn bucht, braucht hier
-// vorher eine eigene Obergrenze.
+// mit einem Fehler und der Chatbot macht bis zum nächsten Tag Pause. Testfragen
+// zählen mit: Am 17.12.2026 kam die Sperre nach 4.900 Neuronen an diesem Tag und
+// 8.700 am Abend davor, also früher als dokumentiert. Testläufe klein halten.
+//
+// Diese Grenze gilt nur ohne bezahlten Workers-Tarif: Wer ihn bucht, braucht
+// hier vorher eine eigene Obergrenze.
 //
 // Gespeichert wird nichts. Die Datenschutzerklärung sagt das zu, und das
 // Protokoll des Workers ist eingeschaltet: Deshalb steht auch in den

@@ -31,6 +31,12 @@ test("jeder Ausgang wird ein Zustand, den das Fenster zeigen kann", async () => 
   }
 });
 
+test("Zahl und Einheit bleiben auch in einer Antwort zusammen", async () => {
+  const roh = { antwort: "Ab 2.900 €, 35 % mehr, 50 km Umkreis. من 2.900 يورو", quellen: [] };
+  const { antwort } = await mitFetch(json(200, roh), () => chatFragen("Was kostet eine Website?", []));
+  assert.equal(antwort, "Ab 2.900\u00A0€, 35\u00A0% mehr, 50\u00A0km Umkreis. من 2.900\u00A0يورو");
+});
+
 test("eine hängende Anfrage wird abgebrochen", async () => {
   let signal;
   await mitFetch(async (_, optionen) => { signal = optionen.signal; return json(200, { antwort: "", quellen: [] })(); }, () => chatFragen("Hallo?", []));

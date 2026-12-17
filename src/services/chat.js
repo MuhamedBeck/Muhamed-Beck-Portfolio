@@ -11,6 +11,10 @@ const FRIST_MS = 30_000;
 /** Wie viele Nachrichten mitreisen, damit „Und ein Relaunch?“ verstanden wird. */
 const MAX_VERLAUF = 4;
 
+/* Das Modell schreibt normale Leerzeichen. Zahl und Einheit sollen trotzdem in
+   einer Zeile bleiben, wie überall sonst (tests/zahl-und-einheit.test.js). */
+const ZAHL_VOR_EINHEIT = /([0-9]) (?=€|%|km\b|يورو)/g;
+
 /**
  * Stellt eine Frage. Wirft nie: Jeder Ausgang ist ein Zustand, den das Fenster
  * anzeigen kann.
@@ -37,7 +41,7 @@ export async function chatFragen(frage, verlauf) {
     const daten = await antwort.json();
     return daten.uebergabe
       ? { art: "uebergabe", sprache: daten.sprache }
-      : { art: "antwort", antwort: daten.antwort, quellen: daten.quellen };
+      : { art: "antwort", antwort: daten.antwort.replace(ZAHL_VOR_EINHEIT, "$1\u00A0"), quellen: daten.quellen };
   } catch {
     return { art: "fehler" };
   }
