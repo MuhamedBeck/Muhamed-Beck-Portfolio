@@ -93,3 +93,9 @@ test("Überblick und Kontakt sind immer dabei, und der Umfang bleibt klein", () 
     assert.ok(zeichen < 10_000, `${frage}: ${zeichen} Zeichen`);
   }
 });
+
+test("nach der Dauer fragt man auch mit „schnell“, „fertig“ und auf Arabisch", () => {
+  for (const frage of ["Wie lange dauert es, bis ein Chatbot läuft?", "Wie schnell könnt ihr einen Bot bauen?", "Wann ist so ein Chatbot fertig?", "كم يستغرق بناء روبوت الدردشة؟"]) {
+    assert.ok(auszuegeFuer(frage).some((auszug) => auszug.text.includes("zwei bis vier Wochen")), frage);
+  }
+});

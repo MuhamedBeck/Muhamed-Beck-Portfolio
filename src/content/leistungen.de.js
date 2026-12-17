@@ -998,6 +998,10 @@ export const LEISTUNGEN = [
         a: `Ein Chatbot für die Website kostet bei mir ab ${euro(FESTPREIS.chatbot)} zum Festpreis: Wissensbasis aus bis zu 50 Seiten oder Dokumenten, Übergabe per Mail, Test mit 30 echten Fragen und 30 Tage Fehlerbehebung. Dazu kommen laufende Kosten für Sprachmodell und Hosting, die Sie direkt an die Anbieter zahlen. Zum Vergleich: Allein die Einrichtung kostet bei Anbietern meist 2.000 bis 5.000\u00A0€ (Qualimero, Stand 2026), die Monatsgebühr kommt dort hinzu.`,
       },
       {
+        q: "Wie lange dauert es, bis der Chatbot läuft?",
+        a: "Meist zwei bis vier Wochen, gerechnet ab dem Tag, an dem Ihre Inhalte da sind. Dazu gehören die Sammlung der häufigsten Fragen, der Aufbau der Wissensbasis und der Test mit 30 echten Fragen. Online geht der Chatbot erst, wenn die Antworten stimmen.",
+      },
+      {
         q: "Reicht nicht ein Baukasten?",
         a: "Für einfache Fragen oft ja, und dann sage ich Ihnen das auch. Tidio kostet ab 33 US-Dollar im Monat mit 50 Gesprächen, moinAI ab 750\u00A0€ im Monat, beides bei jährlicher Zahlung (Preislisten der Anbieter, Dezember 2026). Ein eigener Chatbot lohnt sich, wenn er an Ihre Programme soll, die Daten in der EU bleiben müssen oder die Monatsgebühr auf Dauer teurer wird.",
       },

@@ -133,12 +133,12 @@ const SYNONYME = {
   gebaut: "beispiel praxis", referenz: "beispiel praxis", referenzen: "beispiel praxis", erfahrung: "beispiel praxis", projekte: "beispiel praxis", portfolio: "beispiel praxis", references: "beispiel praxis", experience: "beispiel praxis", built: "beispiel praxis",
   mehrwertsteuer: "umsatzsteuer", steuer: "umsatzsteuer", netto: "umsatzsteuer", brutto: "umsatzsteuer",
   laeuft: "=ablauf", vorgehen: "ablauf", schritte: "ablauf", process: "ablauf", steps: "ablauf",
-  lange: "dauer dauert", zeitraum: "dauer", automatisieren: "automatisierung workflow",
+  lange: "dauer dauert", schnell: "dauer dauert", fertig: "dauer dauert", zeitraum: "dauer", automatisieren: "automatisierung workflow",
   cost: "kosten", costs: "kosten", price: "kosten", prices: "kosten", pricing: "kosten", much: "kosten", rate: "stundensatz",
   websites: "website", chatbots: "chatbot", interpreter: "dolmetscher", interpreting: "dolmetscher", translation: "uebersetzung", translate: "uebersetzung",
-  phone: "telefonassistent", calls: "telefonassistent", long: "dauer dauert", booking: "buchungssystem", austria: "oesterreich", languages: "sprachen", arabic: "arabisch",
+  phone: "telefonassistent", calls: "telefonassistent", long: "dauer dauert", fast: "dauer dauert", quickly: "dauer dauert", booking: "buchungssystem", austria: "oesterreich", languages: "sprachen", arabic: "arabisch",
   "سعر": "kosten", "تكلفه": "kosten", "كم": "kosten", "اسعار": "kosten", "موقع": "website", "ترجمه": "dolmetscher uebersetzung", "مترجم": "dolmetscher",
-  "بوت": "chatbot", "روبوت": "chatbot", "دردشه": "chatbot", "تطبيق": "web app", "هاتف": "telefonassistent", "مده": "dauer",
+  "بوت": "chatbot", "روبوت": "chatbot", "دردشه": "chatbot", "تطبيق": "web app", "هاتف": "telefonassistent", "مده": "dauer dauert", "يستغرق": "dauer dauert", "تستغرق": "dauer dauert",
 };
 
 const falten = (text) =>
