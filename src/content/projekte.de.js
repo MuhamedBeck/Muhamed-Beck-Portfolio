@@ -57,14 +57,18 @@ export const PROJEKTE = [
     },
     title: "Website-Relaunch für MA-Flats",
     subtitle:
-      "Neubau von maflats.de: fünf Sprachen, neun Standorte, ohne eine Zeile ausgeliefertes JavaScript",
+      "Neubau von maflats.de: zum Start fünf Sprachen, neun Standorte und keine einzige eigene JavaScript-Datei",
     role: "Web Development (Freelance), 07/2026 bis 08/2026",
     /* Alle drei Werte am 26.08.2026 an der Live-Seite gemessen, nicht aus dem
        Projekt übernommen. Der LCP-Wert steht bewusst mit seiner Messbedingung
        da: ungedrosselt wären es 132 ms, aber eine Zahl, die ein Kunde nicht
-       reproduzieren kann, ist schlimmer als keine. */
+       reproduzieren kann, ist schlimmer als keine.
+       Sprachen, Standorte und Adressen gelten für den Start im August 2026, so
+       wie sie auch im Kundenzitat stehen. Am 17.12.2026 nachgesehen: elf
+       Städte, vier Sprachen (Slowenisch ist entfallen), 86 Adressen und ein
+       externes Statistik-Skript, deshalb „eigene“ JavaScript-Dateien. */
     stats: [
-      { value: "0", label: "JavaScript-Dateien", note: "ausgeliefert, nicht minimiert" },
+      { value: "0", label: "eigene JavaScript-Dateien", note: "ausgeliefert, nicht minimiert" },
       { value: "1,35 s", label: "LCP", note: "Slow 4G, vierfache CPU-Drosselung" },
       { value: "100", label: "Barrierefreiheit", note: "Lighthouse, mobil" },
     ],
@@ -103,8 +107,8 @@ export const PROJEKTE = [
       "Vor dem Website-Relaunch lief die Seite auf einem Baukasten und lud auf der Startseite rund 6 MB, davon fast 5 MB Hintergrundbilder. Für eine Vermietung, deren Anfragen überwiegend vom Telefon kommen, ist das die falsche Grundlage: Wer auf dem Bau steht und eine Unterkunft sucht, wartet nicht. Dazu kam die Sprachfrage, denn ein erheblicher Teil der Monteure spricht Polnisch, Slowenisch oder Serbisch.",
     loesung: [
       "Vollständiger Neubau als statisch erzeugte Seite mit Astro und Tailwind. Jede Seite ist fertiges HTML, es läuft kein Framework im Browser mit.",
-      "Fünf Sprachen mit typgeprüfter Vollständigkeit: Die deutsche Fassung ist der Vertrag, jedes fehlende Feld in einer Übersetzung bricht den Build statt still deutschen Text auszuliefern.",
-      "Neun Standortseiten aus einer Datenquelle, damit eine neue Stadt ein Eintrag ist und keine neue Seite.",
+      "Zum Start fünf Sprachen mit typgeprüfter Vollständigkeit: Die deutsche Fassung ist der Vertrag, jedes fehlende Feld in einer Übersetzung bricht den Build statt still deutschen Text auszuliefern.",
+      "Standortseiten aus einer Datenquelle, damit eine neue Stadt ein Eintrag ist und keine neue Seite. Zum Start waren es neun, heute sind es elf.",
       "Datum der letzten Änderung je Seite aus der Git-Historie statt aus dem Build-Datum: Ein pauschales Datum behauptet bei jedem Deploy, jede Seite habe sich geändert, und entwertet damit das Signal.",
       "Meldung geänderter Seiten an Bing über IndexNow, mit einer Normalisierung, die den gemeinsamen CSS-Hash ausklammert. Ohne sie hätte jeder Deploy alle 86 Seiten als geändert gemeldet statt der tatsächlich geänderten fünf.",
       "Bewegung ausschließlich über CSS, scrollgesteuert, doppelt abgesichert gegen fehlende Browserunterstützung und gegen die Einstellung für reduzierte Bewegung.",
@@ -114,7 +118,7 @@ export const PROJEKTE = [
       "LCP 1,35 Sekunden unter Slow-4G mit vierfacher CPU-Drosselung, CLS 0,00, gemessen am 26.08.2026",
       "Lighthouse mobil: 100 für Barrierefreiheit, 100 für SEO, 96 für Best Practices",
       "HTML der Startseite 17 KB komprimiert, das gesamte CSS 8 KB in einer einzigen Datei",
-      "90 indexierbare Adressen mit wechselseitig vollständigem hreflang-Verbund über alle fünf Sprachen",
+      "Zum Start 90 indexierbare Adressen mit wechselseitig vollständigem hreflang-Verbund über alle fünf Sprachen; Stand Dezember 2026 sind es elf Städte in vier Sprachen",
     ],
     stack: [
       "Astro",

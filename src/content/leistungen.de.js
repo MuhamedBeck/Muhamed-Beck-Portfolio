@@ -348,7 +348,7 @@ export const LEISTUNGEN = [
       },
       {
         title: "Branchenseiten mit Standorten und Sprachen",
-        text: "Bei maflats.de entstehen neun Standortseiten in fünf Sprachen aus einer Datenquelle. Eine neue Stadt ist ein Eintrag statt einer neuen Seite, und eine fehlende Übersetzung bricht den Build, statt still deutschen Text auszuliefern.",
+        text: "Bei maflats.de entstehen alle Standortseiten aus einer Datenquelle: zum Start neun, heute elf, in vier Sprachen. Eine neue Stadt ist ein Eintrag statt einer neuen Seite, und eine fehlende Übersetzung bricht den Build, statt still deutschen Text auszuliefern.",
       },
     ],
     abbildungen: [
@@ -411,7 +411,7 @@ export const LEISTUNGEN = [
          gemessen wurden und eine Zahl ohne Bedingung keine ist. */
       stat: "1,35 s",
       statLabel: "Ladezeit mobil bei maflats.de, als LCP unter Slow 4G mit vierfacher CPU-Drosselung gemessen",
-      text: "Für MA-Flats habe ich maflats.de vollständig neu gebaut: fünf Sprachen, neun Standorte, keine einzige ausgelieferte JavaScript-Datei und 100 Punkte für Barrierefreiheit. Vorher lud die Startseite rund 6 MB.",
+      text: "Für MA-Flats habe ich maflats.de vollständig neu gebaut: elf Städte, vier Sprachen, keine einzige eigene JavaScript-Datei und 100 Punkte für Barrierefreiheit. Vorher lud die Startseite rund 6 MB.",
       link: "/projekte/maflats",
       linkText: "Zur Case Study MA-Flats",
     },
@@ -430,7 +430,7 @@ export const LEISTUNGEN = [
       },
       {
         q: "Wie lange dauert es, bis die neue Website online ist?",
-        a: "Eine Firmen-Website mit klarer Struktur ist meist in wenigen Wochen online, sobald die Inhalte stehen. maflats.de mit fünf Sprachen und neun Standorten ist im Juli und August 2026 entstanden.",
+        a: "Eine Firmen-Website mit klarer Struktur ist meist in wenigen Wochen online, sobald die Inhalte stehen. maflats.de, zum Start mit fünf Sprachen und neun Standorten, ist im Juli und August 2026 entstanden.",
       },
       {
         q: "Bauen Sie auch Web-Apps oder Buchungssysteme?",
@@ -1724,7 +1724,7 @@ export const LEISTUNGEN = [
     caseStudy: {
       stat: "100",
       statLabel: "SEO-Wertung bei maflats.de, mobil mit Lighthouse gemessen",
-      text: "Für MA-Flats habe ich maflats.de neu gebaut: fünf Sprachen, 90 indexierbare Adressen, vollständig statisch erzeugt und damit auch ohne JavaScript lesbar. Barrierefreiheit 100, SEO 100.",
+      text: "Für MA-Flats habe ich maflats.de neu gebaut: elf Städte, vier Sprachen, vollständig statisch erzeugt und damit auch ohne JavaScript lesbar. Barrierefreiheit 100, SEO 100.",
       link: "/projekte/maflats",
       linkText: "Die Fallstudie im Detail",
     },
