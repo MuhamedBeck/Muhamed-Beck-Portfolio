@@ -42,6 +42,7 @@ export const NACHTRAG = {
   zahl: "Nenne nur Zahlen, die wörtlich in den Auszügen stehen.",
   spanne: "Nenne Spannen ganz, mit der unteren und der oberen Zahl.",
   preis: "Prüfe, welcher Preis in den Auszügen zu genau dieser Leistung gehört.",
+  dauer: "Nenne eine Dauer nur, wenn ein Auszug sie für genau diese Leistung nennt. Sonst lass sie weg.",
   bezeichnung: "Sage nichts zu Titeln, Nachweisen oder amtlicher Anerkennung.",
   person: "Formuliere ohne „ich“ und „mein“ und ohne „er“ für Muhamed Nur Beck.",
 };
@@ -153,6 +154,19 @@ const preisePassen = (antwort, frage, davor) =>
       });
     });
 
+/* „Was kostet ein Chatbot und wie lange dauert das?“ bekam im Versuch die Dauer
+   eines Workflows. Fragt jemand nach einer Leistung, muss ein Satz mit einer
+   Zeitangabe aus einem Auszug stammen, der von dieser Leistung handelt. */
+const NACH_DAUER = /wie (?:lange|schnell)|dauer|wann|how (?:long|fast|quick)|when|متى|مدة|كم من الوقت|يستغرق/iu;
+const ZEITANGABE = /(?<!\p{L})(?:tag|woche|monat|day|week|month)\p{L}*|يوم|أيام|أسبوع|أسابيع|شهر|أشهر/iu;
+const dauerPasst = (teile, frage, davor) => {
+  if (!NACH_DAUER.test(frage)) return true;
+  const gefragt = [frage, davor].map(leistungenIn).find((namen) => namen.length) ?? [];
+  if (!gefragt.length) return true;
+  const handeltDavon = ({ titel, text }) => gefragt.some((name) => (PREIS_WOERTER[name] ?? OHNE_FESTPREIS).test(`${titel} ${text}`));
+  return teile.filter((teil) => ZEITANGABE.test(teil.text)).every((teil) => teil.belege.some(handeltDavon));
+};
+
 /* Untere Zahlen, die in den Auszügen nur als Anfang einer Spanne vorkommen:
    Wer sie ohne die obere nennt, macht aus „80 bis 120 €“ ein „ab 80 €“. */
 const SPANNE = /(\d[\d.]*)\s*(?:bis|–|-)\s*(\d[\d.]*)/g;
@@ -210,6 +224,7 @@ export function auswerten(roh, auszuege, frage = "", davor = "") {
   if (/\p{L}{2}/u.test(rest)) return { uebergabe: true, grund: "quelle" };
   if (!teile.every((teil) => zahlenBelegt(teil.text, teil.belege))) return { uebergabe: true, grund: "zahl" };
   if (!preisePassen(antwort, frage, davor)) return { uebergabe: true, grund: "preis" };
+  if (!dauerPasst(teile, frage, davor)) return { uebergabe: true, grund: "dauer" };
   if (!spannenGanz(antwort, auszuege)) return { uebergabe: true, grund: "spanne" };
   const umsDolmetschen = belege.some((beleg) => beleg.pfad.startsWith("/dolmetscher")) || DOLMETSCHEN.test(`${frage} ${antwort}`);
   if (umsDolmetschen && findeBezeichnungen(antwort).length) {

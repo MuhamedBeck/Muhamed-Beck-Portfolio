@@ -183,3 +183,22 @@ test("eine Frage aus den Auszügen landet nicht in der Antwort", () => {
   );
   assert.equal(auswerten("Geht das auch in WhatsApp, Slack oder Teams? [1]", faq).uebergabe, true);
 });
+
+test("eine Dauer kommt nur bei der Leistung durch, nach der gefragt wurde", () => {
+  const auszuege = [
+    { titel: "Leistungen und Preise", pfad: "/leistungen", text: "KI-Chatbot: ab 1.490 €." },
+    { titel: "n8n- und Workflow-Automatisierung", pfad: "/leistungen/n8n-automatisierung", text: "Ein einzelner Workflow ist meist innerhalb weniger Tage produktiv." },
+  ];
+  const workflow = "Ein einzelner Workflow ist meist innerhalb weniger Tage produktiv [2].";
+  assert.deepEqual(
+    auswerten(`Ein KI-Chatbot kostet ab 1.490 € [1]. ${workflow}`, auszuege, "Was kostet ein Chatbot und wie lange dauert das?"),
+    { uebergabe: true, grund: "dauer" },
+  );
+  assert.equal(auswerten(workflow, auszuege, "Und wie lange dauert das?", "Was kostet ein Chatbot?").grund, "dauer");
+  assert.ok(auswerten(workflow, auszuege, "Wie lange dauert ein Workflow mit n8n?").antwort);
+  assert.ok(auswerten(workflow, auszuege, "Wie lange dauert das?").antwort);
+  assert.ok(NACHTRAG.dauer);
+  // Ein Auszug darf von mehreren Leistungen handeln.
+  const web = [{ titel: "Firmen-Website erstellen lassen und Relaunch", pfad: "/leistungen/webentwicklung", text: "Eine Firmen-Website ist meist in wenigen Wochen online." }];
+  assert.ok(auswerten("Eine Firmen-Website ist meist in wenigen Wochen online [1].", web, "Wie lange dauert eine neue Website?").antwort);
+});
