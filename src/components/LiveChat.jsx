@@ -41,12 +41,26 @@ const MitKontakt = ({ text }) =>
     )
   );
 
-const Zeile = ({ zeile, daten }) => (
-  <li className={`chat-zeile max-w-[88%] px-4 py-2.5 text-[0.9375rem] leading-relaxed ${BLASE[zeile.von]}`} dir="auto">
+/* Nur die Nachricht bestimmt ihre Schreibrichtung. Stünde dir="auto" an der
+   ganzen Zeile, entschiede das deutsche „Chatbot:“ für Screenreader davor, und
+   eine arabische Antwort liefe von links nach rechts. Die Sprechblase selbst
+   bleibt auf ihrer Seite. */
+export const Zeile = ({ zeile, daten }) => (
+  <li className={`chat-zeile max-w-[88%] px-4 py-2.5 text-[0.9375rem] leading-relaxed ${BLASE[zeile.von]}`}>
     <span className="sr-only">{daten.sprecher[zeile.von]}</span>
-    <MitKontakt text={zeile.text} />
+    <div dir="auto">
+      <MitKontakt text={zeile.text} />
+      {zeile.weiter ? (
+        <Link
+          to="/kontakt"
+          state={{ nachricht: zeile.weiter.frage }}
+          className="mt-2 block w-fit text-sm text-accent underline underline-offset-4">
+          {zeile.weiter.knopf}
+        </Link>
+      ) : null}
+    </div>
     {zeile.quellen?.length ? (
-      <span dir="ltr" className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-paper-mute">
+      <span className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-paper-mute">
         <LuBookOpen aria-hidden="true" focusable="false" className="mt-0.5 shrink-0" />
         <span>
           {daten.quelle}{" "}
@@ -60,14 +74,6 @@ const Zeile = ({ zeile, daten }) => (
           ))}
         </span>
       </span>
-    ) : null}
-    {zeile.weiter ? (
-      <Link
-        to="/kontakt"
-        state={{ nachricht: zeile.weiter.frage }}
-        className="mt-2 block w-fit text-sm text-accent underline underline-offset-4">
-        {zeile.weiter.knopf}
-      </Link>
     ) : null}
   </li>
 );
