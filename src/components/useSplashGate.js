@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { sperreScrollen } from "./scrollSperre";
+import { seiteSchonGemalt, splashDarfLaufen, wenigerBewegung } from "./splashRegeln";
 
 /**
  * Decides whether the first-visit splash screen runs, and locks scrolling while
@@ -24,6 +25,9 @@ import { sperreScrollen } from "./scrollSperre";
  * over a homepage that was already there. And a browser with site data
  * switched off throws on sessionStorage, which during render left the
  * homepage blank; that now counts as "seen before".
+ *
+ * Since 18.12.2026 it also stays away once the page is already on screen, and
+ * for anyone who asked the system for less motion; why, see splashRegeln.js.
  *
  * @returns {{ showSplash: boolean, isLoaded: boolean, onSplashDone: () => void }}
  */
@@ -52,10 +56,20 @@ const EINSTIEG = typeof window !== "undefined" ? window.location.pathname : null
 export function useSplashGate() {
   const isBrowser = typeof window !== "undefined";
   const hasVisitedBefore = isBrowser ? schonGesehen() : null;
-  const amEinstieg = isBrowser && window.location.pathname === EINSTIEG;
 
-  const [isLoaded, setIsLoaded] = useState(!isBrowser || !!hasVisitedBefore || !amEinstieg);
-  const [showSplash] = useState(isBrowser && !hasVisitedBefore && amEinstieg);
+  // Decided once, on the first render. Whether the page has been painted
+  // changes a moment later, and the answer must not flip during the visit.
+  const [showSplash] = useState(
+    () =>
+      isBrowser &&
+      splashDarfLaufen({
+        gesehen: !!hasVisitedBefore,
+        amEinstieg: window.location.pathname === EINSTIEG,
+        gemalt: seiteSchonGemalt(),
+        ruhig: wenigerBewegung(),
+      })
+  );
+  const [isLoaded, setIsLoaded] = useState(!showSplash);
 
   useEffect(() => {
     if (!hasVisitedBefore) merken();
@@ -68,5 +82,9 @@ export function useSplashGate() {
     return sperreScrollen();
   }, [isLoaded]);
 
-  return { showSplash, isLoaded, onSplashDone: () => setIsLoaded(true) };
+  // Stable across renders: LoadingScreen restarts its typing and its bar
+  // whenever this changes, so a re-render of the page underneath must not.
+  const onSplashDone = useCallback(() => setIsLoaded(true), []);
+
+  return { showSplash, isLoaded, onSplashDone };
 }

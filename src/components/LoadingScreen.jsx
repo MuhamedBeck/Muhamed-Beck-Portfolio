@@ -10,11 +10,17 @@ import mnbLogo from "../assets/MNB_Logo.svg";
  * page in it: it has no content to compete with, it is shown once per session,
  * and its whole job is to be pleasant while something loads. The editorial
  * restraint the pages follow exists so content can lead, and here there is no
- * content yet.
-
- * The one thing it was missing is a reduced-motion path. Four pulsing dots,
- * three bouncing dots and a typewriter caret are exactly what WCAG 2.3.3 asks
- * you to drop for someone who has asked the OS for less motion.
+ * content yet. The owner confirmed that look again on 18.12.2026.
+ *
+ * What changed on that day keeps the look and fixes how it behaves:
+ * - It runs only while the page has not been painted, and not at all for
+ *   reduced motion; both decided in useSplashGate.js via splashRegeln.js.
+ * - In the light theme it lifts away like a curtain instead of fading: the
+ *   dark screen at half opacity over the light page read as a grey film.
+ * - The wordmark is pinned left-to-right; under dir="rtl" the bidi algorithm
+ *   turned "<Hello World/>" into "</Hello World>".
+ * - On short screens the content scales down as a whole instead of being cut
+ *   off at the top and bottom (index.css, .splash-inhalt).
  */
 export const LoadingScreen = ({ onComplete }) => {
   const [text, setText] = useState("");
@@ -75,11 +81,11 @@ export const LoadingScreen = ({ onComplete }) => {
 
   return (
     <div
-      className={`loading-screen-safe z-50 bg-splash text-white flex flex-col items-center justify-center transition-opacity duration-[400ms] ${
-        fadeOut ? "opacity-0" : "opacity-100"
+      className={`loading-screen-safe z-50 bg-splash text-white flex flex-col items-center justify-center ${
+        fadeOut ? "splash-geht" : ""
       }`}
       style={{
-        willChange: "opacity"
+        willChange: "opacity, translate"
       }}>
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 start-1/4 w-1 h-1 bg-blue-400 rounded-full animate-pulse opacity-60"></div>
@@ -88,7 +94,7 @@ export const LoadingScreen = ({ onComplete }) => {
         <div className="absolute bottom-1/3 end-1/4 w-1 h-1 bg-purple-400 rounded-full animate-pulse opacity-30 animation-delay-900"></div>
       </div>
 
-      <div className="relative z-10 text-center max-w-4xl mx-auto px-4 w-full">
+      <div className="splash-inhalt relative z-10 text-center max-w-4xl mx-auto px-4 w-full">
         <div className="mb-8">
           <div className="flex justify-center mb-8">
             <img src={mnbLogo} alt="MNB Logo" width="500" height="500" className="h-28 w-auto opacity-90" />
@@ -100,9 +106,13 @@ export const LoadingScreen = ({ onComplete }) => {
               Effekte laufen dort nicht, der Splash erscheint also erst im
               Browser. Gemessen auf der Startseite: h1=2 waehrend des Splash.
               Es ist eine Wortmarke in einer Ladeanzeige, keine Ueberschrift. */}
+          {/* dir="ltr": the wordmark is code, not prose, and must read the
+              same on /ar. The size stops at 9vw so the line fits a 320 px
+              screen without wrapping; from 390 px up it is unchanged. */}
           <p
             aria-hidden="true"
-            className="text-4xl sm:text-6xl md:text-8xl font-light tracking-wider mb-4 whitespace-nowrap">
+            dir="ltr"
+            className="text-[length:min(2.25rem,9vw)] sm:text-6xl md:text-8xl font-light tracking-wider mb-4 whitespace-nowrap">
             <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">
               {text}
             </span>
