@@ -852,6 +852,32 @@ blockquote p {
   }
 }
 
+/* The theme toggle shows the sun on the dark page and the moon on the light
+   one. Decided here and not in React, so the prerendered page already shows
+   the right mark before the bundle runs (ThemeSwitcher.jsx). Same three
+   states as the palette: an explicit choice wins, otherwise the system. */
+.thema-mond {
+  display: none;
+}
+
+:root[data-theme="light"] .thema-sonne {
+  display: none;
+}
+
+:root[data-theme="light"] .thema-mond {
+  display: block;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .thema-sonne {
+    display: none;
+  }
+
+  :root:not([data-theme="dark"]) .thema-mond {
+    display: block;
+  }
+}
+
 /* Brand marks on a light ground.
  *
  * The tool row and the CV draw each logo in its own brand colour, which is

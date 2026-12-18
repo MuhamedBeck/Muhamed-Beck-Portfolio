@@ -58,7 +58,7 @@ export const PROJEKTE = [
     title: "Website-Relaunch für MA-Flats",
     subtitle:
       "Neubau von maflats.de: zum Start fünf Sprachen, neun Standorte und keine einzige eigene JavaScript-Datei",
-    role: "Web Development (Freelance), 07/2026 bis 08/2026",
+    role: "Webentwicklung (freiberuflich), 07/2026 bis 08/2026",
     /* Alle drei Werte am 26.08.2026 an der Live-Seite gemessen, nicht aus dem
        Projekt übernommen. Der LCP-Wert steht bewusst mit seiner Messbedingung
        da: ungedrosselt wären es 132 ms, aber eine Zahl, die ein Kunde nicht
@@ -139,7 +139,7 @@ export const PROJEKTE = [
        Fallstudien, und wer diese gelesen hat, fragt nach Recruiting. */
     cta: {
       headline: "Soll Ihr Recruiting auch so laufen?",
-      intro: "Diese Case Study zeigt den Aufbau bei meinem Arbeitgeber. Schreiben Sie mir, mit welchem ATS und welchen Programmen Sie arbeiten: Sie bekommen innerhalb von 24 Stunden eine Einschätzung, was sich davon auf Ihr Recruiting übertragen lässt.",
+      intro: "Diese Fallstudie zeigt den Aufbau bei meinem Arbeitgeber. Schreiben Sie mir, mit welchem ATS und welchen Programmen Sie arbeiten: Sie bekommen innerhalb von 24 Stunden eine Einschätzung, was sich davon auf Ihr Recruiting übertragen lässt.",
     },
     karte: {
       art: "workflow",
@@ -226,7 +226,7 @@ export const PROJEKTE = [
     leistung: { path: "/leistungen/web-app-entwicklung", label: "Web-App und Buchungssystem entwickeln lassen" },
     cta: {
       headline: "Arbeiten Ihre Teams auch in mehreren Programmen nebeneinander?",
-      intro: `Diese Case Study zeigt eine Plattform, die ich bei meinem Arbeitgeber im Team entwickle. Schreiben Sie mir, welche Programme bei Ihnen nebeneinander laufen und wo Daten doppelt gepflegt werden. Web-Apps entwickle ich zum Festpreis ab ${euro(FESTPREIS.webApp)}, Kundenportale ab ${euro(FESTPREIS.portal)}.`,
+      intro: `Diese Fallstudie zeigt eine Plattform, die ich bei meinem Arbeitgeber im Team entwickle. Schreiben Sie mir, welche Programme bei Ihnen nebeneinander laufen und wo Daten doppelt gepflegt werden. Web-Apps entwickle ich zum Festpreis ab ${euro(FESTPREIS.webApp)}, Kundenportale ab ${euro(FESTPREIS.portal)}.`,
     },
     karte: { art: "plattform", daten: UMZUG_PLATTFORM },
     title: "Eigene CRM-Plattform für eine Personalberatung",

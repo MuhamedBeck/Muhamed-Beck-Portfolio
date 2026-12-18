@@ -197,7 +197,7 @@ export const LEISTUNGEN = [
       statLabel: "aktive n8n-Workflows bei meinem Arbeitgeber",
       text: "Bei der TOPEOPLE Group GmbH in Frankfurt, meinem Arbeitgeber, laufen über 60 aktive n8n-Workflows mit über 40.000 Ausführungen im Monat. Darunter eine KI-Assistentin, die neue Bewerber wenige Minuten nach dem Eingang anruft; rund 1.900 dieser Anrufe im Monat wertet GPT automatisch aus, Stand Oktober 2026. Als Freelancer habe ich 2024/25 für Phoenix Parkservice Keyword-Recherche, Texte und Veröffentlichung mit n8n automatisiert; der organische Traffic lag in den drei Monaten nach dem Start 35 Prozent über den drei Monaten davor, gemessen in der Google Search Console.",
       link: "/projekte/recruiting-automatisierung",
-      linkText: "Zur Case Study Recruiting-Automatisierung",
+      linkText: "Zur Fallstudie Recruiting-Automatisierung",
     },
     faq: [
       {
@@ -413,7 +413,7 @@ export const LEISTUNGEN = [
       statLabel: "Ladezeit mobil bei maflats.de, als LCP unter Slow 4G mit vierfacher CPU-Drosselung gemessen",
       text: "Für MA-Flats habe ich maflats.de vollständig neu gebaut: elf Städte, vier Sprachen, keine einzige eigene JavaScript-Datei und 100 Punkte für Barrierefreiheit. Vorher lud die Startseite rund 6 MB.",
       link: "/projekte/maflats",
-      linkText: "Zur Case Study MA-Flats",
+      linkText: "Zur Fallstudie MA-Flats",
     },
     faq: [
       {
@@ -575,7 +575,7 @@ export const LEISTUNGEN = [
       statLabel: "Punkte für Barrierefreiheit in Lighthouse mobil nach dem Neubau von maflats.de",
       text: "Die alte Seite von MA-Flats lief auf einem Baukasten und lud auf der Startseite rund 6 MB. Nach dem Neubau lädt der größte sichtbare Inhalt mobil in 1,35 Sekunden (LCP, Slow 4G mit vierfacher CPU-Drosselung), und Lighthouse vergibt 100 Punkte für Barrierefreiheit und für SEO.",
       link: "/projekte/maflats",
-      linkText: "Zur Case Study MA-Flats",
+      linkText: "Zur Fallstudie MA-Flats",
     },
     faq: [
       {
@@ -713,7 +713,7 @@ export const LEISTUNGEN = [
       statLabel: "Systeme für Phoenix Parkservice: Website, Kundenportal und interne Software",
       text: "Für Phoenix Parkservice habe ich 15 Monate lang die Buchungs- und Verwaltungssoftware entwickelt, mit Spring Boot im Backend und Angular im Frontend, dazu die erste eigene Website des Unternehmens, ausgeliefert über Docker und CI/CD. Vorher kamen alle Buchungen über das Portal eines Dritten; danach buchten Kunden direkt, mit Online-Zahlung, Kundenkonto und einer Tagesübersicht für das Team.",
       link: "/projekte/phoenix-parkservice",
-      linkText: "Zur Case Study Phoenix Parkservice",
+      linkText: "Zur Fallstudie Phoenix Parkservice",
     },
     faq: [
       {
@@ -839,7 +839,7 @@ export const LEISTUNGEN = [
       statLabel: "KI-Entwürfe im Monat, freigegeben von Menschen",
       text: "Bei meinem Arbeitgeber schreibt GPT aus dem Qualifizierungsformular des Recruiters die Vorstellungsmail an den Kunden, rund 300 im Monat. Sie liegt mit Lebenslauf als Entwurf in Outlook und geht erst hinaus, wenn ein Mensch sie freigibt. Gehalt, Geburtsdatum und Kontaktdaten des Kandidaten bleiben dabei außen vor.",
       link: "/projekte/recruiting-automatisierung",
-      linkText: "Zur Case Study Recruiting-Automatisierung",
+      linkText: "Zur Fallstudie Recruiting-Automatisierung",
     },
     faq: [
       {
@@ -990,7 +990,7 @@ export const LEISTUNGEN = [
       statLabel: "KI-Assistent im Account-Management, eingebaut in die Plattform",
       text: "In der internen Plattform der TOPEOPLE Group GmbH, meines Arbeitgebers, steckt im Account-Management ein KI-Assistent auf Basis von OpenAI, den ich entwickelt habe.",
       link: "/projekte/crm-plattform-personalberatung",
-      linkText: "Zur Case Study CRM-Plattform",
+      linkText: "Zur Fallstudie CRM-Plattform",
     },
     faq: [
       {
@@ -1136,7 +1136,7 @@ export const LEISTUNGEN = [
       statLabel: "KI-Anrufe im Monat, automatisch ausgewertet",
       text: "Bei der TOPEOPLE Group GmbH, meinem Arbeitgeber, ruft eine KI-Assistentin neue Bewerber wenige Minuten nach dem Eingang an, über Twilio mit einer Stimme von ElevenLabs. GPT wertet jedes Gespräch aus und schreibt das Ergebnis ins ATS, rund 1.900 Anrufe im Monat mit unter 1 Prozent fehlgeschlagenen Läufen.",
       link: "/projekte/recruiting-automatisierung",
-      linkText: "Zur Case Study Recruiting-Automatisierung",
+      linkText: "Zur Fallstudie Recruiting-Automatisierung",
     },
     faq: [
       {
@@ -1319,7 +1319,7 @@ export const LEISTUNGEN = [
       statLabel: "KI-Entwürfe für Vorstellungsmails im Monat bei meinem Arbeitgeber, jeder vor dem Versand von einem Menschen freigegeben",
       text: "Bei der TOPEOPLE Group, meinem Arbeitgeber, entwirft eine KI rund 300 Vorstellungsmails im Monat; verschickt wird erst nach Freigabe durch einen Recruiter. Dazu wertet eine KI-Telefonvorqualifizierung, an der ich arbeite, rund 1.900 Anrufe im Monat aus. Stand Oktober 2026.",
       link: "/projekte/recruiting-automatisierung",
-      linkText: "Zur Case Study KI-Vorqualifizierung",
+      linkText: "Zur Fallstudie KI-Vorqualifizierung",
     },
     faq: [
       {
@@ -1443,7 +1443,7 @@ export const LEISTUNGEN = [
       statLabel: "KI-Anrufe im Monat, automatisch ausgewertet",
       text: "Bei meinem Arbeitgeber, einer Frankfurter Personalberatung, ruft eine KI-Assistentin neue Bewerber wenige Minuten nach dem Eingang an. GPT wertet jedes Gespräch aus und schreibt das Ergebnis ins ATS, rund 1.900 Anrufe im Monat mit unter 1 Prozent fehlgeschlagenen Läufen.",
       link: "/projekte/recruiting-automatisierung",
-      linkText: "Zur Case Study Recruiting-Automatisierung",
+      linkText: "Zur Fallstudie Recruiting-Automatisierung",
     },
     faq: [
       {
@@ -1577,7 +1577,7 @@ export const LEISTUNGEN = [
       statLabel: "Leads aus HubSpot in die eigene Plattform übernommen",
       text: "Bei der TOPEOPLE Group GmbH, meinem Arbeitgeber, habe ich HubSpot und RecruitCRM synchron gehalten: Leads, Kandidaten und Deals flossen automatisch, abgesichert durch Rate-Limit- und Retry-Strategien. Als die eigene Plattform den Vertrieb übernahm, habe ich die 16.000 Leads aus HubSpot dorthin übertragen; HubSpot ist seitdem gekündigt.",
       link: "/projekte/crm-plattform-personalberatung",
-      linkText: "Zur Case Study CRM-Plattform",
+      linkText: "Zur Fallstudie CRM-Plattform",
     },
     faq: [
       {
@@ -1847,7 +1847,7 @@ export const LEISTUNGEN = [
       statLabel: "KI-Anrufe im Monat, automatisch ausgewertet",
       text: "Bei der TOPEOPLE Group GmbH in Frankfurt, meinem Arbeitgeber, ruft eine KI-Assistentin neue Bewerber wenige Minuten nach dem Eingang an, vorher geschah das meist am selben Tag. Dazu kommen rund 300 Vorstellungsmails im Monat als fertiger Entwurf zur Freigabe und 500 bis 1.500 automatische Absagen.",
       link: "/projekte/recruiting-automatisierung",
-      linkText: "Zur Case Study Recruiting-Automatisierung",
+      linkText: "Zur Fallstudie Recruiting-Automatisierung",
     },
     faq: [
       {
@@ -2057,7 +2057,7 @@ export const LEISTUNGEN = [
       statLabel: "aktive n8n-Workflows, produktiv in Frankfurt",
       text: "Bei der TOPEOPLE Group GmbH in Frankfurt, meinem Arbeitgeber, laufen über 60 aktive n8n-Workflows mit über 40.000 Ausführungen im Monat, vom Bewerbungseingang bis zur KI-Telefonvorqualifizierung. Referenzen aus Österreich habe ich noch keine, die Werkzeuge und die Arbeitsweise sind dieselben.",
       link: "/projekte/recruiting-automatisierung",
-      linkText: "Zur Case Study Recruiting-Automatisierung",
+      linkText: "Zur Fallstudie Recruiting-Automatisierung",
     },
     faq: [
       {

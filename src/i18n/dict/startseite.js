@@ -44,7 +44,7 @@ const de = {
     all: "Alle Leistungen ansehen",
   },
   cases: {
-    label: "Case Studies",
+    label: "Fallstudien",
     /* Keine Anzahl. Sie stand hier als "Zwei", der Abschnitt zeigte drei, und
        das war der dritte Zähler dieser Art im Bestand: Projekte-Hub,
        Routenbeschreibung und diese Überschrift wurden alle beim Anlegen einer

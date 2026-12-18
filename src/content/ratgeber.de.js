@@ -640,7 +640,7 @@ export const RATGEBER = [
       { path: "/leistungen/website-ueberarbeiten", label: "Website überarbeiten und modernisieren lassen" },
       { path: "/leistungen/web-app-entwicklung", label: "Web-App und Buchungssystem entwickeln lassen" },
       { path: "/ratgeber/website-relaunch", label: "Website-Relaunch ohne Ranking-Verlust" },
-      { path: "/projekte/maflats", label: "Case Study: Website-Relaunch für MA-Flats" },
+      { path: "/projekte/maflats", label: "Fallstudie: Website-Relaunch für MA-Flats" },
     ],
     cta: {
       headline: "Was soll Ihre Website leisten?",
@@ -803,7 +803,7 @@ export const RATGEBER = [
       { path: "/leistungen/website-ueberarbeiten", label: "Website überarbeiten und modernisieren lassen" },
       { path: "/leistungen/webentwicklung", label: "Firmen-Website erstellen lassen und Relaunch" },
       { path: "/ratgeber/website-kosten", label: "Was kostet eine Website 2026?" },
-      { path: "/projekte/maflats", label: "Case Study: Website-Relaunch für MA-Flats" },
+      { path: "/projekte/maflats", label: "Fallstudie: Website-Relaunch für MA-Flats" },
     ],
     cta: {
       headline: "Soll Ihre Website barrierefrei werden?",
@@ -1039,7 +1039,7 @@ export const RATGEBER = [
       { path: "/leistungen/recruiting-automatisierung", label: "Recruiting-Automatisierung mit n8n und ATS-Anbindung" },
       { path: "/ratgeber/ki-recruiting-ai-act", label: "KI im Recruiting und der AI Act" },
       { path: "/leistungen/hubspot-integration", label: "HubSpot- und CRM-Anbindung" },
-      { path: "/projekte/recruiting-automatisierung", label: "Case Study: Recruiting-Automatisierung" },
+      { path: "/projekte/recruiting-automatisierung", label: "Fallstudie: Recruiting-Automatisierung" },
     ],
     cta: {
       headline: "Womit sollten Sie anfangen?",
@@ -1923,7 +1923,7 @@ export const RATGEBER = [
       { path: "/leistungen/webentwicklung", label: "Firmen-Website erstellen lassen und Relaunch" },
       { path: "/ratgeber/website-kosten", label: "Was kostet eine Website 2026?" },
       { path: "/leistungen/geo-seo-optimierung", label: "Generative Engine Optimization (GEO) und SEO" },
-      { path: "/projekte/maflats", label: "Case Study: Website-Relaunch für MA-Flats" },
+      { path: "/projekte/maflats", label: "Fallstudie: Website-Relaunch für MA-Flats" },
     ],
     cta: {
       headline: "Steht bei Ihnen ein Relaunch an?",

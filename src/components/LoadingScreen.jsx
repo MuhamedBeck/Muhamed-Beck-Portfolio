@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import mnbLogo from "../assets/MNB_Logo.svg";
+import { useDict } from "../i18n";
+import ui from "../i18n/dict/ui";
 
 /**
  * First-visit splash screen.
@@ -23,13 +25,16 @@ import mnbLogo from "../assets/MNB_Logo.svg";
  *   off at the top and bottom (index.css, .splash-inhalt).
  */
 export const LoadingScreen = ({ onComplete }) => {
+  const t = useDict(ui);
   const [text, setText] = useState("");
   const [showSubtext, setShowSubtext] = useState(false);
   const [progress, setProgress] = useState(0);
   const [fadeOut, setFadeOut] = useState(false);
 
   const fullText = "<Hello World/>";
-  const subText = "Welcome to Muhamed Nur Beck's Portfolio";
+  // The line and the loading label speak the page's language (ui.js); the
+  // wordmark above them is code and the same everywhere.
+  const subText = t.splashWillkommen;
   const techStack = [
     "Angular",
     "React",
@@ -149,7 +154,7 @@ export const LoadingScreen = ({ onComplete }) => {
         <div className="w-full max-w-lg mx-auto">
           <div className="flex justify-between items-center mb-3">
             <span className="text-sm text-gray-400 font-light">
-              Loading Portfolio
+              {t.splashLaden}
             </span>
             <span className="text-sm text-accent font-mono">{progress}%</span>
           </div>

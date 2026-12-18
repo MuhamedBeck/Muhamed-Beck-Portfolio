@@ -11,6 +11,7 @@ import { LEISTUNGEN } from "../../content/leistungen.de";
 import { PILOT } from "../../content/pilot.de";
 import ui from "../../i18n/dict/ui";
 import { Honeypot } from "../Honeypot";
+import { PFLICHTFELDER, pruefeKontakt } from "../kontaktPruefung";
 import { Bestaetigung, SendeKnopf } from "../AnfrageStatus";
 import {
   anfrageArchivieren,
@@ -71,6 +72,26 @@ const ARTEN = [
 
 const ANFRAGE_ARTEN = [...ARTEN.map((art) => art.label), SONSTIGES];
 
+/* Eine Meldung unter dem Feld, das sie betrifft (seit 18.12.2026, siehe
+   kontaktPruefung.js). Die id verbindet sie per aria-describedby mit dem Feld,
+   damit ein Screenreader sie beim Feld vorliest. */
+const FELD_IDS = {
+  name: "kontakt-name",
+  email: "kontakt-email",
+  service_type: "kontakt-art",
+  message: "kontakt-nachricht",
+};
+const Feldfehler = ({ feld, text }) =>
+  text ? (
+    <p id={`${FELD_IDS[feld]}-fehler`} className="mt-2 text-sm text-danger">
+      {text}
+    </p>
+  ) : null;
+const fehlerAttribute = (feld, fehler) =>
+  fehler[feld]
+    ? { "aria-invalid": true, "aria-describedby": `${FELD_IDS[feld]}-fehler` }
+    : {};
+
 /** Beschriftung zu einem Slug aus dem Abfrageteil, oder leer bei Unbekanntem. */
 const artZuSlug = (slug) => ARTEN.find((art) => art.slug === slug)?.label ?? "";
 
@@ -128,9 +149,25 @@ const Kontakt = () => {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
+  const [feldFehler, setFeldFehler] = useState({});
+
+  /* Nach einem abgewiesenen Absenden prüft jede Eingabe neu, damit eine
+     Meldung verschwindet, sobald das Feld stimmt; vorher meldet nichts. */
+  const aendern = (feld, wert) => {
+    const neu = { ...formData, [feld]: wert };
+    setFormData(neu);
+    if (Object.keys(feldFehler).length) setFeldFehler(pruefeKontakt(neu));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const fehler = pruefeKontakt(formData);
+    setFeldFehler(fehler);
+    const erstes = PFLICHTFELDER.find((feld) => fehler[feld]);
+    if (erstes) {
+      document.getElementById(FELD_IDS[erstes])?.focus();
+      return;
+    }
     // Ein ausgefülltes unsichtbares Feld ist nur ein Verdacht: Autofill oder ein
     // Passwortmanager können es auch bei einem Menschen füllen. Die Anfrage geht
     // deshalb trotzdem hinaus, in Mail und Archiv als Spamverdacht gekennzeichnet.
@@ -201,7 +238,7 @@ const Kontakt = () => {
   // No placeholders: every field has a real label, and a placeholder that
   // disappears on typing is not a label.
   const inputClass =
-    "w-full rounded-lg border border-paper-mute/70 bg-surface px-4 py-3 text-paper transition focus:border-accent";
+    "w-full rounded-lg border border-paper-mute/70 bg-surface px-4 py-3 text-paper transition focus:border-accent aria-invalid:border-danger";
   const labelClass = "mb-2 block text-sm text-paper-mute";
 
   return (
@@ -253,7 +290,7 @@ const Kontakt = () => {
                 .
               </Bestaetigung>
             ) : (
-              <form onSubmit={handleSubmit} className="mt-6 space-y-6">
+              <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-6">
                 <Honeypot />
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>
@@ -266,12 +303,12 @@ const Kontakt = () => {
                       name="name"
                       required
                       autoComplete="name"
+                      {...fehlerAttribute("name", feldFehler)}
                       value={formData.name}
-                      onChange={(e) =>
-                        setFormData({ ...formData, name: e.target.value })
-                      }
+                      onChange={(e) => aendern("name", e.target.value)}
                       className={inputClass}
                     />
+                    <Feldfehler feld="name" text={feldFehler.name} />
                   </div>
                   <div>
                     <label className={labelClass} htmlFor="kontakt-email">
@@ -287,12 +324,12 @@ const Kontakt = () => {
                       name="email"
                       required
                       autoComplete="email"
+                      {...fehlerAttribute("email", feldFehler)}
                       value={formData.email}
-                      onChange={(e) =>
-                        setFormData({ ...formData, email: e.target.value })
-                      }
+                      onChange={(e) => aendern("email", e.target.value)}
                       className={inputClass}
                     />
+                    <Feldfehler feld="email" text={feldFehler.email} />
                   </div>
                 </div>
 
@@ -306,9 +343,7 @@ const Kontakt = () => {
                     name="company"
                     autoComplete="organization"
                     value={formData.company}
-                    onChange={(e) =>
-                      setFormData({ ...formData, company: e.target.value })
-                    }
+                    onChange={(e) => aendern("company", e.target.value)}
                     className={inputClass}
                   />
                 </div>
@@ -321,10 +356,9 @@ const Kontakt = () => {
                     id="kontakt-art"
                     name="service_type"
                     required
+                    {...fehlerAttribute("service_type", feldFehler)}
                     value={formData.service_type}
-                    onChange={(e) =>
-                      setFormData({ ...formData, service_type: e.target.value })
-                    }
+                    onChange={(e) => aendern("service_type", e.target.value)}
                     className={`${inputClass} cursor-pointer`}>
                     <option value="" disabled>
                       Bitte auswählen
@@ -335,6 +369,7 @@ const Kontakt = () => {
                       </option>
                     ))}
                   </select>
+                  <Feldfehler feld="service_type" text={feldFehler.service_type} />
                 </div>
 
                 <div>
@@ -345,9 +380,7 @@ const Kontakt = () => {
                     id="kontakt-herkunft"
                     name="herkunft"
                     value={formData.herkunft}
-                    onChange={(e) =>
-                      setFormData({ ...formData, herkunft: e.target.value })
-                    }
+                    onChange={(e) => aendern("herkunft", e.target.value)}
                     className={`${inputClass} cursor-pointer`}>
                     <option value="">Keine Angabe</option>
                     {HERKUNFT.map((weg) => (
@@ -369,13 +402,13 @@ const Kontakt = () => {
                     id="kontakt-nachricht"
                     name="message"
                     required
+                    {...fehlerAttribute("message", feldFehler)}
                     rows={6}
                     value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
+                    onChange={(e) => aendern("message", e.target.value)}
                     className={`${inputClass} resize-none`}
                   />
+                  <Feldfehler feld="message" text={feldFehler.message} />
                   <p className="mt-3 text-sm leading-relaxed text-paper-mute">
                     Hilfreich, aber kein Pflichtprogramm: die Adresse Ihrer jetzigen
                     Website, welche Systeme im Spiel sind (CRM, ATS, ERP, Shop, interne

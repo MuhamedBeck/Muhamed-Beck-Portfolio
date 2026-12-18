@@ -4,7 +4,7 @@ import mnbLogo from "../assets/MNB_Logo.svg";
 import { useDict, useLocale } from "../i18n";
 import { sectionsFor } from "../routes/registry.js";
 import { LanguageSwitcherRow } from "./LanguageSwitcher";
-import { PERSON } from "../content/site";
+import { CONTACT, PERSON, mailtoHref } from "../content/site";
 import nav from "../i18n/dict/nav";
 import ui from "../i18n/dict/ui";
 import { LinkArrow } from "./LinkArrow";
@@ -76,7 +76,7 @@ export const MobileMenu = ({ menuOpen, setMenuOpen }) => {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen, setMenuOpen]);
 
-  const links = [...t.primary, t.cta];
+  const links = t.primary;
 
   return (
     <>
@@ -156,6 +156,30 @@ export const MobileMenu = ({ menuOpen, setMenuOpen }) => {
               </li>
             ))}
           </ul>
+
+          {/* The enquiry as the one filled button, with the two direct ways
+              under it (since 18.12.2026). Before, it was the fifth row of the
+              list and looked like the others, and the drawer offered no way
+              to call. */}
+          <div
+            className={`mt-6 px-4 transition-all duration-300 ${
+              menuOpen ? "translate-x-0 opacity-100" : "translate-x-6 rtl:-translate-x-6 opacity-0"
+            }`}
+            style={{ transitionDelay: menuOpen ? `${80 + links.length * 45}ms` : "0ms" }}>
+            <Link to={t.cta.to} onClick={close} className="btn-ghost btn-accent w-full">
+              {t.cta.label}
+            </Link>
+            <div className="mt-3 flex flex-wrap gap-x-7">
+              <a href={`tel:${CONTACT.phone}`} className="link-arrow">
+                {chrome.anrufen}
+                <LinkArrow extern />
+              </a>
+              <a href={mailtoHref(chrome.mailBetreff)} className="link-arrow">
+                {chrome.mailSchreiben}
+                <LinkArrow extern />
+              </a>
+            </div>
+          </div>
         </nav>
 
         <div className="flex shrink-0 items-center justify-between border-t border-hairline px-5 py-3">

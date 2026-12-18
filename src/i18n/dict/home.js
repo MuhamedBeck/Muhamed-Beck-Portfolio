@@ -13,8 +13,8 @@
 import { ANFRAGE_KNOPF, FESTPREIS, RATE_MAX, RATE_MIN, euro } from "../../content/site.js";
 
 const de = {
-  label: "KI-Entwicklung, Websites und Automatisierung",
-  h1: "Software, die für Sie arbeitet",
+  label: "Freelancer in Frankfurt am Main",
+  h1: "KI-Agenten, Websites und Automatisierung für den Mittelstand",
   portraitAlt: "Muhamed Nur Beck, AI Automation Manager aus Frankfurt am Main",
   ctaPrimary: ANFRAGE_KNOPF,
   // No count: it said "neun" and would have been wrong with the next page.
@@ -77,7 +77,7 @@ const en = {
  *
  * Rückübersetzung:
  *   label       KI-Entwicklung, Websites und Automatisierung
- *   h1          Software, die für Sie arbeitet
+ *   h1          KI-Agenten, Websites und Automatisierung für den Mittelstand
  *   intro       Ich bin Muhamed Nur Beck, AI Automation Manager und Full-Stack-
  *               Entwickler in Frankfurt, Deutschland. Ich entwickle KI-Agenten
  *               und Chatbots, baue Websites und Web-Apps, die schnell laden und

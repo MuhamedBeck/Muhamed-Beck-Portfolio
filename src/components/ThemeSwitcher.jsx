@@ -85,35 +85,39 @@ export const ThemeSwitcher = ({ className = "" }) => {
       className={`flex h-11 w-11 items-center justify-center rounded-full text-paper-soft transition-colors duration-300 hover:text-paper ${className}`}
       aria-label={zielIstHell ? t.themeToLight : t.themeToDark}
       title={zielIstHell ? t.themeToLight : t.themeToDark}>
-      {zielIstHell ? (
-        /* Currently dark, so offer the sun. */
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2" />
-          <path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" />
-        </svg>
-      ) : (
-        /* Currently light, so offer the moon. */
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true">
-          <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z" />
-        </svg>
-      )}
+      {/* Both marks are in the markup and the stylesheet shows the one that
+          fits the document (.thema-sonne, .thema-mond in index.css). Until
+          18.12.2026 React chose, so the prerendered page always carried the
+          sun, and in the light theme it switched to the moon only once the
+          bundle had run, about 0.6 s later on a slow phone. */}
+      {/* Dark, so the sun offers light. */}
+      <svg
+        className="thema-sonne"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2" />
+        <path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" />
+      </svg>
+      {/* Light, so the moon offers dark. */}
+      <svg
+        className="thema-mond"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true">
+        <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z" />
+      </svg>
     </button>
   );
 };

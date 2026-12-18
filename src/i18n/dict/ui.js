@@ -21,13 +21,20 @@ const de = {
      ab (Cloudflare, Oktober 2026), und dort stand der Einstieg mit Preis erst
      weit unten. Nur auf Deutsch, die anderen Sprachen bieten ihn nicht an. */
   replyPromise: `Einstieg: Pilot zum Festpreis von ${euro(FESTPREIS.pilot)} · Antwort in 24 Stunden · Frankfurt und remote`,
-  techStack: "Tech-Stack und Werkzeuge",
+  techStack: "Werkzeuge, mit denen ich arbeite",
   linkedinAria: "LinkedIn-Profil",
   githubAria: "GitHub-Profil",
   themeToLight: "Zur hellen Ansicht wechseln",
   themeToDark: "Zur dunklen Ansicht wechseln",
   mailBetreff: "Anfrage über muhamedbeck.com",
   terminBuchen: "Termin direkt buchen",
+  /* Der Splash spricht seit 18.12.2026 die Sprache der Seite; die Wortmarke
+     „<Hello World/>“ bleibt in allen gleich (components/LoadingScreen.jsx). */
+  splashWillkommen: "Willkommen bei Muhamed Nur Beck",
+  splashLaden: "Wird geladen",
+  /* Die zwei direkten Wege unter dem Handy-Menü (components/MobileMenu.jsx). */
+  anrufen: "Anrufen",
+  mailSchreiben: "E-Mail schreiben",
   /* Steht nur im vorgerenderten HTML vor dem gesperrten Sendeknopf und wird
      nur sichtbar, wenn kein Skript läuft (components/AnfrageStatus.jsx). */
   formularOhneSkript: "Das Formular braucht JavaScript. Sie erreichen mich direkt:",
@@ -49,6 +56,10 @@ const en = {
   themeToDark: "Switch to the dark theme",
   mailBetreff: "Enquiry via muhamedbeck.com",
   terminBuchen: "Book a call directly",
+  splashWillkommen: "Welcome to Muhamed Nur Beck's Portfolio",
+  splashLaden: "Loading Portfolio",
+  anrufen: "Call",
+  mailSchreiben: "Send an email",
   formularOhneSkript: "This form needs JavaScript. You can reach me directly:",
 };
 
@@ -64,7 +75,7 @@ const en = {
  *   menu              Menü
  *   requestProject    Ein Projekt starten
  *   replyPromise      Antwort innerhalb von 24 Stunden · Frankfurt und remote
- *   techStack         Technologien und Werkzeuge
+ *   techStack         Werkzeuge, mit denen ich arbeite
  *   linkedinAria      Profil auf LinkedIn
  *   githubAria        Profil auf GitHub
  *   themeToLight      Zur hellen Ansicht wechseln
@@ -93,6 +104,10 @@ const ar = {
   themeToDark: "التبديل إلى المظهر الداكن",
   mailBetreff: "استفسار عبر muhamedbeck.com",
   terminBuchen: "احجز موعدًا مباشرة",
+  splashWillkommen: "أهلاً بك في موقع محمد نور بيك",
+  splashLaden: "جارٍ التحميل",
+  anrufen: "اتصال",
+  mailSchreiben: "إرسال بريد إلكتروني",
   formularOhneSkript: "يحتاج هذا النموذج إلى JavaScript. يمكنك التواصل معي مباشرة:",
 };
 

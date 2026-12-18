@@ -27,6 +27,11 @@
  * @property {string} [projekt] Pfad der zugehörigen Fallstudie. Damit erscheint
  *                             die Stimme auch dort, wo das Projekt beschrieben
  *                             ist.
+ * @property {string} [kernsatz] Ein ganzer Satz aus `zitat`, Wort für Wort, den
+ *                             die Startseite groß über das Zitat stellt. Nie
+ *                             gekürzt oder umformuliert; das vollständige Zitat
+ *                             steht immer darunter. tests/stimmen.test.js prüft
+ *                             den Wortlaut.
  * @property {string} freigabe ISO-Datum der schriftlichen Freigabe.
  * @property {{href: string, label: string}} [beleg] Wohin der Leser klicken
  *   kann, um die Aussage selbst zu prüfen. Eine Kundenstimme wirkt über
@@ -55,6 +60,8 @@ export const STIMMEN = [
        stärkere Fassung im Volltext vorgelegt bekommen hatte. Sein Hinweis,
        man dürfe ruhig deutlicher loben, war der Anlass dafür; freigegeben ist
        aber dieser Text und kein anderer. */
+    kernsatz:
+      "Für uns ist das der Unterschied zwischen einer Anfrage und einem Abbruch, und ich würde ihn jederzeit wieder beauftragen.",
     freigabe: "2026-09-30",
   },
 ];

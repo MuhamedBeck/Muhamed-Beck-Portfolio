@@ -41,8 +41,11 @@ const FELDER = {
 for (const [sprache, muster] of Object.entries(FELDER)) {
   test(`Startseite ${sprache}: KI, Websites und Automatisierung stehen überall`, () => {
     const route = ROUTES.find((r) => r.group === "home" && r.locale === sprache);
+    // Im Kopf genügt die Überschrift oder die Zeile darüber: Seit 18.12.2026
+    // nennt die deutsche Überschrift die drei Felder, und die Zeile darüber
+    // sagt „Freelancer in Frankfurt am Main“, damit nichts doppelt steht.
     const texte = {
-      label: home[sprache].label,
+      kopf: `${home[sprache].label} ${home[sprache].h1}`,
       intro: home[sprache].intro,
       title: route.title,
       description: route.description,

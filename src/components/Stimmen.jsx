@@ -62,7 +62,17 @@ export const Stimmen = ({ label, headline, projekt }) => {
                   Der Screenreader kündigt damit ein Zitat an und liest die
                   Zuordnung als zum Zitat gehörig, statt als losen Text daneben. */}
               <figure>
-                <blockquote>
+                {/* Der Kernsatz groß, das ganze Zitat darunter (seit 18.12.2026):
+                    rund hundert Wörter in Grau waren auf der Startseite ein
+                    Block, den man überspringt. Der Satz steht wörtlich im Zitat
+                    (tests/stimmen.test.js) und ist für den Screenreader
+                    verborgen, weil er ihn im blockquote ohnehin vorliest. */}
+                {gross && stimme.kernsatz ? (
+                  <p aria-hidden="true" className="headline-sub max-w-[26ch]">
+                    „{stimme.kernsatz}“
+                  </p>
+                ) : null}
+                <blockquote className={gross && stimme.kernsatz ? "mt-8" : undefined}>
                   {/* Das Anführungszeichen ist dekorativ und aria-hidden: Der
                       Screenreader kennt das Zitat bereits aus dem blockquote,
                       und ein vorgelesenes Sonderzeichen wäre nur Lärm. Negativer
@@ -70,7 +80,7 @@ export const Stimmen = ({ label, headline, projekt }) => {
                       steht statt um die Breite des Zeichens versetzt. */}
                   <p
                     className={`text-paper-soft ${
-                      gross
+                      gross && !stimme.kernsatz
                         ? "max-w-[46ch] text-lg leading-relaxed md:text-2xl md:leading-[1.5]"
                         : "max-w-[58ch] text-lg leading-relaxed"
                     }`}>
