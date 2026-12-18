@@ -19,14 +19,14 @@
 
 ## Konditionen
 
-- Stundensatz: 80 bis 120 € nach Absprache und je nach Projektumfang. Marktkontext: Der Median für IT-Freelancer im DACH-Raum lag laut Freelancer-Kompass 2026 bei 95 € pro Stunde.
-- Festpreise für Unternehmen: Website überarbeiten ab 990 €, Firmen-Website ab 2.900 €, Relaunch ab 3.900 €, Web-App oder Buchungssystem ab 7.900 €, Kundenportal ab 14.900 €, KI-Chatbot für die Website ab 1.490 €. Als Kleinunternehmer nach § 19 UStG berechne ich keine Umsatzsteuer, alle Preise sind Endpreise.
+- Stundensatz: 72 bis 108 € nach Absprache und je nach Projektumfang. Marktkontext: Der Median für IT-Freelancer im DACH-Raum lag laut Freelancer-Kompass 2026 bei 95 € pro Stunde.
+- Festpreise für Unternehmen: Website überarbeiten ab 890 €, Firmen-Website ab 2.610 €, Relaunch ab 3.510 €, Web-App oder Buchungssystem ab 7.110 €, Kundenportal ab 13.410 €, KI-Chatbot für die Website ab 1.340 €. Als Kleinunternehmer nach § 19 UStG berechne ich keine Umsatzsteuer, alle Preise sind Endpreise.
 - Festpreise auch möglich für klar umrissene Workflows und Integrationen.
 - Antwort auf Projektanfragen innerhalb von 24 Stunden: https://muhamedbeck.com/kontakt
 
 ## Deutsch
 
-- [KI-Agenten, Websites und Automatisierung für den Mittelstand](https://muhamedbeck.com/): Freelancer in Frankfurt für KI-Agenten, Chatbots, Websites, Web-Apps, SEO/GEO und Automatisierung mit n8n. 80 bis 120 € pro Stunde. Antwort in 24 Stunden.
+- [KI-Agenten, Websites und Automatisierung für den Mittelstand](https://muhamedbeck.com/): Freelancer in Frankfurt für KI-Agenten, Chatbots, Websites, Web-Apps, SEO/GEO und Automatisierung mit n8n. 72 bis 108 € pro Stunde. Antwort in 24 Stunden.
 - [KI, Websites und Automatisierung](https://muhamedbeck.com/leistungen): KI-Agenten, Chatbots und Telefonassistenten, Websites, Relaunches und Web-Apps, SEO und GEO, n8n-Workflows. Mit Ablauf, Beispielen und Preisrahmen.
 - [Projekte und Fallstudien](https://muhamedbeck.com/projekte): Fallstudien: Website-Relaunch für MA-Flats, Buchungsplattform für Phoenix Parkservice, CRM-Plattform und Recruiting mit n8n, dazu zwei Abschlussarbeiten.
 - [Muhamed Nur Beck](https://muhamedbeck.com/ueber-mich): AI Automation Manager und Full-Stack-Entwickler aus Frankfurt: Werdegang und Stationen bei TOPEOPLE, Phoenix Parkservice und INFOMOTION.
@@ -46,18 +46,18 @@
 - [KI im Recruiting und der AI Act](https://muhamedbeck.com/ratgeber/ki-recruiting-ai-act): Die Hochrisiko-Pflichten für Recruiting-KI gelten erst ab Dezember 2027. Emotionserkennung im Bewerbungsgespräch ist dagegen seit Februar 2025 verboten.
 - [KI-Telefonagenten: Kosten und Rechtslage](https://muhamedbeck.com/ratgeber/ki-telefonagent-kosten-recht): Was ein KI-Telefonagent je Minute kostet, welche Anbieter in der EU verarbeiten und warum das Mitschneiden ohne Einwilligung in Deutschland strafbar ist.
 - [Website-Relaunch ohne Ranking-Verlust](https://muhamedbeck.com/ratgeber/website-relaunch): Warum Relaunches Sichtbarkeit kosten und wie man es verhindert: alte Adressen erfassen, 301-Weiterleitungen, Sitemap, Search Console, Messung.
-- [Homepage und Firmen-Website erstellen lassen](https://muhamedbeck.com/leistungen/webentwicklung): Homepage oder Firmen-Website zum Festpreis ab 2.900 €, Relaunch ab 3.900 €: schnell, auffindbar, ohne Baukasten. Frankfurt und remote.
-- [Website überarbeiten und modernisieren lassen](https://muhamedbeck.com/leistungen/website-ueberarbeiten): Bestehende Website überarbeiten lassen ab 990 €: modernes Design, schnellere Ladezeit, gut lesbar auf dem Telefon, aktuelle Inhalte.
-- [Web-App und Buchungssystem entwickeln lassen](https://muhamedbeck.com/leistungen/web-app-entwicklung): Buchungssysteme, Kundenportale und interne Software ab 7.900 €: Spring Boot, Angular oder React, mit Rollen, Schnittstellen und eigenem Quellcode.
-- [n8n Freelancer und Experte für Workflow-Automatisierung](https://muhamedbeck.com/leistungen/n8n-automatisierung): n8n Freelancer aus Frankfurt für Deutschland, Österreich und die Schweiz: Workflows, API- und CRM-Anbindung, KI-Schritte. 80 bis 120 € pro Stunde.
+- [Homepage und Firmen-Website erstellen lassen](https://muhamedbeck.com/leistungen/webentwicklung): Homepage oder Firmen-Website zum Festpreis ab 2.610 €, Relaunch ab 3.510 €: schnell, auffindbar, ohne Baukasten. Frankfurt und remote.
+- [Website überarbeiten und modernisieren lassen](https://muhamedbeck.com/leistungen/website-ueberarbeiten): Bestehende Website überarbeiten lassen ab 890 €: modernes Design, schnellere Ladezeit, gut lesbar auf dem Telefon, aktuelle Inhalte.
+- [Web-App und Buchungssystem entwickeln lassen](https://muhamedbeck.com/leistungen/web-app-entwicklung): Buchungssysteme, Kundenportale und interne Software ab 7.110 €: Spring Boot, Angular oder React, mit Rollen, Schnittstellen und eigenem Quellcode.
+- [n8n Freelancer und Experte für Workflow-Automatisierung](https://muhamedbeck.com/leistungen/n8n-automatisierung): n8n Freelancer aus Frankfurt für Deutschland, Österreich und die Schweiz: Workflows, API- und CRM-Anbindung, KI-Schritte. 72 bis 108 € pro Stunde.
 - [n8n Freelancer und Beratung für Wien und Österreich](https://muhamedbeck.com/leistungen/n8n-automatisierung-oesterreich): n8n Beratung und Umsetzung für Unternehmen in Wien und Österreich: Workflow-Automatisierung remote, Rechnung in Euro mit Reverse Charge.
 - [KI-Automatisierung für Unternehmen in Frankfurt](https://muhamedbeck.com/leistungen/ki-automatisierung-frankfurt): KI- und Prozessautomatisierung für Unternehmen in Frankfurt und Rhein-Main: LLM-Lösungen, RAG und Voice-AI, DSGVO-konform. Auch remote.
-- [KI-Beratung für Unternehmen: vom ersten Anwendungsfall zum laufenden Pilot](https://muhamedbeck.com/leistungen/ki-beratung): KI-Beratung ohne Folien: wo KI sich lohnt, was sie kostet, Datenschutz und AI Act, und der erste Anwendungsfall als Pilot zum Festpreis von 1.490 €.
+- [KI-Beratung für Unternehmen: vom ersten Anwendungsfall zum laufenden Pilot](https://muhamedbeck.com/leistungen/ki-beratung): KI-Beratung ohne Folien: wo KI sich lohnt, was sie kostet, Datenschutz und AI Act, und der erste Anwendungsfall als Pilot zum Festpreis von 1.340 €.
 - [HubSpot Integration und CRM-Automatisierung](https://muhamedbeck.com/leistungen/hubspot-integration): HubSpot und CRM-Integrationen vom Freelancer: REST-APIs, Webhooks, OAuth2 und Datenabgleich zwischen ATS, CRM und internen Tools.
 - [Recruiting-Automatisierung mit n8n und ATS-Anbindung](https://muhamedbeck.com/leistungen/recruiting-automatisierung): Bewerbungseingang, Vorqualifizierung per KI-Anruf, Vorstellung und Absagen automatisieren: n8n mit RecruitCRM, Personio und HubSpot.
 - [KI-Telefonassistent und Voice-AI-Agenten für Unternehmen](https://muhamedbeck.com/leistungen/voice-ai-agenten): KI-Telefonassistent für Unternehmen: Voice-AI mit Twilio, Speech-to-Text und Text-to-Speech, CRM-Anbindung und Transparenzhinweis nach EU AI Act.
 - [KI-Agenten entwickeln lassen](https://muhamedbeck.com/leistungen/ki-agenten-entwicklung): KI-Agenten mit klaren Werkzeugrechten, Freigabeschritten und Protokollierung. Mit ehrlicher Einordnung, wann ein normaler Workflow die bessere Lösung ist.
-- [KI-Chatbot entwickeln lassen, für Website und Team](https://muhamedbeck.com/leistungen/chatbot-entwicklung): KI-Chatbot für Website und Team ab 1.490 €: antwortet nur aus Ihren Inhalten, nennt die Quelle und übergibt an einen Menschen. Mit Test vor dem Start.
+- [KI-Chatbot entwickeln lassen, für Website und Team](https://muhamedbeck.com/leistungen/chatbot-entwicklung): KI-Chatbot für Website und Team ab 1.340 €: antwortet nur aus Ihren Inhalten, nennt die Quelle und übergibt an einen Menschen. Mit Test vor dem Start.
 - [Generative Engine Optimization (GEO): in Google und KI-Antworten gefunden werden](https://muhamedbeck.com/leistungen/geo-seo-optimierung): GEO für Unternehmen: damit ChatGPT, Perplexity und Google Ihre Firma in KI-Antworten nennen. Technik, zitierfähige Inhalte, Messung vorher und nachher.
 - [LinkedIn-Automatisierung für Unternehmen und Teams](https://muhamedbeck.com/leistungen/linkedin-automatisierung): Mehrere LinkedIn-Profile mit eigener Persona, geplanten Themen und gekennzeichneten KI-Beiträgen. Aufbau, Probelauf mit Freigabe, Bericht je Lauf.
 - [Website-Relaunch für MA-Flats](https://muhamedbeck.com/projekte/maflats): Neubau von maflats.de als statische Seite: elf Städte, vier Sprachen, keine eigene JavaScript-Datei und 1,35 Sekunden LCP unter Slow 4G.
@@ -82,7 +82,7 @@
 ## العربية
 
 - [برمجيات تعمل من أجلك](https://muhamedbeck.com/ar): مطوّر مستقل في فرانكفورت: وكلاء الذكاء الاصطناعي وروبوتات الدردشة، مواقع وتطبيقات ويب، تحسين الظهور في البحث، وأتمتة العمليات باستخدام n8n. الرد خلال 24 ساعة.
-- [الأتمتة والذكاء الاصطناعي والتطوير](https://muhamedbeck.com/ar/services): أتمتة سير العمل باستخدام n8n، ووكلاء الذكاء الاصطناعي، وربط أنظمة CRM وATS، ومساعدون صوتيون، وتطوير برمجي متكامل. من 80 إلى 120 يورو في الساعة.
+- [الأتمتة والذكاء الاصطناعي والتطوير](https://muhamedbeck.com/ar/services): أتمتة سير العمل باستخدام n8n، ووكلاء الذكاء الاصطناعي، وربط أنظمة CRM وATS، ومساعدون صوتيون، وتطوير برمجي متكامل. من 72 إلى 108 يورو في الساعة.
 - [ابدأ مشروعًا](https://muhamedbeck.com/ar/hire): صف العملية التي تستهلك أكبر وقت لديك، وستحصل على تقييم صريح خلال 24 ساعة. الاستشارة الأولى مجانية، والعمل عن بُعد مع عملاء في أوروبا والمنطقة العربية.
 - [أتمتة اختبارات الوحدة بنموذج لغوي](https://muhamedbeck.com/ar/projects/llm-maven-plugin): مكوّن Maven إضافي يولّد اختبارات وحدة لمشاريع Spring Boot بنموذج لغوي: زيادة 33 بالمئة في التغطية مقيسة بـ JaCoCo، وكلفة 2,13 يورو بدل 566 يورو.
 - [تصوير البيانات في الواقع المعزز](https://muhamedbeck.com/ar/projects/ar-data-visualization): عرض تقارير SAP BusinessObjects في الواقع المعزز داخل المتصفح، مع استبيان شمل 81 مشاركًا في شركات ألمانية حول عوائق التبني. أكثر من 50 إطارًا في الثانية.

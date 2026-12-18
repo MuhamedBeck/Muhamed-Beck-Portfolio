@@ -94,11 +94,13 @@ export const SAME_AS = [
 // The hourly rate, in one place. Every page, FAQ, guide, llms.txt and the
 // ProfessionalService priceRange (injected by prerender-meta.js) reads these
 // two numbers; before 26.10.2026 the range stood as text in some thirty places.
-// 90 to 135 € until 26.10.2026, lowered at the owner's request. The
-// Freelancer-Kompass 2026 puts the DACH median for IT freelancers at 95 € and
-// for software and web at 90 €; 80 to 120 € sits around both.
-export const RATE_MIN = 80;
-export const RATE_MAX = 120;
+// 90 to 135 € until 26.10.2026, 80 to 120 € until 18.12.2026, each time
+// lowered at the owner's request (on 18.12.2026 by 10 %, together with every
+// fixed price below). The Freelancer-Kompass 2026 puts the
+// DACH median for IT freelancers at 95 € and for software and web at 90 €;
+// 72 to 108 € sits around both, slightly below.
+export const RATE_MIN = 72;
+export const RATE_MAX = 108;
 
 export const RATE_TEXT = `${RATE_MIN} bis ${RATE_MAX}\u00A0€ nach Absprache und je nach Projektumfang`;
 // English rendering of the same rate, so the English pages do not print a
@@ -137,9 +139,13 @@ export const UST_KURZ = "Endpreise ohne Umsatzsteuer, Kleinunternehmer";
    - Buchungssystem: erste Version ab 10.000 €, mit Schnittstellen ab
      20.000 € (Shopboostr, 02/2026).
    - Kundenportal: 25.000 bis 150.000 € (CodeGuides, abgerufen 10/2026).
-   Seitdem zweimal auf Wunsch des Inhabers gesenkt: am 13.10.2026 von 4.900,
+   Seitdem dreimal auf Wunsch des Inhabers gesenkt: am 13.10.2026 von 4.900,
    6.900, 15.000 und 25.000 € um rund 25 %, am 26.10.2026 noch einmal um rund
-   20 % auf die Werte unten. Dazu kam die Überarbeitung einer bestehenden
+   20 % und am 18.12.2026 alle Festpreise und der Stundensatz um 10 % auf die
+   Werte unten (vorher 990, 2.900, 3.900, 7.900, 14.900 €, Pilot und Chatbot
+   je 1.490 €). Marktvergleich vom selben Tag:
+   Freelancer-Websites 500 bis 5.000 €, fünf Seiten meist 2.000 bis 4.000 €
+   (Wix, alloq, Stand 2026). Dazu kam die Überarbeitung einer bestehenden
    Website als günstiger Einstieg. Die Preise liegen damit im Bereich der
    Freelancer, über Baukasten-Angeboten und unter Agenturen; was über den
    Grundumfang hinausgeht, läuft zum Stundensatz. Die Quellen stehen
@@ -147,29 +153,30 @@ export const UST_KURZ = "Endpreise ohne Umsatzsteuer, Kleinunternehmer";
    Leistungsseiten, FAQ, Fallstudien, Ratgeber und llms.txt nicht
    auseinanderlaufen. */
 export const FESTPREIS = {
-  update: 990,
-  website: 2900,
-  relaunch: 3900,
-  webApp: 7900,
-  portal: 14900,
+  update: 890,
+  website: 2610,
+  relaunch: 3510,
+  webApp: 7110,
+  portal: 13410,
   /* Der bezahlte Einstieg in eine Automatisierung, vom Inhaber am 07.11.2026
      beauftragt ("mit einem sinnvollen Preis"). Ein abgegrenzter Workflow mit
      bis zu zwei Systemen, Test, Übergabe und 30 Tagen Fehlerbehebung, also
-     12 bis 18 Stunden zu 80 bis 120 €. Einordnung, an 13 Preisseiten in DACH
+     12 bis 18 Stunden zum Stundensatz. Bis 18.12.2026 1.490 €, seitdem
+     10 % weniger wie alle Festpreise. Einordnung, an 13 Preisseiten in DACH
      am 07.11.2026 geprüft: der erste Workflow ohne KI ab 500 bis 1.490 €, mit
      KI-Schritt 1.800 bis 2.500 €, fast alle netto. Als Endpreis kostet der
      Pilot einen Kunden mit Vorsteuerabzug so viel wie 1.490 € netto
      anderswo. Der KI-Schritt bleibt deshalb auf eine Aufgabe begrenzt, und
      der eigene Ratgeber nennt für eine Stufe mit einem Lieferanten schon
      "unter 1.500 €". Umfang in pilot.de.js. */
-  pilot: 1490,
+  pilot: 1340,
   /* KI-Chatbot für eine Website: Wissensbasis aus bis zu 50 Seiten oder
      Dokumenten, Übergabe per Mail, Test mit 30 echten Fragen, 30 Tage
      Fehlerbehebung. Marktrahmen laut Anbieterseiten, am 16.12.2026 gelesen:
      Einrichtung durch Anbieter meist 2.000 bis 5.000 € (Qualimero, Stand
      Q3 2026), Plattformen von 33 $ (Tidio) bis 750 € im Monat (moinAI, beide
-     bei jährlicher Zahlung). */
-  chatbot: 1490,
+     bei jährlicher Zahlung). Bis 18.12.2026 1.490 €. */
+  chatbot: 1340,
 };
 
 /** "4.900 €", mit deutschem Tausenderpunkt wie überall auf der Seite. */
