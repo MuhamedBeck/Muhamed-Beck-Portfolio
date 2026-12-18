@@ -119,10 +119,10 @@ export const Home = ({ isLoaded = true, services = [], kompakt = false }) => {
                 almost sixty characters (18.12.2026). At the shared 72px it took
                 five lines and pushed the button to the bottom of the first
                 screen, so on that page it sets smaller and wider: three lines
-                on a desktop. /en and /ar keep the short headline at full size. */}
+                on a desktop (52px in the semi-expanded Archivo). /en and /ar keep the short headline at full size. */}
             <h1
               className={`headline-hero reveal-line mt-6 ${
-                kompakt ? "max-w-[20ch] text-[length:clamp(2.25rem,4.4vw,3.5rem)]" : "max-w-[16ch]"
+                kompakt ? "max-w-[20ch] text-[length:clamp(2.25rem,4.4vw,3.25rem)]" : "max-w-[16ch]"
               }`}
               style={{ "--fade-delay": `${DELAY.headline}ms` }}>
               <span>{t.h1}</span>

@@ -53,7 +53,7 @@ export const WEBSITE_AUF_ARABISCH = {
           {
             label: "Schrift",
             cells: [
-              "IBM Plex Sans und Space Grotesk",
+              "IBM Plex Sans und Archivo",
               "IBM Plex Sans Arabic vom eigenen Server, etwas größer und mit mehr Zeilenabstand, ohne Zeichenabstand und ohne Silbentrennung",
             ],
           },

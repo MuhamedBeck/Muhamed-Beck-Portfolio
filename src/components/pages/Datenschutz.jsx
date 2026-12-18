@@ -280,7 +280,7 @@ const SECTIONS = [
     title: "9. Schriftarten",
     body: (
       <p>
-        Diese Website verwendet die Schriftarten Space Grotesk, IBM Plex Sans und
+        Diese Website verwendet die Schriftarten Archivo, IBM Plex Sans und
         IBM Plex Sans Arabic. Alle Schriftdateien sind lokal auf dem Webserver
         gespeichert. Beim Laden der Schriften wird keine Verbindung zu Servern von
         Google oder anderen Drittanbietern aufgebaut.

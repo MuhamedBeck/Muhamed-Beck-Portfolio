@@ -92,11 +92,12 @@ html {
   --light-warm: #b45309;
   --light-danger: #b91c1c;
 
-  /* Two faces, two jobs. Space Grotesk is a display face and was carrying 100%
-     of the elements on the site, long-form Ratgeber articles included. It now
-     keeps the work it is good at -- headings, micro-labels, buttons, nav -- and
-     IBM Plex Sans takes the reading text. */
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  /* Two faces, two jobs. The display face takes headings, labels, buttons and
+     nav; IBM Plex Sans takes the reading text. The display face has been
+     Archivo, semi-expanded, since 18.12.2026, his choice from three samples:
+     Space Grotesk, before it, is one of the faces generated sites default to,
+     and the wide Archivo reads engineered, like the work on offer. */
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-text: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
 
   /* Entrance easing is symmetric and unhurried; hover easing settles fast.
@@ -171,30 +172,37 @@ html {
   --color-danger: var(--light-danger);
 }
 
-/* Space Grotesk, self-hosted (GDPR: no requests to Google servers) */
+/* Archivo, self-hosted (GDPR: no requests to Google servers).
+
+   Google serves the full variable font, every width from 62 to 125 percent
+   and every weight from 100 to 900, at 90 KB for the latin subset. These files
+   are that font instanced with fontTools on 18.12.2026: width pinned at 112
+   percent (semi-expanded), weights 400 to 700, 33 KB. A width other than 112
+   is therefore not available; the face is semi-expanded as it stands, so no
+   element needs font-stretch. SIL Open Font License 1.1. */
 @font-face {
-  font-family: "Space Grotesk";
+  font-family: "Archivo";
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: "Space Grotesk";
+  font-family: "Archivo";
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/space-grotesk-latin-ext.woff2") format("woff2");
+  src: url("/fonts/archivo-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
     U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
     U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* IBM Plex Sans, self-hosted alongside Space Grotesk. The privacy policy states
+/* IBM Plex Sans, self-hosted alongside Archivo. The privacy policy states
    that font files are local and that loading them contacts no Google server, so
    a CDN link here would make that sentence untrue.
 
@@ -224,7 +232,7 @@ html {
 
 /* IBM Plex Sans Arabic, self-hosted like the other two.
  *
- * A separate family, not a further subset: neither Space Grotesk nor IBM Plex
+ * A separate family, not a further subset: neither Archivo nor IBM Plex
  * Sans carries a single Arabic glyph, and unicode-range gates face selection
  * before the file is ever consulted, so without this every Arabic page would
  * fall through to whatever the operating system supplies. That would also make
@@ -555,7 +563,7 @@ blockquote p {
     font-size: clamp(2rem, 4.5vw, 3.25rem);
     line-height: 1.05;
     font-weight: 500;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
     color: var(--color-paper);
   }
@@ -564,7 +572,7 @@ blockquote p {
     font-size: clamp(2.5rem, 6vw, 4.5rem);
     line-height: 0.98;
     font-weight: 500;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
     color: var(--color-paper);
   }
@@ -573,7 +581,7 @@ blockquote p {
     font-size: clamp(1.375rem, 2.4vw, 1.875rem);
     line-height: 1.15;
     font-weight: 450;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     text-wrap: balance;
     color: var(--color-paper);
   }
