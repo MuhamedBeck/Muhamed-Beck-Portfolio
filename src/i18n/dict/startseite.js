@@ -30,6 +30,16 @@ const de = {
       { id: "ki", titel: "KI" },
       { id: "web", titel: "Websites und Apps" },
       { id: "automatisierung", titel: "Automatisierung" },
+      { id: "dolmetschen", titel: "Dolmetschen" },
+    ],
+    /* Die vierte Gruppe (seit 18.12.2026). Dolmetschen hat keine Seite unter
+       /leistungen, sondern eine eigene Seitengruppe, deshalb stehen ihre
+       Einträge hier und nicht als `bereich` in leistungen.de.js. Vorher war
+       sie nur in der Rechtszeile der Fußzeile verlinkt, obwohl das Angebot
+       gleichrangig neben den anderen stehen soll. */
+    dolmetschen: [
+      { to: "/dolmetscher-arabisch-frankfurt", kurz: "Dolmetscher und Übersetzer Arabisch" },
+      { to: "/dolmetscher-arabisch-frankfurt/kosten", kurz: "Kosten fürs Dolmetschen" },
     ],
     all: "Alle Leistungen ansehen",
   },

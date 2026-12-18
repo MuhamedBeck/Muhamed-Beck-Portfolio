@@ -20,7 +20,7 @@ export const ArabicServices = () => (
             {/* tabular-nums keeps the two-digit counters on one optical column.
                 Western digits throughout, as decided for both target regions. */}
             <span className="label tabular-nums">
-              {String(index + 1).padStart(2, "0")}
+              {index + 1}
             </span>
             <h2 className="headline-sub mt-4">{leistung.title}</h2>
             <p className="mt-4 leading-relaxed text-paper-soft">{leistung.text}</p>

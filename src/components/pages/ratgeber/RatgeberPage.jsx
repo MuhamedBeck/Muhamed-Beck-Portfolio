@@ -105,7 +105,7 @@ export const RatgeberPage = ({ data, kopfzeile, fusszeile, knoepfe }) => (
             articles traces back to, and had no inbound link from any body text
             at all -- only the navbar. An article that cites its own numbers
             should say whose numbers they are and let the reader check. */}
-        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-hairline pt-5 text-xs tracking-[0.2em] text-paper-mute uppercase">
+        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-hairline pt-5 text-sm text-paper-mute">
           <span>Stand: {datumLang(data.modified)}</span>
           <span aria-hidden="true">·</span>
           <span>

@@ -34,7 +34,7 @@ export const HubPage = ({ label, headline, intro, items, children }) => (
                   </Link>
                 </h2>
                 {item.meta ? (
-                  <p className="mt-3 text-xs tracking-[0.2em] text-accent uppercase">
+                  <p className="mt-3 text-sm text-paper-mute">
                     {item.meta}
                   </p>
                 ) : null}

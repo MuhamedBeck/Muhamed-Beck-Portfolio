@@ -18,7 +18,7 @@ export const TerminBuchen = ({ label = ui.de.terminBuchen, className = "" }) => 
   <div className={className}>
     <a href={BUCHUNG.url} target="_blank" rel="noopener noreferrer" className="link-arrow">
       {label}
-      <LinkArrow />
+      <LinkArrow extern />
     </a>
   </div>
 );

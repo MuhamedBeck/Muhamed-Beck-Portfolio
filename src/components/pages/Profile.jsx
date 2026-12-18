@@ -39,7 +39,7 @@ export const Profile = () => (
                   </h3>
                   <div className="mt-4 flex items-start gap-4 md:mt-0">
                     <p className="flex-1 leading-relaxed text-paper-soft">{profil.text}</p>
-                    <LinkArrow className="mt-1 text-paper-mute" />
+                    <LinkArrow extern className="mt-1 text-paper-mute" />
                   </div>
                 </div>
               </li>

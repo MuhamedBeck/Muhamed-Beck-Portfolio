@@ -146,7 +146,7 @@ export const MobileMenu = ({ menuOpen, setMenuOpen }) => {
                 <Link
                   to={item.to}
                   onClick={close}
-                  className={`flex w-full items-center justify-between rounded-lg px-4 py-3.5 text-xs tracking-[0.18em] text-paper-dim uppercase transition-all duration-300 hover:bg-surface hover:text-paper ${
+                  className={`flex w-full items-center justify-between rounded-lg px-4 py-3.5 text-base text-paper-dim transition-all duration-300 hover:bg-surface hover:text-paper ${
                     menuOpen ? "translate-x-0 opacity-100" : "translate-x-6 rtl:-translate-x-6 opacity-0"
                   }`}
                   style={{ transitionDelay: menuOpen ? `${80 + index * 45}ms` : "0ms" }}>

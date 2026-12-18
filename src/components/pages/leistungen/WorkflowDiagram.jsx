@@ -56,7 +56,7 @@ export const WorkflowDiagram = ({ data }) => (
                 ${isLast ? "border-accent bg-accent" : "border-accent bg-ink"}
               `}
             />
-            <p className="text-xs tracking-[0.2em] text-accent uppercase md:mt-5">
+            <p className="text-sm text-paper-mute md:mt-5">
               {stage.kind}
             </p>
             <h3 className="mt-3 text-base font-normal text-paper">{stage.title}</h3>

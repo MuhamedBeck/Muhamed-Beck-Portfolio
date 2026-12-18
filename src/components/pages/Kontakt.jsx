@@ -58,12 +58,15 @@ const SONSTIGES = "Etwas anderes oder noch unklar";
 
 // Der Pilot zuerst: Er ist das Angebot mit Preis, und ?leistung=pilot belegt
 // ihn vor, wenn jemand von "Pilot anfragen" kommt.
+// Dolmetschen steht seit 18.12.2026 mit in der Liste: Es ist ein Angebot neben
+// den anderen, hat aber keine Seite unter /leistungen und fiel deshalb heraus.
 const ARTEN = [
   { slug: PILOT.slug, label: PILOT.kontaktLabel },
   ...LEISTUNGEN.map((leistung) => ({
     slug: leistung.path.split("/").pop(),
     label: leistung.hero.kurz,
   })),
+  { slug: "dolmetschen", label: "Dolmetschen und Übersetzen (Arabisch)" },
 ];
 
 const ANFRAGE_ARTEN = [...ARTEN.map((art) => art.label), SONSTIGES];

@@ -29,7 +29,7 @@ export const Meilensteine = ({ daten }) => (
             />
             <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="font-display text-lg text-paper tabular-nums">{punkt.datum}</span>
-              <span className={`text-xs tracking-[0.15em] uppercase ${gilt ? "text-success" : "text-warm"}`}>
+              <span className={`text-xs font-medium ${gilt ? "text-success" : "text-warm"}`}>
                 {gilt ? "gilt" : "folgt"}
               </span>
             </p>

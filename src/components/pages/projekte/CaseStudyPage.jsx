@@ -140,7 +140,7 @@ export const CaseStudyPage = ({ data, locale = "de" }) => {
                 rel="noopener noreferrer"
                 className="link-arrow mt-8 inline-flex">
                 {data.liveUrl.label}
-                <LinkArrow />
+                <LinkArrow extern />
               </a>
             ) : null}
           </div>

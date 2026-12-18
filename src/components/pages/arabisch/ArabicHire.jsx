@@ -34,7 +34,7 @@ export const ArabicHire = () => (
             {AR_ABLAUF.map((schritt, index) => (
               <li key={schritt.title} className="border-t border-hairline py-6">
                 <span className="label tabular-nums">
-                  {String(index + 1).padStart(2, "0")}
+                  {index + 1}
                 </span>
                 <h3 className="headline-sub mt-3">{schritt.title}</h3>
                 <p className="mt-3 leading-relaxed text-paper-soft">{schritt.text}</p>

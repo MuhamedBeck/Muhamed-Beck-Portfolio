@@ -202,8 +202,8 @@ export const HireMe = () => {
               key={step.title}
               className="stagger border-t border-hairline pt-6"
               style={{ "--fade-delay": `${index * 70}ms` }}>
-              <span className="text-xs tracking-[0.25em] text-accent tabular-nums">
-                {String(index + 1).padStart(2, "0")}
+              <span className="text-sm font-medium text-paper-mute tabular-nums">
+                {index + 1}
               </span>
               <h3 className="mt-4 text-lg font-normal text-paper">{step.title}</h3>
               <p className="mt-2 leading-relaxed text-paper-soft">{step.text}</p>

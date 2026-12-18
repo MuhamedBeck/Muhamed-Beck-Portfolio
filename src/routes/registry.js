@@ -78,7 +78,7 @@ export const ROUTES = [
     description:
       `Freelancer in Frankfurt für KI-Agenten, Chatbots, Websites, Web-Apps, SEO/GEO und Automatisierung mit n8n. ${RATE_MIN} bis ${RATE_MAX} € pro Stunde. Antwort in 24 Stunden.`,
     h1: "Software, die für Sie arbeitet",
-    lastmod: "2026-12-17",
+    lastmod: "2026-12-18",
     changefreq: "weekly",
     priority: "1.0",
   },

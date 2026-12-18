@@ -115,7 +115,7 @@ export const Tabelle = ({ daten, ersteSpalte = "Kriterium", schreibweise = "vers
                     className={
                       normal
                         ? "mb-1 block text-xs text-paper-mute md:hidden"
-                        : "mb-1 block text-xs tracking-[0.18em] text-paper-mute uppercase md:hidden"
+                        : "mb-1 block text-xs font-medium text-paper-mute md:hidden"
                     }>
                     <Spaltenkopf column={daten.columns[index]} size={12} />
                   </span>

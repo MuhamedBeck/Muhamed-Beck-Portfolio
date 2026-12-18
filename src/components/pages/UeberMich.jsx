@@ -169,14 +169,14 @@ const UeberMich = () => (
               target="_blank"
               rel="noopener noreferrer"
               className="link-arrow">
-              LinkedIn <LinkArrow />
+              LinkedIn <LinkArrow extern />
             </a>
             <a
               href={SOCIAL.github}
               target="_blank"
               rel="noopener noreferrer"
               className="link-arrow">
-              GitHub <LinkArrow />
+              GitHub <LinkArrow extern />
             </a>
           </p>
         </div>
@@ -195,7 +195,7 @@ const UeberMich = () => (
             key={station.period}
             className="border-t border-hairline py-8 md:grid md:grid-cols-[14rem_1fr] md:gap-x-12">
             <div>
-              <p className="text-xs tracking-[0.2em] text-accent uppercase tabular-nums">
+              <p className="text-sm font-medium text-paper-mute tabular-nums">
                 {station.period}
               </p>
               <h3 className="mt-3 text-lg font-normal text-paper">{station.role}</h3>

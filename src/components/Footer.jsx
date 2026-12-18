@@ -33,7 +33,13 @@ const FooterColumn = ({ title, links }) =>
     </div>
   ) : null;
 
-const Footer = () => {
+/**
+ * @param {{ ohneLeistungen?: boolean }} props `ohneLeistungen` leaves out the
+ *   column of services. Set by the German homepage, whose own services section
+ *   lists every one of them in groups; with the hero register and this column
+ *   the page named them three times (until 18.12.2026).
+ */
+const Footer = ({ ohneLeistungen = false }) => {
   const t = useDict(nav).footer;
   const chrome = useDict(ui);
   const locale = useLocale();
@@ -43,7 +49,16 @@ const Footer = () => {
   const profile = getGroupRoute("links", locale);
 
   const abschnitte = sectionsFor(locale);
-  const services = columnFor(locale, `${abschnitte.services}/`);
+  const leistungen = columnFor(locale, `${abschnitte.services}/`);
+  /* Interpreting sits in the services column, next to the other offers,
+     wherever there is such a column (German). /en and /ar have no service
+     subpages, so their column stays empty and the link stays in the bottom
+     row. Until 18.12.2026 it was in the bottom row everywhere, between the
+     legal links, although the offer is meant to stand beside the others. */
+  const dolmetscherInSpalte = Boolean(dolmetscher && leistungen.length);
+  const services = dolmetscherInSpalte
+    ? [...leistungen, { to: dolmetscher.path, label: t.dolmetscher }]
+    : leistungen;
   // Guides exist only in German today; columnFor returns [] for the others and
   // FooterColumn renders nothing, which is the intended outcome.
   const guides = columnFor(locale, "/ratgeber/");
@@ -64,8 +79,13 @@ const Footer = () => {
             So it spans the row on phones, and from md it gets a track sized to
             what it actually holds while the three link columns share the rest.
             Link labels wrap happily; an email address does not. */}
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[1fr_1fr_1fr_minmax(11rem,auto)]">
-          <FooterColumn title={t.services} links={services} />
+        <div
+          className={`grid grid-cols-2 gap-x-8 gap-y-10 ${
+            ohneLeistungen
+              ? "md:grid-cols-[1fr_1fr_minmax(11rem,auto)]"
+              : "md:grid-cols-[1fr_1fr_1fr_minmax(11rem,auto)]"
+          }`}>
+          {ohneLeistungen ? null : <FooterColumn title={t.services} links={services} />}
           <FooterColumn title={t.guides} links={guides} />
           <FooterColumn title={t.projects} links={projects} />
 
@@ -141,9 +161,9 @@ const Footer = () => {
             <Link to="/datenschutz" className="-my-2 py-2 transition-colors hover:text-paper-dim">
               {t.privacy}
             </Link>
-            {/* The interpreter pages, in the visitor's language. Only here and
-                not in the menu or the columns: the IT pages stay about IT. */}
-            {dolmetscher ? (
+            {/* The interpreter pages, in the visitor's language, where no
+                services column carries them (see dolmetscherInSpalte). */}
+            {dolmetscher && !dolmetscherInSpalte ? (
               <Link to={dolmetscher.path} className="-my-2 py-2 transition-colors hover:text-paper-dim">
                 {t.dolmetscher}
               </Link>

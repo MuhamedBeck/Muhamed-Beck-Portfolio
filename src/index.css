@@ -315,13 +315,24 @@ dt,
    shortest line from 79% to 96%, with no change in line count.
 
    prerender-meta.js writes the correct lang per locale, so each page hyphenates
-   by its own language rather than by German rules applied to English. */
+   by its own language rather than by German rules applied to English.
+
+   Unbounded, it also split short everyday words: „Frank-furt“ in the hero,
+   „Ok-tober“, „Pol-nisch“ in a quote. Words under ten letters now stay whole,
+   with at least four letters on either side of a break (Chrome, Edge,
+   Firefox; Safari ignores the limit). The lede and quotes are short and set
+   large, so they do not hyphenate at all, in every browser. */
 p,
 li,
 dd,
-td,
-.intro {
+td {
   hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
+}
+
+.intro,
+blockquote p {
+  hyphens: manual;
 }
 
 /* Keyboard focus.
@@ -483,42 +494,6 @@ td,
 }
 
 @layer utilities {
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
-
-  /* The strip duplicates its items and slides half its width to loop
-     seamlessly. Under dir: rtl the flex container lays the first copy against
-     the right edge and the second one off-screen to the left, while translateX
-     is not direction-aware and keeps moving left. The result is a blank right
-     half that snaps back every cycle.
-
-     Pinning the strip to ltr is the better fix than mirroring the keyframe:
-     every label in it is a Latin brand name, so there is nothing in it that
-     should read right-to-left in the first place. */
-  .marquee-strip {
-    direction: ltr;
-  }
-
-  .animate-marquee {
-    animation: marquee 35s linear infinite;
-    will-change: transform;
-  }
-
-  .animate-marquee:hover {
-    animation-play-state: paused;
-  }
-
-  /* Endless motion for anyone who asked the system for less of it was the one
-     animation on the site without that exit (WCAG 2.2.2). The strip then
-     stands still on its first logos. */
-  @media (prefers-reduced-motion: reduce) {
-    .animate-marquee {
-      animation: none;
-    }
-  }
-
   .animation-delay-300 {
     animation-delay: 300ms;
   }
@@ -548,24 +523,28 @@ td,
 /* ---------------------------------------------------------------------------
    Editorial type scale.
 
-   Hierarchy comes from size and letter-spacing, not from weight: display type
-   is tight (-0.02em) and micro type is wide (+0.25em), and that contrast is
-   what reads as deliberately set rather than default. Headlines are weight 300,
-   never bold.
+   Hierarchy comes from size and weight. Until 18.12.2026 it came from
+   letter-spacing instead: headlines at weight 300, and above almost every one
+   a 12px line in uppercase with 0.25em tracking in the accent blue. The design
+   audit of that day named exactly that pair as the strongest template trait
+   after the splash, and the headlines read thin on the dark ground. So the
+   headlines now set at 450 to 500 with tighter tracking, and the small line
+   is set in sentence case like the rest of the text.
    --------------------------------------------------------------------------- */
 @layer components {
+  /* A small heading (as an h2 over a block: service pages, footer, contact)
+     or a line of context above a headline. */
   .label {
-    font-size: 0.75rem;
-    line-height: 1.2;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    font-weight: 400;
-    color: var(--color-accent);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 500;
+    color: var(--color-paper-soft);
     /* A floor for the gap under a label, not a fixed value. The class carried
        margin: 0 and left the spacing to whatever utility sat on the next
        element, which had drifted to four different answers for the same
-       relationship: 16px, 20px, 24px and 32px. At 16px a 12px uppercase line
-       with 0.25em tracking sits on top of the text it introduces.
+       relationship: 16px, 20px, 24px and 32px.
 
        Adjacent vertical margins collapse, so this only lifts the tight cases
        to 24px and leaves anything already roomier exactly as it was. */
@@ -575,8 +554,8 @@ td,
   .headline {
     font-size: clamp(2rem, 4.5vw, 3.25rem);
     line-height: 1.05;
-    font-weight: 300;
-    letter-spacing: -0.02em;
+    font-weight: 500;
+    letter-spacing: -0.03em;
     text-wrap: balance;
     color: var(--color-paper);
   }
@@ -584,8 +563,8 @@ td,
   .headline-hero {
     font-size: clamp(2.5rem, 6vw, 4.5rem);
     line-height: 0.98;
-    font-weight: 300;
-    letter-spacing: -0.025em;
+    font-weight: 500;
+    letter-spacing: -0.035em;
     text-wrap: balance;
     color: var(--color-paper);
   }
@@ -593,8 +572,8 @@ td,
   .headline-sub {
     font-size: clamp(1.375rem, 2.4vw, 1.875rem);
     line-height: 1.15;
-    font-weight: 300;
-    letter-spacing: -0.015em;
+    font-weight: 450;
+    letter-spacing: -0.02em;
     text-wrap: balance;
     color: var(--color-paper);
   }
@@ -611,8 +590,9 @@ td,
     color: var(--color-paper-soft);
   }
 
-  /* Ghost button. The right padding subtracts the trailing letter-space so the
-     wide-tracked label sits optically centred rather than pushed left. */
+  /* Ghost button. 16px in sentence case since 18.12.2026: the 12px uppercase
+     label with 0.25em tracking made the most important words on the page the
+     smallest, and broke onto two lines on a phone. */
   .btn-ghost {
     display: inline-flex;
     align-items: center;
@@ -622,15 +602,16 @@ td,
     text-align: center;
     gap: 0.5rem;
     min-height: 3rem;
-    padding: 0.875rem calc(1.75rem - 0.25em) 0.875rem 1.75rem;
+    padding: 0.75rem 1.5rem;
     border: 1px solid var(--color-paper);
     border-radius: 8px;
     background: transparent;
     color: var(--color-paper);
-    font-size: 0.75rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.3;
+    letter-spacing: 0.005em;
+    text-transform: none;
+    font-weight: 500;
     cursor: pointer;
     transition:
       background-color 0.3s var(--ease-hover),
@@ -655,20 +636,20 @@ td,
     color: var(--color-accent);
   }
 
-  /* Secondary action: an underlined micro-type link, not a second button. */
+  /* Secondary action: an underlined link, not a second button. */
   .link-arrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.4em;
+    gap: 0.35em;
     padding-block: 0.875rem; /* keeps the target at 44px */
-    font-size: 0.75rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    font-weight: 400;
+    font-size: 0.9375rem;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 500;
     color: var(--color-paper-soft);
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.5em;
+    text-underline-offset: 0.3em;
     transition: color 0.3s var(--ease-hover);
   }
 
@@ -832,11 +813,19 @@ td,
    (Slow 4G, CPU at a quarter) the heading of a service page appeared only
    2.4 s after the request, 0.9 s after the first paint, measured on
    07.11.2026. That is where visitors from search land, and an empty space
-   where the heading belongs is the first thing they saw. Further down the
-   page the scroll reveal stays; the homepage keeps its own hero sequence.
-   :root raises the specificity above the .is-ready rules without !important. */
+   where the heading belongs is the first thing they saw. The homepage keeps
+   its own hero sequence.
+   :root raises the specificity above the .is-ready rules without !important.
+
+   Sections (.ohne-einblenden, set by Section.jsx) stand still as well since
+   18.12.2026: every block fading up as it scrolled in was a template reflex,
+   named as such in that day's design audit. Motion stays where it shows
+   something: the workflow run, the bars and the rings, which still start when
+   their section comes into view. */
 :root .kopf-sofort .stagger,
-:root .kopf-sofort .reveal-line > span {
+:root .kopf-sofort .reveal-line > span,
+:root .ohne-einblenden .stagger,
+:root .ohne-einblenden .reveal-line > span {
   opacity: 1;
   transform: none;
   animation: none;
@@ -865,12 +854,13 @@ td,
 
 /* Brand marks on a light ground.
  *
- * The marquee draws each logo in its own brand colour, which is chosen to sit
- * on white paper or on a dark screen but never on both. Measured against the
- * light ground, eight of the sixteen fell under 3:1 and JavaScript reached
- * 1,27:1, which is the same failure the dark theme had at opacity-50, mirrored.
+ * The tool row and the CV draw each logo in its own brand colour, which is
+ * chosen to sit on white paper or on a dark screen but never on both. Measured
+ * against the light ground on the sixteen marks of the former marquee, eight
+ * fell under 3:1 and JavaScript reached 1,27:1, which is the same failure the
+ * dark theme had at opacity-50, mirrored.
  *
- * Darkening to 60 percent is the point at which all sixteen clear 3:1. The
+ * Darkening to 60 percent is the point at which all sixteen cleared 3:1. The
  * saturation lift compensates for the muddiness that pure darkening produces,
  * so the marks still read as themselves. The dark theme needs none of this and
  * gets none. */
@@ -913,17 +903,18 @@ td,
   margin-block: -0.08em;
 }
 
-/* Gap between a blue label and the headline it introduces.
+/* Gap between a label and the headline it introduces. 20px since the label
+   is a quiet line in sentence case (18.12.2026); the 28px suited the wide
+   uppercase line it used to be.
 
    Two classes, so this outranks the single-class .reveal-line above and the
    margin actually lands. The 0.08em term cancels that rule's negative margin,
    which scales with the heading's font size, so the gap the eye sees stays the
-   same whether the heading is the 72px hero or a 52px section head. Measured
-   before: 12px in the hero and 17px on a section. */
+   same whether the heading is the 72px hero or a 52px section head. */
 .label + .headline,
 .label + .headline-hero,
 .label + .headline-sub {
-  margin-top: calc(1.75rem + 0.08em);
+  margin-top: calc(1.25rem + 0.08em);
 }
 
 .is-ready .reveal-line > span {

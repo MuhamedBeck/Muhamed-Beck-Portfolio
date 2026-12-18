@@ -108,7 +108,7 @@ export const Stimmen = ({ label, headline, projekt }) => {
                   rel="noopener noreferrer"
                   className="link-arrow mt-5">
                   {stimme.beleg.label}
-                  <LinkArrow />
+                  <LinkArrow extern />
                 </a>
               ) : null}
             </li>

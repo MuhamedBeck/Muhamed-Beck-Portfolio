@@ -125,24 +125,30 @@ export const LeistungPage = ({ data }) => (
       </ul>
     </Section>
 
-    <Section className="!pt-0">
-      <h2 className="label">So läuft ein Projekt ab</h2>
-      <ol className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-        {data.ablauf.map((step, index) => (
-          <li
-            key={step.title}
-            className="stagger border-t border-hairline pt-6"
-            style={{ "--fade-delay": `${index * 70}ms` }}>
-            {/* The <ol> numbers the steps for screen readers already. */}
-            <span aria-hidden="true" className="text-xs tracking-[0.25em] text-accent tabular-nums">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <h3 className="mt-4 text-lg font-normal text-paper">{step.title}</h3>
-            <p className="mt-2 leading-relaxed text-paper-soft">{step.text}</p>
-          </li>
-        ))}
-      </ol>
-    </Section>
+    {/* Not on the pages with the pilot offer: its workflow drawing below
+        already shows how a project runs, so the steps told it a second time.
+        Left out there since 18.12.2026 to make those pages shorter on a
+        phone; every other service keeps its own steps. */}
+    {data.pilot ? null : (
+      <Section className="!pt-0">
+        <h2 className="label">So läuft ein Projekt ab</h2>
+        <ol className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {data.ablauf.map((step, index) => (
+            <li
+              key={step.title}
+              className="stagger border-t border-hairline pt-6"
+              style={{ "--fade-delay": `${index * 70}ms` }}>
+              {/* The <ol> numbers the steps for screen readers already. */}
+              <span aria-hidden="true" className="text-sm font-medium text-paper-mute tabular-nums">
+                {index + 1}
+              </span>
+              <h3 className="mt-4 text-lg font-normal text-paper">{step.title}</h3>
+              <p className="mt-2 leading-relaxed text-paper-soft">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+    )}
 
     {data.pilot ? (
       <Section className="!pt-0">

@@ -213,7 +213,7 @@ const Lebenslauf = () => (
                 {station.gruppen
                   ? station.gruppen.map((gruppe) => (
                       <div key={gruppe.titel} className="mt-5">
-                        <h4 className="text-xs uppercase tracking-[0.2em] text-paper-mute">
+                        <h4 className="text-sm font-medium text-paper-mute">
                           {gruppe.titel}
                         </h4>
                         <Punktliste punkte={gruppe.punkte} />

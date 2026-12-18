@@ -46,7 +46,7 @@ export const Navbar = ({ menuOpen, setMenuOpen }) => {
               <NavLink
                 key={item.to}
                 to={item.to}
-                className="-my-3 py-3 text-xs tracking-[0.18em] whitespace-nowrap text-paper-soft uppercase transition-colors duration-300 hover:text-paper aria-[current=page]:text-paper">
+                className="-my-3 py-3 text-sm whitespace-nowrap text-paper-soft transition-colors duration-300 hover:text-paper aria-[current=page]:text-paper">
                 {item.label}
               </NavLink>
             ))}

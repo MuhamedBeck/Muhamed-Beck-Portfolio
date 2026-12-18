@@ -46,6 +46,12 @@ const DELAY = {
  *   and the strip at the foot of the hero (rule, social icons, note) is left
  *   out, which shortens the hero; the icons are in the footer of every page.
  *   /en and /ar keep the strip.
+ *
+ *   Since 18.12.2026 the German homepage also passes no register: its
+ *   services section lists every service in groups, and the hero, that
+ *   section and the footer used to name them three times over. The price
+ *   line then sits under the reply promise, and the figures move into the
+ *   right column under the portrait.
  */
 export const Home = ({ isLoaded = true, services = [], kompakt = false }) => {
   const t = useDict(home);
@@ -145,12 +151,19 @@ export const Home = ({ isLoaded = true, services = [], kompakt = false }) => {
                 </Link>
                 <a href={mailtoHref(chrome.mailBetreff)} className="link-arrow">
                   {t.ctaSchreiben}
-                  <LinkArrow />
+                  <LinkArrow extern />
                 </a>
               </div>
               {/* The reply promise belongs under the button, where the decision
                   is made, not at the foot of the hero where it used to sit. */}
               <p className="mt-4 text-xs text-paper-mute">{chrome.replyPromise}</p>
+              {/* Without a register the rate stays in the first screen here
+                  (see `kompakt`). bdi for the same reason as below. */}
+              {kompakt ? (
+                <p className="mt-2 text-xs leading-relaxed text-paper-mute">
+                  <bdi>{t.preisZeile}</bdi>
+                </p>
+              ) : null}
               <TerminBuchen label={chrome.terminBuchen} className="mt-5" />
             </div>
 
@@ -207,9 +220,13 @@ export const Home = ({ isLoaded = true, services = [], kompakt = false }) => {
           {/* The proof sits under the promise rather than 400px below it. The
               left column ended at y=498 while the right ran to y=986, so the
               composition visibly tipped; these two figures fill that gap and
-              belong next to the claim they support. */}
+              belong next to the claim they support. Without a register
+              (`kompakt`) they take its place under the portrait instead, so
+              the right column does not end at the portrait. */}
           <div
-            className="stagger md:col-start-1 md:row-start-3"
+            className={`stagger ${
+              kompakt ? "md:col-start-2 md:row-start-2" : "md:col-start-1 md:row-start-3"
+            }`}
             style={{ "--fade-delay": `${DELAY.stats}ms` }}>
             <dl className="grid grid-cols-2 gap-x-10 gap-y-8 border-t border-hairline pt-8">
               {t.stats.map((stat) => (

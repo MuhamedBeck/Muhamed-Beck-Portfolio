@@ -139,7 +139,7 @@ const CERTIFICATES = [
 const Station = ({ entry }) => (
   <li className="border-t border-hairline py-8 md:grid md:grid-cols-[14rem_1fr] md:gap-x-12">
     <div>
-      <p className="text-xs tracking-[0.2em] text-accent uppercase tabular-nums">
+      <p className="text-sm font-medium text-paper-mute tabular-nums">
         {entry.period}
       </p>
       <h3 className="mt-3 text-lg font-normal text-paper">{entry.role}</h3>

@@ -11,12 +11,26 @@ import { Section, SectionHeader } from "../Section";
 import { Stimmen } from "../Stimmen";
 import { useDict } from "../../i18n";
 import { useRouteMeta } from "../../seo/useRouteMeta";
-import { getLeistung, HERO_PFADE, LEISTUNGEN } from "../../content/leistungen.de";
+import { LEISTUNGEN } from "../../content/leistungen.de";
 import { PROJEKTE } from "../../content/projekte.de";
 import { Grafik } from "../Grafik";
 import { FaqListe } from "../FaqListe";
 import startseite from "../../i18n/dict/startseite";
 import { LinkArrow } from "../LinkArrow";
+
+/* Seitenverhältnis der Projektbilder (Breite / Höhe), siehe unten. */
+const KARTEN_VERHAELTNIS = { klein: 4 / 3, gross: 16 / 10 };
+
+/* Die Einträge einer Gruppe im Leistungsabschnitt. Die drei Bereiche kommen
+   aus leistungen.de.js; Dolmetschen ist eine eigene Seitengruppe und steht
+   deshalb im Wörterbuch (startseite.js, services.dolmetschen). */
+const eintraegeFuer = (bereich, dolmetschen) =>
+  bereich === "dolmetschen"
+    ? dolmetschen
+    : LEISTUNGEN.filter((leistung) => leistung.bereich === bereich).map((leistung) => ({
+        to: leistung.path,
+        kurz: leistung.hero.kurz,
+      }));
 
 /**
  * German homepage.
@@ -27,33 +41,6 @@ import { LinkArrow } from "../LinkArrow";
  * keeps its portfolio shape because its audience is recruiters and remote
  * clients, who are looking for a CV.
  */
-/* Das Register im Hero, aus derselben Quelle wie der Leistungsabschnitt weiter
-   unten und wie die sieben Leistungsseiten selbst.
-
-   Der Anker wird aus caseStudy.stat ABGELEITET statt danebengeschrieben. Eine
-   Zahl, die an zwei Stellen gepflegt wird, driftet: die Fallstudie wird
-   aktualisiert, der Hero bleibt auf dem alten Wert stehen, und niemand merkt es,
-   weil beide fuer sich stimmig aussehen. Voice-AI hat bewusst keine stat, dort
-   traegt das Label allein.
-
-   Das Label selbst ist NICHT abgeleitet: Wer caseStudy.stat austauscht, muss
-   hero.ankerLabel derselben Leistung mit anpassen. Genau das ist am 27.10.2026
-   passiert, als "Website überarbeiten" von Phoenix (+35 %) auf MA-Flats (100)
-   umzog; zwei Tage stand hier "100 organischer Traffic". */
-/* Seitenverhältnis der Projektbilder (Breite / Höhe), siehe unten. */
-const KARTEN_VERHAELTNIS = { klein: 4 / 3, gross: 16 / 10 };
-
-/* Fünf Zeilen, gemessen bei 900 px Fensterhöhe: Mit sechs landet die Preiszeile
-   drei Pixel unter der Falz. Welche fünf, steht in HERO_PFADE; der Rest ist
-   über die Zeile darunter auf /leistungen zu finden. */
-const HERO_LEISTUNGEN = HERO_PFADE.map(getLeistung).map((leistung) => ({
-  kurz: leistung.hero.kurz,
-  to: leistung.path,
-  anker: leistung.caseStudy?.stat
-    ? `${leistung.caseStudy.stat} ${leistung.hero.ankerLabel}`
-    : leistung.hero.ankerLabel,
-}));
-
 export const Startseite = () => {
   useRouteMeta();
   const t = useDict(startseite);
@@ -69,12 +56,11 @@ export const Startseite = () => {
       <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
 
       <main id="inhalt" tabIndex={-1}>
-        <Home isLoaded={isLoaded} services={HERO_LEISTUNGEN} kompakt />
+        <Home isLoaded={isLoaded} kompakt />
         <TechMarquee />
 
         <Section id="leistungen">
           <SectionHeader
-            label={t.services.label}
             headline={t.services.headline}
             intro={t.services.intro}
           />
@@ -94,11 +80,11 @@ export const Startseite = () => {
                 style={{ "--fade-delay": `${index * 80}ms` }}>
                 <h3 className="headline-sub">{bereich.titel}</h3>
                 <ul className="mt-5 border-b border-hairline">
-                  {LEISTUNGEN.filter((leistung) => leistung.bereich === bereich.id).map(
+                  {eintraegeFuer(bereich.id, t.services.dolmetschen).map(
                     (leistung) => (
-                      <li key={leistung.path} className="border-t border-hairline">
+                      <li key={leistung.to} className="border-t border-hairline">
                         <Link
-                          to={leistung.path}
+                          to={leistung.to}
                           className="group flex items-baseline justify-between gap-x-4 py-3">
                           {/* Zwischen lg und xl eine Stufe kleiner: in den
                               drei schmalen Spalten bei 1024 px brach
@@ -106,7 +92,7 @@ export const Startseite = () => {
                               und die Linien der ersten Spalte standen
                               versetzt zu den anderen. */}
                           <span className="text-lg text-paper underline-offset-4 group-hover:underline lg:text-base xl:text-lg">
-                            {leistung.hero.kurz}
+                            {leistung.kurz}
                           </span>
                           <LinkArrow className="shrink-0 text-paper-mute" />
                         </Link>
@@ -127,10 +113,10 @@ export const Startseite = () => {
         {/* Steht zwischen dem Angebot und den Projekten, weil genau dort die
             Frage aufkommt, ob das auch für jemand anderen funktioniert hat.
             Rendert nichts, solange keine Freigabe vorliegt. */}
-        <Stimmen label={t.stimmen.label} headline={t.stimmen.headline} />
+        <Stimmen headline={t.stimmen.headline} />
 
         <Section id="projekte">
-          <SectionHeader label={t.cases.label} headline={t.cases.headline} />
+          <SectionHeader headline={t.cases.headline} />
           <ul className="mt-14 grid gap-x-10 gap-y-14 md:grid-cols-2 md:gap-y-16">
             {/* Freelance engagements first, then the work in his employment;
                 the subtitle of each says which it is. The theses stay on
@@ -187,7 +173,7 @@ export const Startseite = () => {
         </Section>
 
         <Section id="ablauf">
-          <SectionHeader label={t.approach.label} headline={t.approach.headline} />
+          <SectionHeader headline={t.approach.headline} />
           <ol className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {t.approach.steps.map((step, index) => (
               <li
@@ -197,8 +183,8 @@ export const Startseite = () => {
                 {/* Nummer und Schritt in einer Zeile; die Nummer allein in
                     einer eigenen Zeile kostete mobil 36 px je Schritt. */}
                 <div className="flex items-baseline gap-x-3">
-                  <span className="text-xs tracking-[0.25em] text-accent tabular-nums">
-                    {String(index + 1).padStart(2, "0")}
+                  <span className="text-sm font-medium text-paper-mute tabular-nums">
+                    {index + 1}
                   </span>
                   <h3 className="text-lg font-normal text-paper">{step.title}</h3>
                 </div>
@@ -213,7 +199,7 @@ export const Startseite = () => {
             the service pages, the homepage emits no FAQPage JSON-LD;
             prerender-meta.js builds it only for service and guide pages. */}
         <Section id="faq">
-          <SectionHeader label={t.faq.label} headline={t.faq.headline} />
+          <SectionHeader headline={t.faq.headline} />
           <FaqListe fragen={t.faq.items} abstand="mt-14" />
           {/* The homepage answers short; the service page answers in full. This
               is the way from one to the other, and it stops the two versions
@@ -235,7 +221,7 @@ export const Startseite = () => {
         </Section>
       </main>
 
-      <Footer />
+      <Footer ohneLeistungen />
     </div>
   );
 };
